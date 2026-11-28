@@ -63,11 +63,6 @@ describe('ProjectPanel', () => {
 describe('ProjectPanel: galeria', () => {
   const conGaleria = FEATURED.find((p) => p.gallery)
 
-  test('un proyecto con varias capturas las muestra todas', () => {
-    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
-    expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(conGaleria.gallery.length)
-  })
-
   test('un proyecto sin galeria muestra solo su imagen', () => {
     const sinGaleria = FEATURED.find((p) => !p.gallery)
     render(<ProjectPanel project={sinGaleria} onClose={() => {}} />)
@@ -88,5 +83,43 @@ describe('ProjectPanel: proyecto sin enlace publico', () => {
     const sinLink = FEATURED.find((p) => !p.link)
     render(<ProjectPanel project={sinLink} onClose={() => {}} />)
     expect(document.querySelector('.project-panel__no-link')).not.toBeNull()
+  })
+})
+
+describe('ProjectPanel: las fotos', () => {
+  const conGaleria = FEATURED.find((p) => p.gallery && p.gallery.length > 3)
+
+  test('muestra solo las tres primeras, no todas', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(3)
+  })
+
+  test('dice cuantas quedan sin mostrar', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    const resto = conGaleria.gallery.length - 3
+    expect(document.querySelector('.project-panel__more').textContent).toContain(String(resto))
+  })
+
+  test('pulsar una foto abre el carrusel en esa foto', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    expect(document.querySelector('.lightbox')).toBeNull()
+    fireEvent.click(document.querySelectorAll('.project-panel__shot')[1])
+    expect(document.querySelector('.lightbox')).not.toBeNull()
+    expect(document.querySelector('.lightbox__current img').getAttribute('src'))
+      .toBe(conGaleria.gallery[1])
+  })
+
+  test('las fotos son botones, no imagenes sueltas con onClick', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    for (const shot of document.querySelectorAll('.project-panel__shot'))
+      expect(shot.tagName).toBe('BUTTON')
+  })
+})
+
+describe('ProjectPanel: comodidad de lectura', () => {
+  test('el texto del panel no corre a lo ancho del contenedor', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    expect(css).toMatch(/\.project-panel__body p \{[^}]*max-width:\s*var\(--prose-max\)/)
   })
 })

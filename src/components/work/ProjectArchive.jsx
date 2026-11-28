@@ -34,7 +34,6 @@ const ProjectArchive = () => {
                 <span className="archive__year">{project.year}</span>
                 <span className="archive__name">{t(project.titleKey)}</span>
                 <span className="archive__client">{project.client}</span>
-                <span className="archive__stack">{project.stack.slice(0, 3).join(' · ')}</span>
               </>
             )
 

@@ -52,3 +52,11 @@ describe('layout', () => {
     expect(suppressions.length, 'outline suprimido sin sustituto').toBe(0)
   })
 })
+
+describe('secciones anidadas', () => {
+  test('una section dentro de otra no hereda el ritmo vertical de pagina', () => {
+    // .project-panel__field es un <section>: sin esto recibia clamp(4rem, 10vw, 8rem)
+    // de padding y abria huecos de 200px dentro del panel.
+    expect(css).toMatch(/section\s+section\s*\{[^}]*padding-block:\s*0/)
+  })
+})

@@ -1,16 +1,19 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MdClose } from 'react-icons/md'
 import { FiExternalLink } from 'react-icons/fi'
 import { display, isPlaceholder } from '../../content/placeholder'
 import LazyImage from '../common/LazyImage'
+import Lightbox from './Lightbox'
 import './work.css'
 
 const FIELDS = ['problem', 'solution', 'result']
+const VISIBLES = 3
 
 const ProjectPanel = ({ project, onClose }) => {
   const { t } = useTranslation()
   const panel = useRef(null)
+  const [foto, setFoto] = useState(null)
 
   useEffect(() => {
     if (!project) return
@@ -34,6 +37,8 @@ const ProjectPanel = ({ project, onClose }) => {
   if (!project) return null
 
   const titleId = `project-${project.slug}-title`
+  const shots = project.gallery ?? [project.image]
+  const restantes = shots.length - VISIBLES
 
   return (
     <div className="project-panel__overlay" onClick={onClose}>
@@ -50,14 +55,20 @@ const ProjectPanel = ({ project, onClose }) => {
           <MdClose />
         </button>
 
-        <div className={`project-panel__shots ${project.gallery ? 'is-gallery' : ''}`}>
-          {(project.gallery ?? [project.image]).map((shot, index) => (
-            <LazyImage
+        <div className={`project-panel__shots ${shots.length > 1 ? 'is-gallery' : ''}`}>
+          {shots.slice(0, VISIBLES).map((shot, index) => (
+            <button
               key={shot}
-              src={shot}
-              alt={`${t(project.titleKey)} ${index + 1}`}
-              wrapperClassName="project-panel__shot"
-            />
+              type="button"
+              className="project-panel__shot"
+              onClick={() => setFoto(index)}
+              aria-label={`${t(project.titleKey)} ${index + 1}`}
+            >
+              <LazyImage src={shot} alt={`${t(project.titleKey)} ${index + 1}`} />
+              {index === VISIBLES - 1 && restantes > 0 && (
+                <span className="project-panel__more">+{restantes}</span>
+              )}
+            </button>
           ))}
         </div>
 
@@ -83,10 +94,6 @@ const ProjectPanel = ({ project, onClose }) => {
             )
           })}
 
-          <ul className="project-panel__stack">
-            {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
-          </ul>
-
           {project.link ? (
             <a className="btn btn--primary" href={project.link} target="_blank" rel="noreferrer">
               <FiExternalLink /> {t('work.visit')}
@@ -96,6 +103,15 @@ const ProjectPanel = ({ project, onClose }) => {
           )}
         </div>
       </article>
+
+      {foto !== null && (
+        <Lightbox
+          shots={shots}
+          index={foto}
+          alt={t(project.titleKey)}
+          onClose={() => setFoto(null)}
+        />
+      )}
     </div>
   )
 }

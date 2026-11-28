@@ -61,6 +61,12 @@ section {
     padding-block: var(--section-y);
 }
 
+/* El ritmo vertical es de seccion de pagina. Una section anidada (un campo de
+   un panel, por ejemplo) no lo hereda: abriria huecos de 200px. */
+section section {
+    padding-block: 0;
+}
+
 .grid-12 {
     display: grid;
     gap: var(--space-5);

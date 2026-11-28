@@ -125,7 +125,7 @@
   "projects": {
     "geoportal-tumbes": {
       "title": "GeoPortal Tumbes",
-      "role": "I led the platform end to end, from architecture to deployment: the Angular viewer built on OpenLayers, the Java 24 and Spring Boot services, the spatial model in PostgreSQL with PostGIS, and layer publishing over WMS and WFS on Azure.",
+      "role": "I led the platform end to end, from architecture to deployment: the Angular viewer built on OpenLayers, the Java and Spring Boot services, the spatial model in PostgreSQL with PostGIS, and layer publishing over WMS and WFS on Azure.",
       "problem": "The region’s territorial data lived scattered across files and systems that did not talk to each other. Cross-referencing administrative boundaries, roads, seismic risk zones and protected areas meant requesting each layer separately and assembling it by hand, which left decisions about the territory to whoever could operate GIS software.",
       "solution": "A geospatial platform for the Tumbes region, built in coordination with Peru's Ministry of the Environment and modelled on the national georeferenced data platform. An interactive map viewer explores the territory through thematic layers: departmental and provincial boundaries, the national road network, seismic risk zones, historical events and protected natural areas. It offers three base maps (vector, satellite and topographic) with per-layer opacity, drawing tools, live location and dynamic coordinates.",
       "result": "The Tumbes territory is now one public address away, in a browser: stacked thematic layers, three base maps, measuring, drawing and live coordinates, with nothing to install."
@@ -186,8 +186,12 @@
     "empresa-eolica": {
       "title": "Wind Energy Company"
     },
-    "empresa-tecnologica": {
-      "title": "Technology Company"
+    "upeu": {
+      "title": "UPeU Portal",
+      "role": "I led the portal build: the Angular frontend, the Spring Boot backend with Spring Security and Spring Data JPA, the news and events CMS, the role-based admin panel and file storage on AWS.",
+      "problem": "The university ran disconnected websites for each campus and faculty, which produced inconsistent information and made navigation hard for students and applicants. Lead capture for admissions was manual, with no way to follow up properly.",
+      "solution": "A unified institutional portal bringing the three campuses together, streamlining admissions with online lead capture and giving centralised access to every digital platform the university runs. It includes a news and events CMS, a CRM-integrated admissions form and a role-based admin panel.",
+      "result": "The three campuses publish from one portal, and admissions captures and follows up leads online instead of by hand."
     },
     "repositorio-untumbes": {
       "title": "Academic Repository UNTUMBES",
@@ -236,7 +240,10 @@
     "pending": "Content pending.",
     "archive": "Other projects",
     "internal": "Internal system · no public access",
-    "archiveLabel": "Archive"
+    "archiveLabel": "Archive",
+    "previous": "Previous",
+    "next": "Next",
+    "more": "{{count}} more"
   },
   "stack": {
     "label": "Stack",

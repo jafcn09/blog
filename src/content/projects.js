@@ -1,5 +1,9 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import VT1 from '../assets/videotranscribe-1.webp'
+import VT2 from '../assets/videotranscribe-2.webp'
+import VT3 from '../assets/videotranscribe-3.webp'
+import UPEU1 from '../assets/upeu-1.webp'
 import REPOU1 from '../assets/repo-untumbes-1.webp'
 import PORTALU1 from '../assets/portal-untumbes-1.webp'
 import PORTALU2 from '../assets/portal-untumbes-2.webp'
@@ -21,7 +25,6 @@ import WASI1 from '../assets/wasi-1.webp'
 import WASI2 from '../assets/wasi-2.webp'
 import WASI3 from '../assets/wasi-3.webp'
 import WASI4 from '../assets/wasi-4.webp'
-import VIDEOTRANSCRIBE from '../assets/videotranscribe.jpg'
 import PRISMPR from '../assets/prismpr.jpg'
 import APPOINTMENTS from '../assets/appointments.jpg'
 import CODERESOLUTIONS from '../assets/coderesolutions.png'
@@ -50,7 +53,7 @@ export const FEATURED = [
     resultKey: 'projects.geoportal-tumbes.result',
     client: 'Gobierno Regional de Tumbes',
     year: '2026',
-    stack: ['Angular', 'Java 24', 'Spring Boot', 'PostGIS', 'PostgreSQL', 'OpenLayers', 'WMS/WFS', 'Azure', 'Python', 'TypeScript'],
+    stack: ['Angular', 'Java', 'Spring Boot', 'PostGIS', 'PostgreSQL', 'OpenLayers', 'WMS/WFS', 'Azure', 'Python', 'TypeScript'],
     link: 'https://ider.regiontumbes.gob.pe/geoportal/',
     image: GEO4,
     gallery: [GEO4, GEO2, GEO3, GEO1, GEO5, GEO6],
@@ -96,7 +99,8 @@ export const FEATURED = [
     year: '2025',
     stack: ['Angular', 'Python', 'OpenAI API', 'FastAPI', 'PostgreSQL', 'WebRTC', 'FFmpeg'],
     link: 'https://videotranscribe.untumbes.edu.pe/',
-    image: VIDEOTRANSCRIBE,
+    image: VT1,
+    gallery: [VT1, VT2, VT3],
   },
   {
     slug: 'cybertesis-unmsm',
@@ -186,10 +190,18 @@ export const ARCHIVE = [
     link: 'https://servizisolarisrls.com/', image: SERVIZI,
   },
   {
-    slug: 'empresa-tecnologica', titleKey: 'projects.empresa-tecnologica.title',
-    client: 'Servizi Solari', year: '2022', featured: false,
-    stack: ['React', 'GraphQL', 'Node.js', 'PostgreSQL'],
-    link: 'https://servizisolarisrls.com/', image: SERVIZI2,
+    slug: 'upeu',
+    titleKey: 'projects.upeu.title',
+    roleKey: 'projects.upeu.role',
+    problemKey: 'projects.upeu.problem',
+    solutionKey: 'projects.upeu.solution',
+    resultKey: 'projects.upeu.result',
+    client: 'Universidad Peruana Unión',
+    year: '2023',
+    featured: false,
+    stack: ['Angular', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Thymeleaf', 'MySQL', 'Docker', 'AWS', 'Bootstrap'],
+    link: 'https://upeu.edu.pe/',
+    image: UPEU1,
   },
   {
     slug: 'repositorio-untumbes',

@@ -58,10 +58,6 @@ const FeaturedWork = () => {
                   <p className="work__result">{result}</p>
                 )}
 
-                <ul className="work__stack">
-                  {project.stack.slice(0, 4).map((tech) => <li key={tech}>{tech}</li>)}
-                </ul>
-
                 <span className="work__open">{t('work.view')} &rarr;</span>
               </button>
             )

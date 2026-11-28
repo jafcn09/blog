@@ -125,7 +125,7 @@
   "projects": {
     "geoportal-tumbes": {
       "title": "GeoPortal Tumbes",
-      "role": "Lideré el desarrollo de la plataforma, de la arquitectura al despliegue: el visor en Angular con OpenLayers, los servicios en Java 24 y Spring Boot, el modelo espacial en PostgreSQL con PostGIS y la publicación de capas por WMS y WFS sobre Azure.",
+      "role": "Lideré el desarrollo de la plataforma, de la arquitectura al despliegue: el visor en Angular con OpenLayers, los servicios en Java y Spring Boot, el modelo espacial en PostgreSQL con PostGIS y la publicación de capas por WMS y WFS sobre Azure.",
       "problem": "La información territorial de la región vivía repartida entre archivos y sistemas que no se hablaban entre sí. Cruzar límites administrativos, red vial, zonas de riesgo sísmico y áreas protegidas exigía pedir cada capa por separado y montarla a mano, de modo que decidir sobre el territorio quedaba reservado a quien supiera manejar software SIG.",
       "solution": "Plataforma geoespacial para la región de Tumbes, desarrollada en coordinación con el Ministerio del Ambiente e inspirada en la Plataforma Nacional de Datos Georreferenciados. Un visor de mapas interactivo permite explorar el territorio con capas temáticas de límites departamentales y provinciales, red vial nacional, zonas de riesgo sísmico, eventos históricos y áreas naturales protegidas. Ofrece tres mapas base (vector, satélite y topográfico) con control de opacidad por capa, herramientas de dibujo, ubicación en tiempo real y coordenadas dinámicas.",
       "result": "Hoy el territorio de Tumbes se consulta desde una sola dirección pública y con un navegador: capas temáticas superpuestas, tres mapas base, medición, dibujo y coordenadas en vivo, sin instalar nada."
@@ -186,8 +186,12 @@
     "empresa-eolica": {
       "title": "Empresa Eólica"
     },
-    "empresa-tecnologica": {
-      "title": "Empresa Tecnológica"
+    "upeu": {
+      "title": "Portal UPeU",
+      "role": "Lideré el desarrollo del portal: el frontend en Angular, el backend en Spring Boot con Spring Security y Spring Data JPA, el CMS de noticias y eventos, el panel administrativo por roles y el almacenamiento de archivos en AWS.",
+      "problem": "La universidad contaba con múltiples sitios web desconectados para cada campus y facultad, generando información inconsistente y dificultando la navegación para estudiantes y postulantes. El proceso de captación de prospectos era manual y no se podía dar seguimiento adecuado a los interesados.",
+      "solution": "Portal institucional unificado que integra la información de los tres campus, facilita el proceso de admisión con captación de prospectos en línea y da acceso centralizado a todas las plataformas digitales de la universidad. Incluye CMS de noticias y eventos, formulario de admisión integrado con el CRM y panel administrativo por roles.",
+      "result": "Los tres campus publican desde un solo portal, y la admisión capta y da seguimiento a los interesados en línea en lugar de a mano."
     },
     "repositorio-untumbes": {
       "title": "Repositorio Académico UNTUMBES",
@@ -236,7 +240,10 @@
     "pending": "Contenido pendiente de redactar.",
     "archive": "Los demás proyectos",
     "internal": "Sistema interno · sin acceso público",
-    "archiveLabel": "Archivo"
+    "archiveLabel": "Archivo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "more": "{{count}} más"
   },
   "stack": {
     "label": "Stack",
