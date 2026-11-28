@@ -89,10 +89,14 @@ describe('Contact', () => {
       expect(document.querySelector(`input[type="hidden"][name="${campo}"]`), campo).not.toBeNull()
   })
 
-  test('ofrece los tres niveles de contacto', () => {
+  test('no repite los canales que ya estan en el hero', () => {
     render(<Contact />)
-    expect(document.querySelector('.copy-email')).not.toBeNull()
-    expect(document.querySelector('.contact__channels')).not.toBeNull()
-    expect(document.querySelector('.contact__form')).not.toBeNull()
+    expect(document.querySelector('.contact__channels')).toBeNull()
+    expect(document.body.innerHTML).not.toMatch(/linkedin\.com|github\.com/i)
+  })
+
+  test('no escribe la direccion de correo en texto plano', () => {
+    render(<Contact />)
+    expect(document.body.textContent).not.toContain('@outlook.es')
   })
 })

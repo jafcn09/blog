@@ -6,6 +6,10 @@ import { useProjectRoute } from './useProjectRoute'
 import ProjectPanel from './ProjectPanel'
 import './work.css'
 
+// Del mas reciente al mas antiguo. El sort de JavaScript es estable desde
+// ES2019, asi que dentro de un mismo ano se respeta el orden del catalogo.
+const porAno = (a, b) => parseInt(b.year, 10) - parseInt(a.year, 10)
+
 // Una fila con caso escrito abre el panel; una sin el enlaza al sitio. Obligar a
 // abrir un panel vacio seria peor que mandar al proyecto directamente.
 const ProjectArchive = () => {
@@ -28,7 +32,7 @@ const ProjectArchive = () => {
         </div>
 
         <ul className="archive__list">
-          {ARCHIVE.map((project) => {
+          {[...ARCHIVE].sort(porAno).map((project) => {
             const meta = (
               <>
                 <span className="archive__year">{project.year}</span>

@@ -26,11 +26,6 @@
   "contact": {
     "label": "Contacto",
     "title": "Hablemos",
-    "tiers": {
-      "instant": "Un clic",
-      "channel": "Donde ya estás",
-      "form": "Si prefieres escribir"
-    },
     "form": {
       "email": "Tu correo",
       "message": "Mensaje (opcional)",
@@ -40,9 +35,6 @@
       "emailRequired": "Necesito tu correo para poder responderte.",
       "emailInvalid": "Ese correo no parece válido. Revísalo y lo intento de nuevo."
     },
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "copyFailed": "No se pudo copiar; selecciónalo a mano",
     "sending": "Enviando…",
     "sent": "Mensaje enviado. Te respondo pronto.",
     "failed": "No pude enviarlo. Tu mensaje sigue aquí: inténtalo otra vez o escríbeme al correo.",

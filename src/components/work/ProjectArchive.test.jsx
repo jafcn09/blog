@@ -50,3 +50,22 @@ describe('ProjectArchive', () => {
     expect(document.getElementById('archive')).not.toBeNull()
   })
 })
+
+describe('ProjectArchive: orden', () => {
+  test('los proyectos van del mas reciente al mas antiguo', () => {
+    render(<ProjectArchive />)
+    const anos = [...document.querySelectorAll('.archive__year')]
+      .map((n) => parseInt(n.textContent, 10))
+    const ordenados = [...anos].sort((a, b) => b - a)
+    expect(anos).toEqual(ordenados)
+  })
+
+  test('dentro del mismo ano el orden es estable, no aleatorio', () => {
+    const { unmount } = render(<ProjectArchive />)
+    const primera = [...document.querySelectorAll('.archive__name')].map((n) => n.textContent)
+    unmount()
+    render(<ProjectArchive />)
+    const segunda = [...document.querySelectorAll('.archive__name')].map((n) => n.textContent)
+    expect(segunda).toEqual(primera)
+  })
+})

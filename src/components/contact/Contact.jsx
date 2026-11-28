@@ -2,8 +2,7 @@ import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import emailjs from '@emailjs/browser'
 import { toast } from 'react-toastify'
-import { FiLinkedin, FiGithub, FiSend } from 'react-icons/fi'
-import CopyEmail from './CopyEmail'
+import { FiSend } from 'react-icons/fi'
 import './contact.css'
 
 const EMAIL = 'jafetcanepa@outlook.es'
@@ -62,24 +61,7 @@ const Contact = () => {
         </div>
 
         <div className="contact__grid">
-          <div className="contact__direct">
-            <p className="contact__tier">{t('contact.tiers.instant')}</p>
-            <CopyEmail address={EMAIL} />
-
-            <p className="contact__tier">{t('contact.tiers.channel')}</p>
-            <div className="contact__channels">
-              <a href="https://www.linkedin.com/in/jafetcanepa/" target="_blank" rel="noreferrer">
-                <FiLinkedin aria-hidden="true" /> LinkedIn
-              </a>
-              <a href="https://github.com/jafcn09" target="_blank" rel="noreferrer">
-                <FiGithub aria-hidden="true" /> GitHub
-              </a>
-            </div>
-          </div>
-
           <form ref={form} className="contact__form" onSubmit={enviar} noValidate>
-            <p className="contact__tier">{t('contact.tiers.form')}</p>
-
             {/* La plantilla de EmailJS espera name y subject: se mandan con un
                 valor por defecto en lugar de pedirselos al visitante. */}
             <input type="hidden" name="name" value={correo || EMAIL} readOnly />
@@ -116,8 +98,9 @@ const Contact = () => {
               {enviando ? t('contact.sending') : t('contact.form.submit')}
             </button>
 
-            <p className="contact__promise">{t('contact.promise')}</p>
           </form>
+
+          <p className="contact__promise">{t('contact.promise')}</p>
         </div>
       </div>
     </section>

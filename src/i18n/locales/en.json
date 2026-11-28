@@ -26,11 +26,6 @@
   "contact": {
     "label": "Contact",
     "title": "Let's talk",
-    "tiers": {
-      "instant": "One click",
-      "channel": "Where you already are",
-      "form": "If you prefer writing"
-    },
     "form": {
       "email": "Your email",
       "message": "Message (optional)",
@@ -40,9 +35,6 @@
       "emailRequired": "I need your email to be able to reply.",
       "emailInvalid": "That email doesn't look right. Check it and I'll try again."
     },
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyFailed": "Couldn't copy; select it by hand",
     "sending": "Sending…",
     "sent": "Message sent. I’ll get back to you soon.",
     "failed": "I couldn't send it. Your message is still here: try again or email me.",
