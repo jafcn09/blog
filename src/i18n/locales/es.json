@@ -190,10 +190,18 @@
       "title": "Empresa Tecnológica"
     },
     "repositorio-untumbes": {
-      "title": "Repositorio Académico UNTUMBES"
+      "title": "Repositorio Académico UNTUMBES",
+      "role": "Lideré el desarrollo del repositorio: la interfaz en Angular, la capa de datos en GraphQL sobre Node.js y el modelo en PostgreSQL, con la búsqueda avanzada sobre el fondo documental.",
+      "problem": "La producción académica de la universidad —tesis, trabajos de investigación, documentos— existía en archivos dispersos sin un lugar donde consultarla. Lo que no se encuentra, no se cita.",
+      "solution": "Sistema de gestión y consulta de trabajos académicos, tesis y documentos de investigación de la Universidad Nacional de Tumbes con búsqueda avanzada.",
+      "result": "El fondo académico de la universidad se consulta en línea desde su propio dominio, con búsqueda avanzada sobre tesis y documentos de investigación."
     },
     "portal-untumbes": {
-      "title": "Portal UNTUMBES"
+      "title": "Portal UNTUMBES",
+      "role": "Lideré el desarrollo del portal: la interfaz en Angular y los servicios en Spring Boot, Golang y NestJS sobre MySQL, con Redis como capa de caché.",
+      "problem": "La información institucional de la universidad —académica, de admisión, eventos y noticias— vivía repartida y desactualizada, y los procesos administrativos seguían fuera de línea.",
+      "solution": "Portal institucional completo con información académica, admisión, eventos, noticias y gestión de procesos administrativos universitarios.",
+      "result": "La universidad publica y gestiona desde un solo portal su información académica, su proceso de admisión, sus eventos y sus trámites administrativos."
     },
     "tramite-documentario": {
       "title": "Trámite Documentario Digital"

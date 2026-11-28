@@ -190,10 +190,18 @@
       "title": "Technology Company"
     },
     "repositorio-untumbes": {
-      "title": "Academic Repository UNTUMBES"
+      "title": "Academic Repository UNTUMBES",
+      "role": "I led the repository build: the Angular interface, the GraphQL data layer on Node.js and the PostgreSQL model, with advanced search across the document collection.",
+      "problem": "The university’s academic output — theses, research papers, documents — lived in scattered files with nowhere to consult it. What cannot be found does not get cited.",
+      "solution": "Management and consultation system for academic works, theses and research documents from the National University of Tumbes with advanced search.",
+      "result": "The university’s academic collection is searchable online from its own domain, across theses and research documents."
     },
     "portal-untumbes": {
-      "title": "UNTUMBES Portal"
+      "title": "UNTUMBES Portal",
+      "role": "I led the portal build: the Angular interface and services in Spring Boot, Golang and NestJS on MySQL, with Redis as the cache layer.",
+      "problem": "The university’s institutional information — academic, admissions, events and news — was scattered and out of date, and administrative processes were still offline.",
+      "solution": "Complete institutional portal with academic information, admissions, events, news and management of university administrative processes.",
+      "result": "The university publishes and runs its academic information, admissions process, events and administrative procedures from a single portal."
     },
     "tramite-documentario": {
       "title": "Digital Documentary Procedures"

@@ -1,5 +1,8 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import REPOU1 from '../assets/repo-untumbes-1.webp'
+import PORTALU1 from '../assets/portal-untumbes-1.webp'
+import PORTALU2 from '../assets/portal-untumbes-2.webp'
 import USIL1 from '../assets/appusil-1.webp'
 import USIL2 from '../assets/appusil-2.webp'
 import USIL3 from '../assets/appusil-3.webp'
@@ -189,16 +192,33 @@ export const ARCHIVE = [
     link: 'https://servizisolarisrls.com/', image: SERVIZI2,
   },
   {
-    slug: 'repositorio-untumbes', titleKey: 'projects.repositorio-untumbes.title',
-    client: 'Universidad Nacional de Tumbes', year: '2024', featured: false,
+    slug: 'repositorio-untumbes',
+    titleKey: 'projects.repositorio-untumbes.title',
+    roleKey: 'projects.repositorio-untumbes.role',
+    problemKey: 'projects.repositorio-untumbes.problem',
+    solutionKey: 'projects.repositorio-untumbes.solution',
+    resultKey: 'projects.repositorio-untumbes.result',
+    client: 'Universidad Nacional de Tumbes',
+    year: '2024',
+    featured: false,
     stack: ['Angular', 'GraphQL', 'Node.js', 'PostgreSQL'],
-    link: 'https://repositorio.untumbes.edu.pe/', image: REPOSITORIO,
+    link: 'https://repositorio.untumbes.edu.pe/',
+    image: REPOU1,
   },
   {
-    slug: 'portal-untumbes', titleKey: 'projects.portal-untumbes.title',
-    client: 'Universidad Nacional de Tumbes', year: '2024', featured: false,
-    stack: ['Angular', 'SpringBoot', 'MySQL', 'Golang', 'NestJs', 'Redis'],
-    link: 'https://untumbes.edu.pe/', image: UNTUMBES,
+    slug: 'portal-untumbes',
+    titleKey: 'projects.portal-untumbes.title',
+    roleKey: 'projects.portal-untumbes.role',
+    problemKey: 'projects.portal-untumbes.problem',
+    solutionKey: 'projects.portal-untumbes.solution',
+    resultKey: 'projects.portal-untumbes.result',
+    client: 'Universidad Nacional de Tumbes',
+    year: '2024',
+    featured: false,
+    stack: ['Angular', 'Spring Boot', 'Golang', 'NestJS', 'MySQL', 'Redis'],
+    link: 'https://untumbes.edu.pe/',
+    image: PORTALU1,
+    gallery: [PORTALU1, PORTALU2],
   },
   {
     slug: 'tramite-documentario', titleKey: 'projects.tramite-documentario.title',
