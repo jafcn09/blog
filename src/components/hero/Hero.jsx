@@ -5,6 +5,7 @@ import { display } from '../../content/placeholder'
 import AvailabilityBadge from './AvailabilityBadge'
 import ThemeLangControls from '../common/ThemeLangControls'
 import CV from '../../assets/CURRICULUMVITAE-JHAFETCANEPAMACEDA.pdf'
+import RETRATO from '../../assets/retrato.jpeg'
 import './hero.css'
 
 const Hero = () => {
@@ -17,6 +18,7 @@ const Hero = () => {
       </div>
 
       <div className="container hero__container">
+        <div className="hero__content">
         <AvailabilityBadge available={HERO.available} />
 
         <h1 className="hero__claim">
@@ -44,6 +46,15 @@ const Hero = () => {
           <a href="https://www.linkedin.com/in/jafetcanepa/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://github.com/jafcn09" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
+        </div>
+
+        <figure className="hero__portrait">
+          <img src={RETRATO} alt={t('hero.portrait.alt')} loading="lazy" decoding="async" />
+          <figcaption>
+            <span className="hero__portrait-name">Jhafet Cánepa</span>
+            <span className="hero__portrait-place">{t('hero.portrait.place')}</span>
+          </figcaption>
+        </figure>
       </div>
     </header>
   )

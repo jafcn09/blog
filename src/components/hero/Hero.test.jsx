@@ -71,3 +71,24 @@ describe('Hero: la palabra acentuada', () => {
     expect(document.querySelector('.hero__claim').textContent).not.toContain('<em>')
   })
 })
+
+describe('Hero: el retrato', () => {
+  test('muestra el retrato con texto alternativo descriptivo', () => {
+    renderHero()
+    const img = document.querySelector('.hero__portrait img')
+    expect(img).not.toBeNull()
+    expect(img.getAttribute('alt')).toMatch(/\w{4,}/)
+  })
+
+  test('el retrato no bloquea el render del titular', () => {
+    renderHero()
+    const img = document.querySelector('.hero__portrait img')
+    expect(img).toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('decoding', 'async')
+  })
+
+  test('la credencial lleva el nombre, que salio del titular', () => {
+    renderHero()
+    expect(document.querySelector('.hero__portrait-name').textContent).toMatch(/Jhafet/i)
+  })
+})

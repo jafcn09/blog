@@ -354,6 +354,10 @@
     "links": {
       "label": "Links",
       "cv": "Resume"
+    },
+    "portrait": {
+      "alt": "Portrait of Jhafet Cánepa",
+      "place": "Tumbes, Peru"
     }
   },
   "projects": {
