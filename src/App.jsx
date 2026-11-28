@@ -12,6 +12,7 @@ import Credentials from './components/credentials/Credentials'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 import CookieNotice from './components/cookies/CookieNotice'
+import VisitCounter from './components/visits/VisitCounter'
 
 const App = () => {
   const { i18n } = useTranslation()
@@ -55,6 +56,7 @@ const App = () => {
         <ProjectArchive/>
         <Contact/>
         <Footer/>
+        <VisitCounter/>
         <CookieNotice/>
         <ToastContainer
           position="bottom-right"
