@@ -147,8 +147,8 @@
     "videotranscribe": {
       "title": "VideoTranscribe - UNTUMBES",
       "role": "I led the platform: the Angular interface, the Python and FastAPI transcription services, media processing with FFmpeg and in-browser capture with WebRTC.",
-      "problem": "The university’s recordings went untranscribed because doing it by hand does not scale. Without text, a recorded lecture cannot be searched, quoted or reused as study material.",
-      "solution": "Video transcription platform with artificial intelligence developed for the National University of Tumbes. Automatically converts video to text regardless of language, allows uploading local files, pasting video URLs, recording audio directly from the browser and generates accurate transcriptions with automatic summaries.",
+      "problem": "The National University of Tumbes produces large volumes of video — lectures, meetings and institutional events — with no written record. Faculty and staff needed to turn that material into searchable, shareable text without paying for an external service.",
+      "solution": "A web platform that lets the university community transcribe video and audio on their own, with several input sources, selection of specific segments and automatic summaries, through a guided four-step flow.",
       "result": "The university turns audio and video into text in any language from a file, a URL or a recording made on the spot, and gets an automatic summary with it."
     },
     "prism-pr": {

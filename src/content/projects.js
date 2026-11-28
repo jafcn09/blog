@@ -1,8 +1,7 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import VIDEOTRANSCRIBE from '../assets/videotranscribe.jpg'
 import VT1 from '../assets/videotranscribe-1.webp'
-import VT2 from '../assets/videotranscribe-2.webp'
-import VT3 from '../assets/videotranscribe-3.webp'
 import UPEU1 from '../assets/upeu-1.webp'
 import REPOU1 from '../assets/repo-untumbes-1.webp'
 import PORTALU1 from '../assets/portal-untumbes-1.webp'
@@ -99,8 +98,8 @@ export const FEATURED = [
     year: '2025',
     stack: ['Angular', 'Python', 'OpenAI API', 'FastAPI', 'PostgreSQL', 'WebRTC', 'FFmpeg'],
     link: 'https://videotranscribe.untumbes.edu.pe/',
-    image: VT1,
-    gallery: [VT1, VT2, VT3],
+    image: VIDEOTRANSCRIBE,
+    gallery: [VIDEOTRANSCRIBE, VT1],
   },
   {
     slug: 'cybertesis-unmsm',
