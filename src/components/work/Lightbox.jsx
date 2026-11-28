@@ -39,9 +39,11 @@ const Lightbox = ({ shots, index = 0, alt, onClose }) => {
         className="lightbox"
         onClick={(event) => event.stopPropagation()}
       >
-        <button className="lightbox__close" onClick={onClose} aria-label={t('work.close')}>
-          <MdClose />
-        </button>
+        <div className="lightbox__bar">
+          <button className="lightbox__close" onClick={onClose} aria-label={t('work.close')}>
+            <MdClose />
+          </button>
+        </div>
 
         <figure className="lightbox__current">
           <img key={shots[actual]} src={shots[actual]} alt={`${alt} ${actual + 1}`} />
@@ -49,24 +51,27 @@ const Lightbox = ({ shots, index = 0, alt, onClose }) => {
 
         {varias && (
           <>
-            <button
-              className="lightbox__nav lightbox__nav--prev"
-              onClick={() => ir(-1)}
-              aria-label={t('work.previous')}
-            >
-              <MdChevronLeft />
-            </button>
-            <button
-              className="lightbox__nav lightbox__nav--next"
-              onClick={() => ir(1)}
-              aria-label={t('work.next')}
-            >
-              <MdChevronRight />
-            </button>
+            <div className="lightbox__controls">
+              <button
+                className="lightbox__nav lightbox__nav--prev"
+                onClick={() => ir(-1)}
+                aria-label={t('work.previous')}
+              >
+                <MdChevronLeft />
+              </button>
 
-            <p className="lightbox__counter">
-              {actual + 1} / {shots.length}
-            </p>
+              <p className="lightbox__counter">
+                {actual + 1} / {shots.length}
+              </p>
+
+              <button
+                className="lightbox__nav lightbox__nav--next"
+                onClick={() => ir(1)}
+                aria-label={t('work.next')}
+              >
+                <MdChevronRight />
+              </button>
+            </div>
 
             <div className="lightbox__thumbs">
               {shots.map((shot, n) => (

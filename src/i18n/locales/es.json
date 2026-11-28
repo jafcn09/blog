@@ -243,7 +243,7 @@
     "archiveLabel": "Archivo",
     "previous": "Anterior",
     "next": "Siguiente",
-    "more": "{{count}} más"
+    "seeAll": "Ver las {{count}} capturas"
   },
   "stack": {
     "label": "Stack",

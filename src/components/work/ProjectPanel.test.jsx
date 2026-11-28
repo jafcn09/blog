@@ -94,12 +94,6 @@ describe('ProjectPanel: las fotos', () => {
     expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(3)
   })
 
-  test('dice cuantas quedan sin mostrar', () => {
-    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
-    const resto = conGaleria.gallery.length - 3
-    expect(document.querySelector('.project-panel__more').textContent).toContain(String(resto))
-  })
-
   test('pulsar una foto abre el carrusel en esa foto', () => {
     render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
     expect(document.querySelector('.lightbox')).toBeNull()
@@ -121,5 +115,43 @@ describe('ProjectPanel: comodidad de lectura', () => {
     const { readFileSync } = await import('node:fs')
     const css = readFileSync('src/components/work/work.css', 'utf8')
     expect(css).toMatch(/\.project-panel__body p \{[^}]*max-width:\s*var\(--prose-max\)/)
+  })
+})
+
+describe('ProjectPanel en movil', () => {
+  const conGaleria = FEATURED.find((p) => p.gallery && p.gallery.length > 3)
+
+  test('el boton de cerrar vive en una barra, no flotando sobre la foto', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    const cerrar = document.querySelector('.project-panel__close')
+    expect(cerrar.closest('.project-panel__bar')).not.toBeNull()
+  })
+
+  test('hay un boton explicito para ver todas las capturas', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    const ver = document.querySelector('.project-panel__see-all')
+    expect(ver).not.toBeNull()
+    expect(ver.textContent).toContain(String(conGaleria.gallery.length))
+  })
+
+  test('ese boton abre el carrusel en la primera foto', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    fireEvent.click(document.querySelector('.project-panel__see-all'))
+    expect(document.querySelector('.lightbox__current img').getAttribute('src'))
+      .toBe(conGaleria.gallery[0])
+  })
+
+  test('en movil solo se ve una captura: el resto se oculta por CSS', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    expect(css).toMatch(/\.project-panel__shots\.is-gallery[^{]*>\s*\*\s*\+\s*\*\s*\{[^}]*display:\s*none/)
+  })
+
+  test('la tira de capturas ya no se desplaza en horizontal', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    const bloque = css.match(/\.project-panel__shots\.is-gallery \{[^}]*\}/)?.[0] ?? ''
+    expect(bloque).not.toMatch(/overflow-x:\s*auto/)
+    expect(bloque).not.toMatch(/scroll-snap/)
   })
 })

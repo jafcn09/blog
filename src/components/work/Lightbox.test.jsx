@@ -69,3 +69,28 @@ describe('Lightbox', () => {
     expect(document.activeElement).toBe(caja)
   })
 })
+
+describe('Lightbox en movil', () => {
+  test('los controles van en una fila, no superpuestos a la foto', () => {
+    abrir()
+    const fila = document.querySelector('.lightbox__controls')
+    expect(fila).not.toBeNull()
+    expect(fila.querySelector('.lightbox__nav--prev')).not.toBeNull()
+    expect(fila.querySelector('.lightbox__nav--next')).not.toBeNull()
+    expect(fila.querySelector('.lightbox__counter')).not.toBeNull()
+  })
+
+  test('el boton de cerrar esta dentro del area visible, no en negativo', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    const bloque = css.match(/\.lightbox__close \{[^}]*\}/)?.[0] ?? ''
+    expect(bloque).not.toMatch(/top:\s*calc\(-1/)
+    expect(bloque).not.toMatch(/position:\s*absolute/)
+  })
+
+  test('nada del visor puede desbordar a lo ancho', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    expect(css).toMatch(/\.lightbox \{[^}]*max-width:\s*min\(/)
+  })
+})

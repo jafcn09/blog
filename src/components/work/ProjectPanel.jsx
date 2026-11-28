@@ -51,9 +51,15 @@ const ProjectPanel = ({ project, onClose }) => {
         className="project-panel"
         onClick={(event) => event.stopPropagation()}
       >
-        <button className="project-panel__close" onClick={onClose} aria-label={t('work.close')}>
-          <MdClose />
-        </button>
+        <div className="project-panel__bar">
+          <p className="project-panel__meta">
+            <span>{project.year}</span>
+            <span>{project.client}</span>
+          </p>
+          <button className="project-panel__close" onClick={onClose} aria-label={t('work.close')}>
+            <MdClose />
+          </button>
+        </div>
 
         <div className={`project-panel__shots ${shots.length > 1 ? 'is-gallery' : ''}`}>
           {shots.slice(0, VISIBLES).map((shot, index) => (
@@ -65,19 +71,21 @@ const ProjectPanel = ({ project, onClose }) => {
               aria-label={`${t(project.titleKey)} ${index + 1}`}
             >
               <LazyImage src={shot} alt={`${t(project.titleKey)} ${index + 1}`} />
-              {index === VISIBLES - 1 && restantes > 0 && (
-                <span className="project-panel__more">+{restantes}</span>
-              )}
             </button>
           ))}
         </div>
 
-        <div className="project-panel__body">
-          <p className="project-panel__meta">
-            <span>{project.year}</span>
-            <span>{project.client}</span>
-          </p>
+        {shots.length > 1 && (
+          <button
+            type="button"
+            className="project-panel__see-all"
+            onClick={() => setFoto(0)}
+          >
+            {t('work.seeAll', { count: shots.length })}
+          </button>
+        )}
 
+        <div className="project-panel__body">
           <h2 id={titleId} className="project-panel__title">{t(project.titleKey)}</h2>
 
           <p className="project-panel__role">{display(t(project.roleKey), t('work.pending'))}</p>
