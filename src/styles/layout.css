@@ -2,7 +2,7 @@
     --content-max: 72rem;
     --prose-max: 40rem;
     --gutter: clamp(1rem, 5vw, 2rem);
-    --section-y: clamp(4rem, 10vw, 8rem);
+    --section-y: clamp(2.5rem, 5vw, 4.5rem);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -81,81 +81,33 @@ section section {
     .grid-12 { grid-template-columns: repeat(12, 1fr); }
 }
 
-/* Reubicados desde index.css, donde pisaban al sistema por orden de cascada.
-   Sin cambios de declaracion: el rediseno del boton es la Task 2. */
+/* Boton del sistema. inline-flex con gap para que el icono no se pegue al
+   texto, y todo en tokens. */
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
     width: max-content;
-    display: inline-block;
-    color: var(--accent);
-    padding: 0.625rem 1.25rem;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
+    padding: var(--space-3) var(--space-5);
     border: 1px solid var(--border);
-    transition: var(--transition);
+    border-radius: var(--radius-sm);
     background: transparent;
-    backdrop-filter: blur(10px);
-    position: relative;
-    overflow: hidden;
-    font-weight: 500;
-    font-size: 0.875rem;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
-}
-
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg,
-        transparent 40%,
-        rgba(255, 255, 255, 0.1) 50%,
-        transparent 60%);
-    transform: translateX(-100%);
-    transition: transform 0.35s;
-}
-
-.btn:hover::before {
-    transform: translateX(100%);
-}
-
-.btn:hover {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-.btn:active {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-}
-
-.btn-primary:hover {
-    background: var(--accent-fill);
-    border-color: var(--accent-fill);
-}
-
-.btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--border);
-}
-
-.btn-secondary:hover {
-    background: var(--surface);
-    border-color: var(--accent);
     color: var(--accent);
+    font-family: inherit;
+    font-weight: var(--weight-ui);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
+
+
+
+
+
+
+
+
 
 @media (hover: none) and (pointer: coarse) {
     .btn:hover {

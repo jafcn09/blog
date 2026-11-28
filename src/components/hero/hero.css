@@ -1,6 +1,6 @@
 .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: min(100svh, 46rem);
     display: flex;
     align-items: center;
     padding-block: var(--section-y);
@@ -227,34 +227,8 @@
     border-color: var(--accent);
 }
 
-.hero__controls {
-    position: absolute;
-    top: var(--space-5);
-    right: var(--gutter);
-    display: flex;
-    gap: var(--space-3);
-}
 
-.hero__control-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--border-interactive);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    cursor: pointer;
-    transition: color 200ms ease, border-color 200ms ease;
-}
 
-.hero__control-btn:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
 
 /* El texto sube tras una mascara en vez de deslizarse entero: la revelacion se
    lee como tipografica y no como un bloque moviendose. */

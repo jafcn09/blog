@@ -4,7 +4,7 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Preloader from './components/preloader/Preloader'
 import Hero from './components/hero/Hero'
-import Nav from './components/nav/Nav'
+import TopBar from './components/topbar/TopBar'
 import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
 import ProjectArchive from './components/work/ProjectArchive'
@@ -46,8 +46,8 @@ const App = () => {
   return (
     <>
         <Preloader />
+        <TopBar/>
         <Hero/>
-        <Nav/>
         <FeaturedWork/>
         <Stack/>
         <Events/>

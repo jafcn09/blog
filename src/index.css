@@ -39,13 +39,7 @@ html{
     }
 }
 
-.animate-fade-in-up {
-    animation: fadeInUp 0.35s ease-out forwards;
-}
 
-.animate-fade-in {
-    animation: fadeIn 0.35s ease-out forwards;
-}
 
 :root[data-theme="dark"] ::-webkit-scrollbar,
 :root ::-webkit-scrollbar {
@@ -100,9 +94,6 @@ section > h2{
     margin-bottom: 3rem;
 }
 
-.text-light {
-    color: var(--text-secondary);
-}
 
 a {
     color: var(--accent);
@@ -147,29 +138,8 @@ img:hover {
     transform: scale(1.02);
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-.glass-effect {
-    backdrop-filter: blur(12px);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-}
 
-:root[data-theme="light"] .glass-effect {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-}
 
 .card {
     background: var(--surface);

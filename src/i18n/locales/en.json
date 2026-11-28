@@ -5,10 +5,11 @@
     "user": "User"
   },
   "nav": {
-    "home": "Home",
-    "about": "About",
-    "experience": "Experience",
-    "portfolio": "Portfolio",
+    "label": "Sections",
+    "work": "Work",
+    "stack": "Stack",
+    "events": "Training",
+    "archive": "Archive",
     "contact": "Contact"
   },
   "header": {

@@ -60,3 +60,18 @@ describe('secciones anidadas', () => {
     expect(css).toMatch(/section\s+section\s*\{[^}]*padding-block:\s*0/)
   })
 })
+
+describe('botones', () => {
+  test('el boton es flex con separacion, para que el icono no se pegue al texto', () => {
+    const btn = css.match(/\n\.btn \{[^}]*\}/)?.[0] ?? ''
+    expect(btn).toMatch(/display:\s*inline-flex/)
+    expect(btn).toMatch(/gap:\s*var\(--space-/)
+    expect(btn).toMatch(/align-items:\s*center/)
+  })
+
+  test('usa los tokens del sistema, no valores sueltos', () => {
+    const btn = css.match(/\n\.btn \{[^}]*\}/)?.[0] ?? ''
+    expect(btn).toMatch(/padding:\s*var\(--space-/)
+    expect(btn).toMatch(/font-size:\s*var\(--text-/)
+  })
+})

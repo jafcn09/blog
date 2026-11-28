@@ -55,11 +55,9 @@ describe('Hero', () => {
     expect(document.body.textContent).not.toContain('[[RELLENAR')
   })
 
-  test('los controles de tema e idioma no cuelgan del contenedor limitado', () => {
+  test('los controles de tema e idioma viven en la barra, no duplicados aqui', () => {
     renderHero()
-    const controls = document.querySelector('.hero__controls')
-    expect(controls).not.toBeNull()
-    expect(controls.closest('.container')).toBeNull()
+    expect(document.querySelector('.hero__controls')).toBeNull()
   })
 })
 

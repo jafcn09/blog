@@ -3,7 +3,6 @@ import { useTranslation, Trans } from 'react-i18next'
 import { HERO } from '../../content/hero'
 import { display } from '../../content/placeholder'
 import AvailabilityBadge from './AvailabilityBadge'
-import ThemeLangControls from '../common/ThemeLangControls'
 import LazyImage from '../common/LazyImage'
 import { FaRegEnvelope, FaLinkedinIn, FaGithub } from 'react-icons/fa6'
 import RETRATO from '../../assets/retrato.jpeg'
@@ -18,10 +17,6 @@ const Hero = () => {
 
   return (
     <header id="hero" className="hero">
-      <div className="hero__controls">
-        <ThemeLangControls prefix="hero" />
-      </div>
-
       <div className="container hero__container">
         <div className="hero__meta">
           <AvailabilityBadge available={HERO.available} />
