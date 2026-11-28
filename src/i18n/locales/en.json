@@ -123,6 +123,13 @@
     }
   },
   "projects": {
+    "geoportal-tumbes": {
+      "title": "GeoPortal Tumbes",
+      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
+      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
+      "solution": "A geospatial platform for the Tumbes region, built in coordination with Peru's Ministry of the Environment and modelled on the national georeferenced data platform. An interactive map viewer explores the territory through thematic layers: departmental and provincial boundaries, the national road network, seismic risk zones, historical events and protected natural areas. It offers three base maps (vector, satellite and topographic) with per-layer opacity, drawing tools, live location and dynamic coordinates.",
+      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+    },
     "wasi": {
       "title": "wasi",
       "role": "[[RELLENAR: what YOU did specifically, not the team]]",

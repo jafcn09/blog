@@ -1,5 +1,11 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import GEO1 from '../assets/geoportal-1.webp'
+import GEO2 from '../assets/geoportal-2.webp'
+import GEO3 from '../assets/geoportal-3.webp'
+import GEO4 from '../assets/geoportal-4.webp'
+import GEO5 from '../assets/geoportal-5.webp'
+import GEO6 from '../assets/geoportal-6.webp'
 import WASI1 from '../assets/wasi-1.webp'
 import WASI2 from '../assets/wasi-2.webp'
 import WASI3 from '../assets/wasi-3.webp'
@@ -24,6 +30,21 @@ import SERIOUSGAME from '../assets/seriousgame.jpg'
 
 export const FEATURED = [
   {
+    slug: 'geoportal-tumbes',
+    featured: true,
+    titleKey: 'projects.geoportal-tumbes.title',
+    roleKey: 'projects.geoportal-tumbes.role',
+    problemKey: 'projects.geoportal-tumbes.problem',
+    solutionKey: 'projects.geoportal-tumbes.solution',
+    resultKey: 'projects.geoportal-tumbes.result',
+    client: 'Gobierno Regional de Tumbes · MINAM',
+    year: '2026',
+    stack: ['Angular', 'Java 24', 'Spring Boot', 'PostGIS', 'PostgreSQL', 'OpenLayers', 'WMS/WFS', 'Azure', 'Python', 'TypeScript'],
+    link: 'https://ider.regiontumbes.gob.pe/geoportal/',
+    image: GEO4,
+    gallery: [GEO4, GEO2, GEO3, GEO1, GEO5, GEO6],
+  },
+  {
     slug: 'wasi',
     featured: true,
     titleKey: 'projects.wasi.title',
@@ -31,7 +52,7 @@ export const FEATURED = [
     problemKey: 'projects.wasi.problem',
     solutionKey: 'projects.wasi.solution',
     resultKey: 'projects.wasi.result',
-    client: 'Producto propio',
+    client: 'CodeResolutions',
     year: '2026',
     stack: ['Angular', 'Go', 'Flutter', 'PostgreSQL', 'MapLibre GL', 'Supabase', 'Python', 'WebSockets', 'TypeScript', 'Riverpod'],
     link: 'https://wasi-peru.vercel.app/',

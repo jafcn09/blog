@@ -123,6 +123,13 @@
     }
   },
   "projects": {
+    "geoportal-tumbes": {
+      "title": "GeoPortal Tumbes",
+      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
+      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
+      "solution": "Plataforma geoespacial para la región de Tumbes, desarrollada en coordinación con el Ministerio del Ambiente e inspirada en la Plataforma Nacional de Datos Georreferenciados. Un visor de mapas interactivo permite explorar el territorio con capas temáticas de límites departamentales y provinciales, red vial nacional, zonas de riesgo sísmico, eventos históricos y áreas naturales protegidas. Ofrece tres mapas base (vector, satélite y topográfico) con control de opacidad por capa, herramientas de dibujo, ubicación en tiempo real y coordenadas dinámicas.",
+      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+    },
     "wasi": {
       "title": "wasi",
       "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
