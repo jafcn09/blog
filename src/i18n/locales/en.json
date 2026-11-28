@@ -28,7 +28,6 @@
     "certifications_desc": "20+ international certifications"
   },
   "experience": {
-    "title": "Technical Skills",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
@@ -214,5 +213,9 @@
     "result": "The result",
     "pending": "Content pending.",
     "archive": "Other projects"
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "What I build it with"
   }
 }

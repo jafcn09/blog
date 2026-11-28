@@ -28,7 +28,6 @@
     "certifications_desc": "20+ certificaciones internacionales"
   },
   "experience": {
-    "title": "Habilidades Técnicas",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de Datos",
@@ -214,5 +213,9 @@
     "result": "El resultado",
     "pending": "Contenido pendiente de redactar.",
     "archive": "Resto de proyectos"
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "Con qué lo construyo"
   }
 }

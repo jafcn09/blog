@@ -6,7 +6,7 @@ import Preloader from './components/preloader/Preloader'
 import Hero from './components/hero/Hero'
 import Nav from './components/nav/Nav'
 import About from './components/about/About'
-import Experience from './components/experience/Experience'
+import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
 import Conferences from './components/conferences/Conferences'
 import Contact from './components/contact/Contact'
@@ -49,7 +49,7 @@ const App = () => {
         <Hero/>
         <Nav/>
         <About/>
-        <Experience/>
+        <Stack/>
         <FeaturedWork/>
         <Conferences/>
         <Contact/>

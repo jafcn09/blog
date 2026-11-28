@@ -45,9 +45,9 @@ const Nav = () => {
           <AiOutlineUser/>
         </a>
         <a
-          href="#experience"
-          onClick={() => setActiveNav('#experience')}
-          className={activeNav === '#experience' ? 'nav__link active' : 'nav__link'}
+          href="#stack"
+          onClick={() => setActiveNav('#stack')}
+          className={activeNav === '#stack' ? 'nav__link active' : 'nav__link'}
           title="Experience"
         >
           <RiServiceLine/>

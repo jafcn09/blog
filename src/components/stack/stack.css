@@ -1,0 +1,78 @@
+/* Mismo lenguaje de ficha que el hero y la seccion de trabajo: etiqueta de campo
+   en monoespaciada a la izquierda, contenido a la derecha, filete entre filas.
+   Una tabla tecnica se lee como inventario; una nube de etiquetas, como adorno. */
+
+.stack {
+    border-top: 1px solid var(--border);
+}
+
+.stack__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-7);
+}
+
+.stack__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-ui);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stack__title {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+}
+
+.stack__list {
+    margin: 0;
+    border-top: 1px solid var(--border);
+}
+
+.stack__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 720px) {
+    .stack__row {
+        grid-template-columns: 10rem minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: baseline;
+    }
+}
+
+.stack__category {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-ui);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stack__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+}
+
+.stack__item {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    transition: color 200ms ease;
+}
+
+.stack__item:hover {
+    color: var(--accent);
+}
