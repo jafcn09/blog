@@ -40,53 +40,6 @@
     "github": "GitHub",
     "whatsapp": "WhatsApp"
   },
-  "conferences": {
-    "title": "Conferences",
-    "items": [
-      {
-        "title": "AWS Security Community LATAM",
-        "subtitle": "Cybersecurity and cloud best practices",
-        "role": "Accredited Attendee",
-        "organizer": "AWS LATAM — Peru, 2024"
-      },
-      {
-        "title": "The Founder Story GCP",
-        "subtitle": "Success stories and technology strategies",
-        "role": "Participant",
-        "organizer": "Google Cloud Platform — 2024"
-      },
-      {
-        "title": "Data Governance with Microsoft Purview",
-        "subtitle": "Enterprise information management and security",
-        "role": "Attendee",
-        "organizer": "Microsoft LATAM — 2024"
-      },
-      {
-        "title": "Digital Transformation at Microsoft",
-        "subtitle": "Cloud solutions implementation",
-        "role": "Technical Attendee",
-        "organizer": "Microsoft LATAM — 2024"
-      },
-      {
-        "title": "CAMP 2023 — Innovation & Digital Marketing",
-        "subtitle": "Innovation and digital marketing strategies",
-        "role": "Participant",
-        "organizer": "Anda — Peru, 2023"
-      },
-      {
-        "title": "CAMP 2023 — Digital Leadership",
-        "subtitle": "Leadership and evolution in the digital era",
-        "role": "Participant",
-        "organizer": "Anda — Peru, 2023"
-      },
-      {
-        "title": "Microsoft Build Colombia",
-        "subtitle": "Development and tech ecosystem in LATAM",
-        "role": "International Attendee",
-        "organizer": "Microsoft + Platzi — Colombia, 2023"
-      }
-    ]
-  },
   "footer": {
     "copyright": "© {{year}} Jhafet Cánepa. All rights reserved."
   },
@@ -107,7 +60,7 @@
       },
       "talks": {
         "value": "7",
-        "label": "talks"
+        "label": "events"
       }
     },
     "cta": {
@@ -248,5 +201,39 @@
   "stack": {
     "label": "Stack",
     "title": "What I build it with"
+  },
+  "events": {
+    "label": "Training",
+    "title": "Events and accreditations",
+    "items": {
+      "aws-security": {
+        "title": "AWS Security Community LATAM",
+        "role": "Accredited Attendee"
+      },
+      "gcp-founder": {
+        "title": "The Founder Story GCP",
+        "role": "Participant"
+      },
+      "purview": {
+        "title": "Data Governance with Microsoft Purview",
+        "role": "Attendee"
+      },
+      "microsoft-transformacion": {
+        "title": "Digital Transformation at Microsoft",
+        "role": "Technical Attendee"
+      },
+      "camp-innovacion": {
+        "title": "CAMP 2023 — Innovation & Digital Marketing",
+        "role": "Participant"
+      },
+      "camp-liderazgo": {
+        "title": "CAMP 2023 — Digital Leadership",
+        "role": "Participant"
+      },
+      "build-colombia": {
+        "title": "Microsoft Build Colombia",
+        "role": "International Attendee"
+      }
+    }
   }
 }

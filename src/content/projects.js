@@ -155,9 +155,9 @@ export const FEATURED = [
 export const ARCHIVE = [
   {
     slug: 'sistema-de-citas', titleKey: 'projects.sistema-de-citas.title',
-    client: 'Producto propio', year: '2024', featured: false,
+    client: 'Instituto Nacional de Salud del Niño San Borja', year: '2024', featured: false,
     stack: ['React', 'Node.js', 'Golang', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets'],
-    link: 'https://sistema-citas.com/', image: APPOINTMENTS,
+    link: 'https://portal.insnsb.gob.pe/', image: APPOINTMENTS,
   },
   {
     slug: 'albergue-canina', titleKey: 'projects.albergue-canina.title',

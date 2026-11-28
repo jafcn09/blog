@@ -22,7 +22,7 @@ describe('App', () => {
     expect(() => renderApp()).not.toThrow()
   })
 
-  test.each(['hero', 'work', 'stack', 'contact'])(
+  test.each(['hero', 'work', 'stack', 'events', 'archive', 'contact'])(
     'renderiza la seccion #%s',
     (id) => {
       renderApp()
@@ -30,10 +30,12 @@ describe('App', () => {
     }
   )
 
-  test('renderiza las conferencias y el pie', () => {
+  test('las secciones salen en el orden del spec', () => {
     renderApp()
-    expect(document.querySelector('.conferences')).not.toBeNull()
-    expect(document.querySelector('footer')).not.toBeNull()
+    const ids = [...document.querySelectorAll('[id]')]
+      .map((n) => n.id)
+      .filter((id) => ['hero', 'work', 'stack', 'events', 'archive', 'contact'].includes(id))
+    expect(ids).toEqual(['hero', 'work', 'stack', 'events', 'archive', 'contact'])
   })
 
   test('el contenido se monta detras del preloader, no despues', () => {

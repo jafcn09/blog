@@ -8,7 +8,7 @@ import Nav from './components/nav/Nav'
 import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
 import ProjectArchive from './components/work/ProjectArchive'
-import Conferences from './components/conferences/Conferences'
+import Events from './components/events/Events'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 
@@ -48,10 +48,10 @@ const App = () => {
         <Preloader />
         <Hero/>
         <Nav/>
-        <Stack/>
         <FeaturedWork/>
+        <Stack/>
+        <Events/>
         <ProjectArchive/>
-        <Conferences/>
         <Contact/>
         <Footer/>
         <ToastContainer
