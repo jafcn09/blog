@@ -59,11 +59,19 @@
     color: var(--text-muted);
 }
 
-/* El aviso de cookies ocupa todo el ancho inferior y taparia la pildora. En
-   lugar de superponerlas, el contador espera a que el aviso se resuelva. */
+/* Solo se apartan donde de verdad chocan. El aviso son 58rem centradas: en
+   escritorio sobra sitio a la izquierda y conviven; en movil ocupa todo el
+   ancho y la pildora espera a que el aviso se resuelva. */
 body:has(.cookies) .visits {
     opacity: 0;
     pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+    body:has(.cookies) .visits {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
