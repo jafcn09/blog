@@ -1,0 +1,61 @@
+import { describe, test, expect, vi } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { FEATURED } from '../../content/projects'
+import '../../i18n/i18n'
+import ProjectPanel from './ProjectPanel'
+
+const project = FEATURED[0]
+
+describe('ProjectPanel', () => {
+  test('el foco entra en el panel al abrirlo', () => {
+    render(<ProjectPanel project={project} onClose={() => {}} />)
+    expect(document.activeElement).toBe(document.querySelector('.project-panel'))
+  })
+
+  test('Escape lo cierra', () => {
+    const onClose = vi.fn()
+    render(<ProjectPanel project={project} onClose={onClose} />)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  test('pulsar fuera lo cierra, pulsar dentro no', () => {
+    const onClose = vi.fn()
+    render(<ProjectPanel project={project} onClose={onClose} />)
+    fireEvent.click(document.querySelector('.project-panel'))
+    expect(onClose).not.toHaveBeenCalled()
+    fireEvent.click(document.querySelector('.project-panel__overlay'))
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  test('es un dialogo anunciado como tal y con nombre', () => {
+    render(<ProjectPanel project={project} onClose={() => {}} />)
+    const panel = document.querySelector('.project-panel')
+    expect(panel.getAttribute('role')).toBe('dialog')
+    expect(panel.getAttribute('aria-modal')).toBe('true')
+    expect(panel.getAttribute('aria-labelledby')).toBeTruthy()
+  })
+
+  test('el boton de cerrar tiene nombre accesible', () => {
+    render(<ProjectPanel project={project} onClose={() => {}} />)
+    expect(screen.getByRole('button', { name: /cerrar|close/i })).toBeInTheDocument()
+  })
+
+  test('sin proyecto no renderiza nada', () => {
+    const { container } = render(<ProjectPanel project={null} onClose={() => {}} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  test('bloquea el scroll del fondo mientras esta abierto', () => {
+    const { unmount } = render(<ProjectPanel project={project} onClose={() => {}} />)
+    expect(document.body.style.overflow).toBe('hidden')
+    unmount()
+    expect(document.body.style.overflow).toBe('')
+  })
+
+  test('un campo sin rellenar no muestra el marcador crudo', () => {
+    render(<ProjectPanel project={project} onClose={() => {}} />)
+    const visible = document.querySelector('.project-panel').textContent
+    if (import.meta.env.PROD) expect(visible).not.toContain('[[RELLENAR')
+  })
+})

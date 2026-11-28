@@ -53,9 +53,9 @@ const Nav = () => {
           <RiServiceLine/>
         </a>
         <a
-          href="#portfolio"
-          onClick={() => setActiveNav('#portfolio')}
-          className={activeNav === '#portfolio' ? 'nav__link active' : 'nav__link'}
+          href="#work"
+          onClick={() => setActiveNav('#work')}
+          className={activeNav === '#work' ? 'nav__link active' : 'nav__link'}
           title="Portfolio"
         >
           <FaToolbox/>

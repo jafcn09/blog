@@ -22,7 +22,7 @@ describe('App', () => {
     expect(() => renderApp()).not.toThrow()
   })
 
-  test.each(['hero', 'about', 'experience', 'portfolio', 'contact'])(
+  test.each(['hero', 'about', 'experience', 'work', 'contact'])(
     'renderiza la seccion #%s',
     (id) => {
       renderApp()

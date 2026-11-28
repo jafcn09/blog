@@ -1,0 +1,51 @@
+import { describe, test, expect, beforeEach } from 'vitest'
+import { render, fireEvent } from '@testing-library/react'
+import '../../i18n/i18n'
+import FeaturedWork from './FeaturedWork'
+
+beforeEach(() => { window.location.hash = '' })
+
+describe('FeaturedWork', () => {
+  test('muestra los cuatro casos destacados', () => {
+    render(<FeaturedWork />)
+    expect(document.querySelectorAll('.work__card')).toHaveLength(4)
+  })
+
+  test('las tarjetas son botones, no divs con onClick', () => {
+    render(<FeaturedWork />)
+    for (const card of document.querySelectorAll('.work__card'))
+      expect(card.tagName).toBe('BUTTON')
+  })
+
+  test('pulsar una tarjeta escribe su slug en la URL', () => {
+    render(<FeaturedWork />)
+    fireEvent.click(document.querySelectorAll('.work__card')[0])
+    expect(window.location.hash).toBe('#/proyecto/videotranscribe')
+  })
+
+  test('abre el panel del proyecto pulsado', () => {
+    render(<FeaturedWork />)
+    expect(document.querySelector('.project-panel')).toBeNull()
+    fireEvent.click(document.querySelectorAll('.work__card')[1])
+    expect(document.querySelector('.project-panel')).not.toBeNull()
+  })
+
+  test('cerrar el panel devuelve el foco a la tarjeta de origen', () => {
+    render(<FeaturedWork />)
+    const card = document.querySelectorAll('.work__card')[2]
+    fireEvent.click(card)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(document.activeElement).toBe(card)
+  })
+
+  test('una URL compartida abre el panel sin pulsar nada', () => {
+    window.location.hash = '#/proyecto/code-resolutions'
+    render(<FeaturedWork />)
+    expect(document.querySelector('.project-panel')).not.toBeNull()
+  })
+
+  test('la seccion tiene id para que el hero pueda apuntarle', () => {
+    render(<FeaturedWork />)
+    expect(document.getElementById('work')).not.toBeNull()
+  })
+})
