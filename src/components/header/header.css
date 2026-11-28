@@ -6,7 +6,7 @@ header {
     align-items: center;
     justify-content: center;
     position: relative;
-    background: var(--color-bg);
+    background: var(--bg);
 }
 
 .header__bg {
@@ -29,7 +29,7 @@ header {
     height: 200%;
     background: radial-gradient(
         circle at 30% 50%,
-        var(--color-primary-variant) 0%,
+        var(--accent-subtle) 0%,
         transparent 50%
     );
     animation: float 20s ease-in-out infinite;
@@ -44,7 +44,7 @@ header {
     height: 200%;
     background: radial-gradient(
         circle at 70% 50%,
-        var(--color-secondary-variant) 0%,
+        var(--info-subtle) 0%,
         transparent 50%
     );
     animation: float 20s ease-in-out infinite reverse;
@@ -85,7 +85,7 @@ header {
 .header__greeting {
     font-size: clamp(0.875rem, 2vw, 1.125rem);
     font-weight: 500;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     opacity: 0;
@@ -95,7 +95,7 @@ header {
 .header__title {
     font-size: clamp(2.5rem, 7vw, 4.5rem);
     font-weight: 700;
-    color: var(--color-text-primary);
+    color: var(--text);
     line-height: 1.1;
     letter-spacing: -0.03em;
     opacity: 0;
@@ -117,7 +117,7 @@ header {
 .header__subtitle {
     font-size: clamp(1.125rem, 3vw, 1.75rem);
     font-weight: 400;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     opacity: 0;
     animation: fadeInUp 0.8s ease-out 0.4s forwards;
     letter-spacing: -0.01em;
@@ -125,7 +125,7 @@ header {
 
 .header__description {
     font-size: clamp(0.9375rem, 2vw, 1.125rem);
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     max-width: 650px;
     line-height: 1.7;
     margin: 0 auto;
@@ -156,28 +156,28 @@ header {
 }
 
 .cta .btn-primary {
-    background: var(--color-primary);
+    background: var(--accent);
     color: #FFFFFF;
-    border: 2px solid var(--color-primary);
+    border: 2px solid var(--accent);
     font-weight: 600;
 }
 
 .cta .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
-    background: var(--color-primary-dark);
+    background: var(--accent-fill);
 }
 
 .cta .btn-secondary {
     background: transparent;
-    color: var(--color-text-primary);
-    border: 2px solid var(--color-text-primary);
+    color: var(--text);
+    border: 2px solid var(--text);
     font-weight: 600;
 }
 
 .cta .btn-secondary:hover {
-    background: var(--color-text-primary);
-    color: var(--color-bg);
+    background: var(--text);
+    color: var(--bg);
     transform: translateY(-2px);
 }
 
@@ -199,8 +199,8 @@ header {
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
     font-size: 1.25rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     backdrop-filter: blur(10px);
@@ -212,18 +212,18 @@ header {
 }
 
 .header__socials a:hover {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--accent);
+    border-color: var(--accent);
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    background: var(--color-bg-variant);
+    background: var(--surface);
 }
 
 .header__socials::after {
     content: "";
     width: 1px;
     height: 2.5rem;
-    background: var(--color-border);
+    background: var(--border);
     margin: 0.5rem auto 0;
 }
 
@@ -235,8 +235,8 @@ header {
     overflow: hidden;
     opacity: 0;
     animation: scaleIn 0.8s ease-out 0.4s forwards;
-    background: var(--color-bg-variant);
-    border: 1px solid var(--color-border);
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 1rem;
 }
 
@@ -260,7 +260,7 @@ header {
     height: 200%;
     background: radial-gradient(
         circle at 30% 30%,
-        var(--color-primary-variant),
+        var(--accent-subtle),
         transparent 70%
     );
     animation: rotate 20s linear infinite;
@@ -291,7 +291,7 @@ header {
     bottom: 3rem;
     font-weight: 400;
     font-size: 0.875rem;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -321,7 +321,7 @@ header {
     height: 60px;
     background: linear-gradient(
         to bottom,
-        var(--color-text-secondary),
+        var(--text-secondary),
         transparent
     );
     animation: scrollIndicator 2s ease-in-out infinite;
@@ -339,7 +339,7 @@ header {
 }
 
 .scroll__down:hover {
-    color: var(--color-primary);
+    color: var(--accent);
 }
 
 @keyframes fadeInUp {

@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: 100vh;
-    background: var(--color-bg);
+    background: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,7 +56,7 @@
 
 .preloader__bar {
     width: 40px;
-    background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: linear-gradient(180deg, var(--accent) 0%, var(--info) 100%);
     border-radius: 8px 8px 0 0;
     transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -144,10 +144,10 @@
 .preloader__percentage {
     font-size: 4rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--accent);
     display: flex;
     align-items: baseline;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    background: linear-gradient(135deg, var(--accent), var(--info));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -177,7 +177,7 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -235,7 +235,7 @@
     font-size: 5rem;
     font-weight: 700;
     margin: 0;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    background: linear-gradient(135deg, var(--accent), var(--info));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -272,7 +272,7 @@
     font-size: 2rem;
     font-weight: 600;
     margin-top: 1rem;
-    color: var(--color-text-secondary);
+    color: var(--text-secondary);
     letter-spacing: 0.2em;
     opacity: 0;
     animation: fadeInUp 0.35s ease-out 0.12s forwards;

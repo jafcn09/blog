@@ -18,8 +18,8 @@
 }
 
 .experience__category {
-    background: var(--color-bg-variant);
-    border: 1px solid var(--color-primary);
+    background: var(--surface);
+    border: 1px solid var(--accent);
     border-radius: 1.5rem;
     padding: 2.5rem;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -51,20 +51,20 @@
 }
 
 .experience__category:hover {
-    border-color: var(--color-primary);
+    border-color: var(--accent);
     transform: translateY(-5px);
     box-shadow: 0 15px 40px rgba(139, 115, 85, 0.15);
 }
 
 .experience__category-title {
     font-size: 1.25rem;
-    color: var(--color-primary);
+    color: var(--accent);
     margin-bottom: 1.5rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     padding-bottom: 1rem;
-    border-bottom: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--accent);
 }
 
 .experience__tags {
@@ -78,7 +78,7 @@
     align-items: center;
     padding: 0.65rem 1.25rem;
     background: rgba(139, 115, 85, 0.1);
-    color: var(--color-text-primary);
+    color: var(--text);
     border: 1px solid rgba(139, 115, 85, 0.3);
     border-radius: 2rem;
     font-size: 0.9rem;
@@ -97,7 +97,7 @@
     width: 0;
     height: 0;
     border-radius: 50%;
-    background: var(--color-primary);
+    background: var(--accent);
     transform: translate(-50%, -50%);
     transition: width 0.4s ease, height 0.4s ease;
     z-index: 0;
@@ -114,37 +114,37 @@
 }
 
 .experience__tag:hover {
-    color: var(--color-white);
+    color: var(--text);
     transform: translateY(-3px) scale(1.05);
     box-shadow: 0 8px 20px rgba(139, 115, 85, 0.25);
-    border-color: var(--color-primary);
+    border-color: var(--accent);
 }
 
 
 :root[data-theme="light"] .experience__category {
-    background: var(--color-bg-variant);
-    border-color: var(--color-primary-variant);
+    background: var(--surface);
+    border-color: var(--accent-subtle);
 }
 
 :root[data-theme="light"] .experience__category:hover {
-    border-color: var(--color-primary);
+    border-color: var(--accent);
     box-shadow: 0 10px 30px rgba(74, 144, 226, 0.1);
 }
 
 :root[data-theme="light"] .experience__category-title {
-    color: var(--color-primary);
-    border-bottom-color: var(--color-primary-variant);
+    color: var(--accent);
+    border-bottom-color: var(--accent-subtle);
 }
 
 :root[data-theme="light"] .experience__tag {
-    background: var(--color-primary-variant);
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    background: var(--accent-subtle);
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 :root[data-theme="light"] .experience__tag:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
+    background: var(--accent);
+    color: var(--text);
     box-shadow: 0 5px 15px rgba(74, 144, 226, 0.25);
 }
 
