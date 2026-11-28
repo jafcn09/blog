@@ -5,7 +5,6 @@ import 'react-toastify/dist/ReactToastify.css'
 import Preloader from './components/preloader/Preloader'
 import Hero from './components/hero/Hero'
 import Nav from './components/nav/Nav'
-import About from './components/about/About'
 import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
 import Conferences from './components/conferences/Conferences'
@@ -48,7 +47,6 @@ const App = () => {
         <Preloader />
         <Hero/>
         <Nav/>
-        <About/>
         <Stack/>
         <FeaturedWork/>
         <Conferences/>

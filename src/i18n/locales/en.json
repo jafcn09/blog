@@ -17,16 +17,6 @@
     "description": "I transform ideas into innovative digital solutions powered by Artificial Intelligence",
     "cta_whatsapp": "Get More Info"
   },
-  "about": {
-    "title": "About Me",
-    "bio": "I'm a full stack developer and AI specialist, focused on building high-performance web and mobile applications. My expertise combines modern frontend development, robust backends, and the implementation of Machine Learning models and generative AI solutions. I design intelligent cloud-deployed systems that are scalable and secure. I transform complex ideas into impactful digital products that deliver real results.",
-    "expertise": "Experience",
-    "expertise_desc": "3+ years developing solutions",
-    "projects": "Projects",
-    "projects_desc": "10+ successful projects completed",
-    "certifications": "Certifications",
-    "certifications_desc": "20+ international certifications"
-  },
   "experience": {
     "frontend": "Frontend",
     "backend": "Backend",
