@@ -100,3 +100,32 @@ describe('Contact', () => {
     expect(document.body.textContent).not.toContain('@outlook.es')
   })
 })
+
+describe('Contact: formalidad y campos', () => {
+  test('el titulo no es coloquial', () => {
+    render(<Contact />)
+    expect(document.querySelector('.contact__title').textContent).not.toMatch(/hablemos|let'?s talk/i)
+  })
+
+  test('el mensaje es obligatorio, no opcional', () => {
+    render(<Contact />)
+    const etiqueta = [...document.querySelectorAll('.contact__field > span')]
+      .find((s) => /mensaje|message/i.test(s.textContent))
+    expect(etiqueta.textContent).not.toMatch(/opcional|optional/i)
+  })
+
+  test('enviar sin mensaje avisa y no manda nada', async () => {
+    const envio = vi.spyOn(emailjs, 'sendForm').mockResolvedValue({ status: 200 })
+    render(<Contact />)
+    fireEvent.change(document.querySelector('input[type="email"]'), { target: { value: 'a@b.com' } })
+    fireEvent.submit(document.querySelector('.contact__form'))
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    expect(envio).not.toHaveBeenCalled()
+  })
+
+  test('los dos campos se marcan como requeridos para el navegador', () => {
+    render(<Contact />)
+    expect(document.querySelector('input[type="email"]').required).toBe(true)
+    expect(document.querySelector('textarea').required).toBe(true)
+  })
+})

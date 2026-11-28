@@ -27,15 +27,16 @@
   },
   "contact": {
     "label": "Contacto",
-    "title": "Hablemos",
+    "title": "Consultas y propuestas",
     "form": {
       "email": "Tu correo",
-      "message": "Mensaje (opcional)",
+      "message": "Mensaje",
       "submit": "Enviar"
     },
     "errors": {
       "emailRequired": "Necesito tu correo para poder responderte.",
-      "emailInvalid": "Ese correo no parece válido. Revísalo y lo intento de nuevo."
+      "emailInvalid": "Ese correo no parece válido. Revísalo y lo intento de nuevo.",
+      "messageRequired": "Cuéntame en qué consiste. Sin contexto no puedo responderte bien."
     },
     "sending": "Enviando…",
     "sent": "Mensaje enviado. Te respondo pronto.",
@@ -248,7 +249,7 @@
     "accept": "Aceptar",
     "prefs": {
       "title": "Preferencias de cookies",
-      "intro": "Elige qué podemos guardar en tu navegador. Puedes cambiarlo cuando quieras desde el pie de página.",
+      "intro": "Elige qué podemos guardar en tu navegador.",
       "essential": {
         "title": "Esenciales",
         "text": "Idioma y tema. Sin ellas la web no recordaría tus opciones.",

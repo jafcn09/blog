@@ -27,15 +27,16 @@
   },
   "contact": {
     "label": "Contact",
-    "title": "Let's talk",
+    "title": "Enquiries and proposals",
     "form": {
       "email": "Your email",
-      "message": "Message (optional)",
+      "message": "Message",
       "submit": "Send"
     },
     "errors": {
       "emailRequired": "I need your email to be able to reply.",
-      "emailInvalid": "That email doesn't look right. Check it and I'll try again."
+      "emailInvalid": "That email doesn't look right. Check it and I'll try again.",
+      "messageRequired": "Tell me what it is about. Without context I cannot reply properly."
     },
     "sending": "Sending…",
     "sent": "Message sent. I’ll get back to you soon.",
@@ -248,7 +249,7 @@
     "accept": "Accept",
     "prefs": {
       "title": "Cookie preferences",
-      "intro": "Choose what we may store in your browser. You can change it any time from the footer.",
+      "intro": "Choose what we may store in your browser.",
       "essential": {
         "title": "Essential",
         "text": "Language and theme. Without them the site would not remember your choices.",

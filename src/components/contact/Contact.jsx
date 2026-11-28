@@ -23,6 +23,7 @@ const Contact = () => {
   const validar = () => {
     if (!correo.trim()) return t('contact.errors.emailRequired')
     if (!esCorreo(correo)) return t('contact.errors.emailInvalid')
+    if (!mensaje.trim()) return t('contact.errors.messageRequired')
     return ''
   }
 
@@ -74,6 +75,7 @@ const Contact = () => {
                 name="u_email"
                 value={correo}
                 disabled={enviando}
+                required
                 aria-invalid={Boolean(error)}
                 onChange={(e) => { setCorreo(e.target.value); if (error) setError('') }}
                 onBlur={() => setError(validar())}
@@ -89,7 +91,9 @@ const Contact = () => {
                 rows="5"
                 value={mensaje}
                 disabled={enviando}
-                onChange={(e) => setMensaje(e.target.value)}
+                required
+                onChange={(e) => { setMensaje(e.target.value); if (error) setError('') }}
+                onBlur={() => setError(validar())}
               />
             </label>
 

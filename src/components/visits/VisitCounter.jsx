@@ -9,6 +9,7 @@ const BASE = 'https://abacus.jasoncameron.dev'
 const NS = 'jafcn09-portafolio'
 const KEY = 'visitas'
 const SESSION = 'visit-counted'
+const CACHE = 'visit-total'
 
 const yaContado = () => {
   try {
@@ -26,9 +27,29 @@ const marcarContado = () => {
   }
 }
 
+// La ultima cifra buena se guarda en el navegador SOLO como respaldo de
+// pintado: la fuente de verdad sigue siendo el servidor. Sirve para cuando la
+// peticion se bloquea, que en Edge pasa con los dominios de contadores.
+const leerCache = () => {
+  try {
+    const n = Number(localStorage.getItem(CACHE))
+    return Number.isFinite(n) && n > 0 ? n : null
+  } catch {
+    return null
+  }
+}
+
+const guardarCache = (n) => {
+  try {
+    localStorage.setItem(CACHE, String(n))
+  } catch {
+    // Sin almacenamiento se pedira al servidor cada vez, que es lo normal.
+  }
+}
+
 const VisitCounter = () => {
   const { t, i18n } = useTranslation()
-  const [total, setTotal] = useState(null)
+  const [total, setTotal] = useState(leerCache)
   const pedido = useRef(false)
 
   useEffect(() => {
@@ -45,11 +66,12 @@ const VisitCounter = () => {
       .then((data) => {
         if (!vivo || typeof data?.value !== 'number') return
         if (!contar) marcarContado()
+        guardarCache(data.value)
         setTotal(data.value)
       })
       .catch(() => {
-        // Sin cifra fiable no se pinta nada: un contador roto resta mas de lo
-        // que suma un contador ausente.
+        // Si hay respaldo se sigue viendo la ultima cifra conocida; si no, no
+        // se pinta nada: un contador roto resta mas de lo que suma uno ausente.
       })
 
     return () => { vivo = false }

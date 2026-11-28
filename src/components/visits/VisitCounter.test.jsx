@@ -90,3 +90,19 @@ describe('VisitCounter: no choca con el aviso de cookies', () => {
     expect(Number(z)).toBeLessThan(200)
   })
 })
+
+describe('VisitCounter: red bloqueada', () => {
+  test('si hay una cifra guardada la muestra aunque la peticion falle', async () => {
+    localStorage.setItem('visit-total', '318')
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('bloqueado')))
+    render(<VisitCounter />)
+    await waitFor(() => expect(document.querySelector('.visits')).not.toBeNull())
+    expect(document.querySelector('.visits__count').textContent).toMatch(/318/)
+  })
+
+  test('guarda la ultima cifra buena para la proxima visita', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ value: 91 }) }))
+    render(<VisitCounter />)
+    await waitFor(() => expect(localStorage.getItem('visit-total')).toBe('91'))
+  })
+})
