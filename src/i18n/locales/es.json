@@ -241,8 +241,25 @@
     }
   },
   "cookies": {
-    "label": "Aviso de almacenamiento",
-    "text": "Este sitio guarda en tu navegador el tema y el idioma que elijas. Nada más: no te rastrea ni comparte datos con terceros.",
-    "accept": "Entendido"
+    "label": "Aviso de privacidad",
+    "title": "Tu privacidad importa",
+    "text": "Guardamos en tu navegador solo lo esencial para que la web recuerde tu idioma y tu tema. No usamos cookies publicitarias ni de seguimiento.",
+    "configure": "Configurar",
+    "accept": "Aceptar",
+    "prefs": {
+      "title": "Preferencias de cookies",
+      "intro": "Elige qué podemos guardar en tu navegador. Puedes cambiarlo cuando quieras desde el pie de página.",
+      "essential": {
+        "title": "Esenciales",
+        "text": "Idioma y tema. Sin ellas la web no recordaría tus opciones.",
+        "always": "Siempre activas"
+      },
+      "analytics": {
+        "title": "Analítica",
+        "text": "Nos ayudaría a saber qué secciones se visitan más. Hoy no usamos ninguna herramienta de medición."
+      },
+      "onlyEssential": "Solo esenciales",
+      "save": "Guardar preferencias"
+    }
   }
 }
