@@ -21,6 +21,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "size": "node scripts/check-size.js",
+    "verify": "npm test && npm run build && npm run size",
     "optimize:images": "node optimize-final.cjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"

@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, waitFor } from '@testing-library/react'
 import { ThemeProvider } from './context/ThemeContext'
-import './i18n/i18n'
+import i18n from './i18n/i18n'
 import App from './App'
 
 beforeEach(() => {
@@ -40,5 +40,13 @@ describe('App', () => {
     renderApp()
     expect(document.querySelector('.preloader')).not.toBeNull()
     expect(document.getElementById('header')).not.toBeNull()
+  })
+
+  test('sincroniza <html lang> con el idioma activo', async () => {
+    await i18n.changeLanguage('en')
+    renderApp()
+    await waitFor(() => expect(document.documentElement.lang).toBe('en'))
+    await i18n.changeLanguage('es')
+    await waitFor(() => expect(document.documentElement.lang).toBe('es'))
   })
 })
