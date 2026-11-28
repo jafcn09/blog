@@ -8,9 +8,9 @@
     "label": "Secciones",
     "work": "Trabajo",
     "stack": "Stack",
-    "events": "Formación",
     "archive": "Archivo",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "credentials": "Acreditaciones"
   },
   "header": {
     "greeting": "Hola, soy",
@@ -43,7 +43,8 @@
     "subjectDefault": "Mensaje desde el portafolio"
   },
   "footer": {
-    "copyright": "© {{year}} Jhafet Cánepa. Todos los derechos reservados."
+    "copyright": "© {{year}} Jhafet Cánepa",
+    "backToTop": "Volver arriba"
   },
   "hero": {
     "status": {
@@ -62,7 +63,7 @@
       },
       "talks": {
         "value": "7",
-        "label": "eventos"
+        "label": "acreditaciones"
       }
     },
     "cta": {
@@ -204,9 +205,9 @@
     "label": "Stack",
     "title": "Con qué lo construyo"
   },
-  "events": {
-    "label": "Formación",
-    "title": "Eventos y acreditaciones",
+  "credentials": {
+    "label": "Acreditaciones",
+    "title": "Dónde me he formado con otros",
     "items": {
       "aws-security": {
         "title": "AWS Security Community LATAM",

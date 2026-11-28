@@ -32,10 +32,9 @@ const Hero = () => {
             <p className="hero__context">{display(t(HERO.contextKey))}</p>
           </div>
 
-          <figure className="hero__portrait">
+          <div className="hero__portrait">
             <LazyImage src={RETRATO} alt={t('hero.portrait.alt')} />
-            <figcaption className="hero__portrait-name">Jhafet Cánepa</figcaption>
-          </figure>
+          </div>
         </div>
 
         <Rule />

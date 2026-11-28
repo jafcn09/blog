@@ -75,3 +75,19 @@ describe('TopBar', () => {
     for (const id of SECTIONS) document.getElementById(id)?.remove()
   })
 })
+
+describe('TopBar en movil', () => {
+  test('la tira de enlaces avisa de que hay mas, no se corta a seco', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
+    const nav = css.match(/\.topbar__nav \{[^}]*\}/)?.[0] ?? ''
+    expect(nav).toMatch(/mask-image|mask:/)
+  })
+
+  test('los controles no se encogen cuando los enlaces no caben', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
+    const controls = css.match(/\.topbar__controls \{[^}]*\}/)?.[0] ?? ''
+    expect(controls).toMatch(/flex:\s*none/)
+  })
+})

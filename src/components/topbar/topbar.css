@@ -30,12 +30,16 @@
     flex: none;
 }
 
+/* Cuando los enlaces no caben, la tira se desplaza y se difumina por la
+   derecha: cortada a seco parece rota, difuminada se lee como "hay mas". */
 .topbar__nav {
     display: flex;
     gap: var(--space-4);
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
 .topbar__nav::-webkit-scrollbar { display: none; }
@@ -96,4 +100,12 @@
 
 @media (min-width: 640px) {
     .topbar__name { display: inline; }
+}
+
+/* Con sitio de sobra no hay nada que difuminar. */
+@media (min-width: 1024px) {
+    .topbar__nav {
+        gap: var(--space-5);
+        mask-image: none;
+    }
 }

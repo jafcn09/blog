@@ -22,7 +22,7 @@ describe('App', () => {
     expect(() => renderApp()).not.toThrow()
   })
 
-  test.each(['hero', 'work', 'stack', 'events', 'archive', 'contact'])(
+  test.each(['hero', 'work', 'stack', 'credentials', 'archive', 'contact'])(
     'renderiza la seccion #%s',
     (id) => {
       renderApp()
@@ -34,8 +34,8 @@ describe('App', () => {
     renderApp()
     const ids = [...document.querySelectorAll('[id]')]
       .map((n) => n.id)
-      .filter((id) => ['hero', 'work', 'stack', 'events', 'archive', 'contact'].includes(id))
-    expect(ids).toEqual(['hero', 'work', 'stack', 'events', 'archive', 'contact'])
+      .filter((id) => ['hero', 'work', 'stack', 'credentials', 'archive', 'contact'].includes(id))
+    expect(ids).toEqual(['hero', 'work', 'stack', 'credentials', 'archive', 'contact'])
   })
 
   test('el contenido se monta detras del preloader, no despues', () => {

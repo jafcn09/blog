@@ -84,11 +84,6 @@ describe('Hero: el retrato', () => {
     expect(img).toHaveAttribute('loading', 'lazy')
     expect(img).toHaveAttribute('decoding', 'async')
   })
-
-  test('la credencial lleva el nombre, que salio del titular', () => {
-    renderHero()
-    expect(document.querySelector('.hero__portrait-name').textContent).toMatch(/Jhafet/i)
-  })
 })
 
 describe('Hero: estructura de registro', () => {
@@ -145,5 +140,13 @@ describe('Hero: las cifras no pueden mentir', () => {
     renderHero()
     const valores = [...document.querySelectorAll('.hero__stat-value')].map((n) => n.textContent.trim())
     expect(valores).toContain(String(PROJECT_COUNT))
+  })
+})
+
+describe('Hero: el nombre no se repite', () => {
+  test('el retrato no repite el nombre que ya esta en la barra', () => {
+    renderHero()
+    expect(document.querySelector('.hero__portrait-name')).toBeNull()
+    expect(document.querySelector('.hero')?.textContent).not.toMatch(/Jhafet/i)
   })
 })

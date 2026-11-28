@@ -8,7 +8,7 @@ import TopBar from './components/topbar/TopBar'
 import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
 import ProjectArchive from './components/work/ProjectArchive'
-import Events from './components/events/Events'
+import Credentials from './components/credentials/Credentials'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 
@@ -50,7 +50,7 @@ const App = () => {
         <Hero/>
         <FeaturedWork/>
         <Stack/>
-        <Events/>
+        <Credentials/>
         <ProjectArchive/>
         <Contact/>
         <Footer/>

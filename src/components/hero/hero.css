@@ -132,14 +132,6 @@
     filter: grayscale(0.25) contrast(1.04);
 }
 
-.hero__portrait figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    margin-top: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
-}
 
 .hero__portrait-name,
 

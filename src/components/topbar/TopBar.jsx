@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import ThemeLangControls from '../common/ThemeLangControls'
 import './topbar.css'
 
-export const SECTIONS = ['work', 'stack', 'events', 'archive', 'contact']
+export const SECTIONS = ['work', 'stack', 'credentials', 'archive', 'contact']
 
 const TopBar = () => {
   const { t } = useTranslation()
