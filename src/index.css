@@ -12,13 +12,10 @@
     text-decoration: none;
 }
 
-
-
 html{
     scroll-behavior: smooth;
 }
 
-/* Animaciones globales */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -38,8 +35,6 @@ html{
         opacity: 1;
     }
 }
-
-
 
 :root[data-theme="dark"] ::-webkit-scrollbar,
 :root ::-webkit-scrollbar {
@@ -69,9 +64,6 @@ html{
     width: 0.8rem;
 }
 
-
-
-
 h4, h5{
     font-weight: 600;
 }
@@ -94,7 +86,6 @@ section > h2{
     margin-bottom: 3rem;
 }
 
-
 a {
     color: var(--accent);
     transition: var(--transition);
@@ -116,15 +107,6 @@ a:hover {
     color: var(--bg);
 }
 
-
-
-
-
-
-
-
-
-
 img {
     display: block;
     width: 100%;
@@ -137,9 +119,6 @@ img {
 img:hover {
     transform: scale(1.02);
 }
-
-
-
 
 .card {
     background: var(--surface);
@@ -177,7 +156,6 @@ img:hover {
 }
 
 @media screen and (max-width: 768px) {
-
     section > h2 {
         margin-bottom: 2rem;
     }

@@ -6,10 +6,6 @@ import EV5 from '../assets/evento-5.webp'
 import EV6 from '../assets/evento-6.webp'
 import EV7 from '../assets/evento-7.webp'
 
-// El rol es el que consta en cada acreditacion. Decir "ponente" donde pone
-// "asistente" destruiria la credibilidad del resto de la pagina.
-// `type` deja entrar estudios ('education') en la misma lista sin tocar el
-// componente.
 export const CREDENTIALS = [
   { key: 'aws-security', type: 'event', year: '2024', organizer: 'AWS LATAM', image: EV1 },
   { key: 'gcp-founder', type: 'event', year: '2024', organizer: 'Google Cloud', image: EV2 },

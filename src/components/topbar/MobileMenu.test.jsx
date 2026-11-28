@@ -8,11 +8,6 @@ const SECTIONS = ['work', 'stack', 'credentials', 'archive', 'contact']
 
 beforeEach(() => {
   document.body.style.overflow = ''
-  vi.stubGlobal('matchMedia', (media) => ({
-    matches: true, media,
-    addEventListener: () => {}, removeEventListener: () => {},
-    addListener: () => {}, removeListener: () => {},
-  }))
 })
 
 const abrir = (props = {}) =>

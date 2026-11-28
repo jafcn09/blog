@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import './preloader.css'
 
@@ -18,7 +18,6 @@ const Preloader = ({ onLoadComplete }) => {
 
   const { t } = useTranslation()
 
-  // Devolver null no desmonta: el cleanup tiene que colgar de isExiting/isMounted.
   useEffect(() => {
     if (isExiting || !isMounted) return
 

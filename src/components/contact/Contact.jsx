@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react'
+import Section from '../common/Section'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import emailjs from '@emailjs/browser'
 import { toast } from 'react-toastify'
@@ -39,14 +40,12 @@ const Contact = () => {
     setEnviando(true)
     try {
       await emailjs.sendForm(SERVICE, TEMPLATE, form.current, PUBLIC_KEY)
-      // Solo se vacia cuando el envio confirma.
+
       setCorreo('')
       setMensaje('')
       setError('')
       toast.success(t('contact.sent'))
     } catch {
-      // Lo escrito se conserva: perderlo por una caida del servicio seria
-      // castigar al visitante por un fallo que no es suyo.
       toast.error(t('contact.failed'))
     } finally {
       setEnviando(false)
@@ -54,7 +53,7 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="contact">
+    <Section id="contact" className="contact" forma="lista" bloques={4}>
       <div className="container">
         <div className="contact__head">
           <span className="contact__label">{t('contact.label')}</span>
@@ -63,8 +62,7 @@ const Contact = () => {
 
         <div className="contact__grid">
           <form ref={form} className="contact__form" onSubmit={enviar} noValidate>
-            {/* La plantilla de EmailJS espera name y subject: se mandan con un
-                valor por defecto en lugar de pedirselos al visitante. */}
+
             <input type="hidden" name="name" value={correo || EMAIL} readOnly />
             <input type="hidden" name="subject" value={t('contact.subjectDefault')} readOnly />
 
@@ -107,7 +105,7 @@ const Contact = () => {
           <p className="contact__promise">{t('contact.promise')}</p>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
 

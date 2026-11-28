@@ -1,4 +1,4 @@
-import React from 'react'
+import Section from '../common/Section'
 import { useTranslation, Trans } from 'react-i18next'
 import { HERO } from '../../content/hero'
 import { display } from '../../content/placeholder'
@@ -16,7 +16,7 @@ const Hero = () => {
   const { t } = useTranslation()
 
   return (
-    <header id="hero" className="hero">
+    <Section etiqueta="header" id="hero" className="hero" forma="hero" titulares={3} bloques={2}>
       <div className="container hero__container">
         <div className="hero__meta">
           <AvailabilityBadge available={HERO.available} />
@@ -87,7 +87,7 @@ const Hero = () => {
           </nav>
         </div>
       </div>
-    </header>
+    </Section>
   )
 }
 

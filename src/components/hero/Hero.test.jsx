@@ -1,16 +1,8 @@
-import { describe, test, expect, beforeEach, vi } from 'vitest'
+import { describe, test, expect } from 'vitest'
 import { render } from '@testing-library/react'
 import { ThemeProvider } from '../../context/ThemeContext'
 import i18n from '../../i18n/i18n'
 import Hero from './Hero'
-
-beforeEach(() => {
-  vi.stubGlobal('matchMedia', (media) => ({
-    matches: true, media,
-    addEventListener: () => {}, removeEventListener: () => {},
-    addListener: () => {}, removeListener: () => {},
-  }))
-})
 
 const renderHero = () => render(<ThemeProvider><Hero /></ThemeProvider>)
 

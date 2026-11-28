@@ -77,14 +77,12 @@ describe('placeholders', () => {
   })
 
   test('informa de cuanto contenido queda sin rellenar', () => {
-    // Los textos viven en los locales, asi que el marcador se busca alli.
     const pending = FEATURED.filter((p) =>
       ['problemKey', 'solutionKey', 'resultKey'].some((f) =>
         String(p[f].split('.').reduce((o, k) => o?.[k], es)).includes(PLACEHOLDER)
       )
     )
-    // Este test no falla: documenta el estado. Su cuenta debe llegar a 0
-    // antes de dar el rediseno por terminado.
+
     console.log(`Casos destacados pendientes de contenido: ${pending.length} de ${FEATURED.length}`)
     expect(pending.length).toBeLessThanOrEqual(FEATURED.length)
   })

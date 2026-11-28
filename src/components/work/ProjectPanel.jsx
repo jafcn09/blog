@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MdClose } from 'react-icons/md'
 import { FiExternalLink } from 'react-icons/fi'
@@ -21,7 +21,6 @@ const ProjectPanel = ({ project, onClose }) => {
     panel.current?.focus()
 
     const onKey = (event) => {
-      // Con el visor abierto, Escape le corresponde a el.
       if (event.key === 'Escape' && foto === null) onClose()
     }
     document.addEventListener('keydown', onKey)

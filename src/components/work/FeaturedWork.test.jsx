@@ -57,7 +57,7 @@ describe('FeaturedWork: contenido disponible', () => {
   test('si el problema esta pendiente, la tarjeta usa la descripcion real', () => {
     render(<FeaturedWork />)
     const resumenes = [...document.querySelectorAll('.work__summary')].map((n) => n.textContent)
-    // Al menos un caso tiene descripcion escrita, y no se muestra como pendiente.
+
     const conTexto = resumenes.filter((r) => !/pendiente|pending/i.test(r))
     expect(conTexto.length).toBeGreaterThan(0)
     for (const resumen of conTexto) expect(resumen.length).toBeGreaterThan(40)

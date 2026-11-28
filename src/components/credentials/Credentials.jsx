@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import Section from '../common/Section'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiMaximize2 } from 'react-icons/fi'
 import { CREDENTIALS } from '../../content/credentials'
@@ -12,7 +13,7 @@ const Credentials = () => {
   const fotos = CREDENTIALS.map((e) => e.image)
 
   return (
-    <section id="credentials" className="credentials">
+    <Section id="credentials" className="credentials" forma="tarjetas" bloques={3}>
       <div className="container">
         <div className="credentials__head">
           <span className="credentials__label">{t('credentials.label')}</span>
@@ -45,7 +46,7 @@ const Credentials = () => {
           onClose={() => setFoto(null)}
         />
       )}
-    </section>
+    </Section>
   )
 }
 

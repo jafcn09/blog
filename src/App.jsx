@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -12,64 +12,37 @@ import Credentials from './components/credentials/Credentials'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 import CookieNotice from './components/cookies/CookieNotice'
-import VisitCounter from './components/visits/VisitCounter'
+import { useTheme } from './context/ThemeContext'
 
 const App = () => {
   const { i18n } = useTranslation()
+  const { isDark } = useTheme()
 
   useEffect(() => {
     document.documentElement.lang = i18n.resolvedLanguage
   }, [i18n.resolvedLanguage])
 
-  useEffect(() => {
-
-    if (import.meta.env.PROD) {
-      
-      console.log = () => {}
-      console.warn = () => {}
-      console.error = () => {}
-      console.debug = () => {}
-
-  
-      const detectDevTools = setInterval(() => {
-        const start = performance.now()
-        debugger
-        const end = performance.now()
-
-        if (end - start > 100) {
-          console.clear()
-        }
-      }, 1000)
-
-      return () => clearInterval(detectDevTools)
-    }
-  }, [])
-
   return (
     <>
-        <Preloader />
-        <TopBar/>
-        <Hero/>
-        <FeaturedWork/>
-        <Stack/>
-        <Credentials/>
-        <ProjectArchive/>
-        <Contact/>
-        <Footer/>
-        <VisitCounter/>
-        <CookieNotice/>
-        <ToastContainer
-          position="bottom-right"
-          autoClose={3000}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          theme="dark"
-        />
+      <Preloader />
+      <TopBar />
+      <Hero />
+      <FeaturedWork />
+      <Stack />
+      <Credentials />
+      <ProjectArchive />
+      <Contact />
+      <Footer />
+      <CookieNotice />
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        closeOnClick
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme={isDark ? 'dark' : 'light'}
+      />
     </>
   )
 }

@@ -1,4 +1,3 @@
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiArrowUp } from 'react-icons/fi'
 import './footer.css'

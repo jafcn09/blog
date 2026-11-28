@@ -1,0 +1,107 @@
+.skeleton {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.skeleton__linea,
+.skeleton__bloque {
+    display: block;
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        90deg,
+        var(--surface) 25%,
+        var(--surface-raised) 50%,
+        var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonBrillo 1.4s ease-in-out infinite;
+}
+
+.skeleton__linea--titulo {
+    height: 2.25rem;
+    max-width: 22rem;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton__linea--entradilla {
+    height: 1rem;
+    max-width: 34rem;
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-sm);
+}
+
+.skeleton__cuerpo {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.skeleton--hero {
+    gap: var(--space-3);
+}
+
+.skeleton--hero .skeleton__linea--titulo {
+    height: clamp(2.75rem, 8vw, 5.5rem);
+    max-width: 48rem;
+}
+
+.skeleton--hero .skeleton__linea--titulo:nth-child(2) { max-width: 42rem; }
+.skeleton--hero .skeleton__linea--titulo:nth-child(3) { max-width: 30rem; }
+
+.skeleton--hero .skeleton__linea--entradilla {
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-6);
+}
+
+.skeleton__cuerpo--hero {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--space-4);
+}
+
+.skeleton__cuerpo--hero .skeleton__bloque {
+    width: 9rem;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton__cuerpo--tarjetas {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.skeleton__cuerpo--tarjetas .skeleton__bloque {
+    height: 14rem;
+    border-radius: var(--radius-lg);
+}
+
+.skeleton__cuerpo--rejilla {
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--space-3);
+}
+
+.skeleton__cuerpo--rejilla .skeleton__bloque {
+    height: 2.5rem;
+    border-radius: 999px;
+}
+
+.skeleton__cuerpo--lista {
+    gap: var(--space-3);
+}
+
+.skeleton__cuerpo--lista .skeleton__bloque {
+    height: 3.5rem;
+}
+
+@keyframes skeletonBrillo {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton__linea,
+    .skeleton__bloque {
+        animation: none;
+        background: var(--surface);
+    }
+}

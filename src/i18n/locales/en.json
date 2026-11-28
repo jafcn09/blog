@@ -205,11 +205,11 @@
   },
   "stack": {
     "label": "Stack",
-    "title": "What I build it with"
+    "title": "Technology I master"
   },
   "credentials": {
     "label": "Accreditations",
-    "title": "Where I have trained alongside others",
+    "title": "Continuous learning",
     "items": {
       "aws-security": {
         "title": "AWS Security Community LATAM",
@@ -262,9 +262,5 @@
       "onlyEssential": "Essential only",
       "save": "Save preferences"
     }
-  },
-  "visits": {
-    "label": "Views",
-    "aria": "{{count}} people have viewed this portfolio"
   }
 }

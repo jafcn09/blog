@@ -1,4 +1,5 @@
-import React, { useRef, useCallback } from 'react'
+import Section from '../common/Section'
+import { useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { ARCHIVE, getProject } from '../../content/projects'
@@ -6,12 +7,8 @@ import { useProjectRoute } from './useProjectRoute'
 import ProjectPanel from './ProjectPanel'
 import './work.css'
 
-// Del mas reciente al mas antiguo. El sort de JavaScript es estable desde
-// ES2019, asi que dentro de un mismo ano se respeta el orden del catalogo.
 const porAno = (a, b) => parseInt(b.year, 10) - parseInt(a.year, 10)
 
-// Una fila con caso escrito abre el panel; una sin el enlaza al sitio. Obligar a
-// abrir un panel vacio seria peor que mandar al proyecto directamente.
 const ProjectArchive = () => {
   const { t } = useTranslation()
   const { slug, open, close } = useProjectRoute()
@@ -24,7 +21,7 @@ const ProjectArchive = () => {
   }, [slug, close])
 
   return (
-    <section id="archive" className="archive">
+    <Section id="archive" className="archive" forma="lista" bloques={5}>
       <div className="container">
         <div className="archive__head">
           <span className="archive__label">{t('work.archiveLabel')}</span>
@@ -66,7 +63,7 @@ const ProjectArchive = () => {
       </div>
 
       <ProjectPanel project={slug ? getProject(slug) : null} onClose={handleClose} />
-    </section>
+    </Section>
   )
 }
 

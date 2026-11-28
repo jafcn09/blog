@@ -16,13 +16,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/obfuscate.js",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "size": "node scripts/check-size.js",
     "verify": "npm test && npm run build && npm run size",
-    "optimize:images": "node optimize-final.cjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
@@ -52,7 +51,6 @@
     "gh-pages": "^3.2.3",
     "javascript-obfuscator": "^4.1.1",
     "jsdom": "^29.1.1",
-    "sharp": "^0.34.5",
     "vite": "^8.4.0",
     "vitest": "^4.1.12"
   }

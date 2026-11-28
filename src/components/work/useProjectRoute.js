@@ -3,8 +3,6 @@ import { getProject } from '../../content/projects'
 
 const PREFIX = '#/proyecto/'
 
-// Un slug que no corresponde a ningun proyecto devuelve null: un enlace viejo
-// compartido deja la pagina normal, no un panel vacio.
 const readSlug = () => {
   const hash = window.location.hash
   if (!hash.startsWith(PREFIX)) return null

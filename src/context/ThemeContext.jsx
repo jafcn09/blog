@@ -1,39 +1,41 @@
-import React, { createContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react'
 
 export const ThemeContext = createContext()
 
-const readStoredTheme = () => {
+const ELECCION = 'theme'
+
+const leerEleccion = () => {
   try {
-    return localStorage.getItem('theme')
+    return sessionStorage.getItem(ELECCION)
   } catch {
     return null
   }
 }
 
-const prefersDark = () => {
+const guardarEleccion = (tema) => {
   try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
+    sessionStorage.setItem(ELECCION, tema)
   } catch {
-    return true
+    return
   }
 }
 
+const temaPuesto = () => document.documentElement.getAttribute('data-theme')
+
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = readStoredTheme()
-    return saved ? saved === 'dark' : prefersDark()
-  })
+  const [isDark, setIsDark] = useState(
+    () => (leerEleccion() || temaPuesto() || 'dark') === 'dark'
+  )
 
   useEffect(() => {
-    try {
-      localStorage.setItem('theme', isDark ? 'dark' : 'light')
-    } catch {
-      // Preferencia no persistida; el tema sigue funcionando en esta sesion.
-    }
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
   }, [isDark])
 
-  const toggleTheme = () => setIsDark((prev) => !prev)
+  const toggleTheme = () => {
+    const siguiente = isDark ? 'light' : 'dark'
+    setIsDark(siguiente === 'dark')
+    guardarEleccion(siguiente)
+  }
 
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
@@ -43,7 +45,7 @@ export const ThemeProvider = ({ children }) => {
 }
 
 export const useTheme = () => {
-  const context = React.useContext(ThemeContext)
+  const context = useContext(ThemeContext)
   if (!context) {
     throw new Error('useTheme debe usarse dentro de ThemeProvider')
   }

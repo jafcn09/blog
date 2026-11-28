@@ -10,7 +10,7 @@ describe('layout', () => {
     expect(css).toMatch(/--content-max:\s*72rem/)
     expect(css).toMatch(/max-width:\s*var\(--content-max\)/)
     expect(css + indexCss).not.toMatch(/--container-width/)
-    // 100% es legitimo; lo prohibido es fijar el contenedor a una fraccion del viewport
+
     expect(css + indexCss).not.toMatch(/width:\s*(?!100%)\d+%/)
   })
 
@@ -47,7 +47,7 @@ describe('layout', () => {
     expect(css).toMatch(/:focus-visible/)
     expect(css).toMatch(/outline:\s*2px solid var\(--accent\)/)
     expect(css).toMatch(/outline-offset/)
-    // outline: none solo se admite acompanado de :focus-visible en el mismo archivo
+
     const suppressions = [...css.matchAll(/outline:\s*(none|0)/g)]
     expect(suppressions.length, 'outline suprimido sin sustituto').toBe(0)
   })
@@ -55,8 +55,6 @@ describe('layout', () => {
 
 describe('secciones anidadas', () => {
   test('una section dentro de otra no hereda el ritmo vertical de pagina', () => {
-    // .project-panel__field es un <section>: sin esto recibia clamp(4rem, 10vw, 8rem)
-    // de padding y abria huecos de 200px dentro del panel.
     expect(css).toMatch(/section\s+section\s*\{[^}]*padding-block:\s*0/)
   })
 })

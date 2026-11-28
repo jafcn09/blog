@@ -1,12 +1,12 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import '../../i18n/i18n'
-import { readConsent, openPreferences } from './consent'
+import { readConsent } from './consent'
 import CookieNotice from './CookieNotice'
 
 beforeEach(() => {
   vi.restoreAllMocks()
-  try { localStorage.clear() } catch { /* ventana privada */ }
+  try { localStorage.clear() } catch { }
 })
 
 const boton = (nombre) => screen.getByRole('button', { name: nombre })

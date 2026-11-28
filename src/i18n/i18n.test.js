@@ -32,9 +32,6 @@ describe('i18n', () => {
     }
   )
 
-  // i18next fija `language` literal a lo que recibe changeLanguage: es por diseno,
-  // y `resolvedLanguage` es la API que resuelve. Lo que hay que impedir es que el
-  // codigo de produccion vuelva a leer `language`, que es de donde salia el "ES-PE".
   test('ningun archivo de produccion lee i18n.language', async () => {
     const { readdirSync, readFileSync, statSync } = await import('node:fs')
     const { join } = await import('node:path')

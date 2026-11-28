@@ -1,5 +1,3 @@
-// Los nombres de tecnologia son nombres propios: no pasan por i18n. Solo las
-// etiquetas de categoria se traducen.
 export const STACK = [
   {
     key: 'frontend',

@@ -1,5 +1,3 @@
-/* Sin margen propio: el ritmo lo pone el padding de seccion. El margin-top de
-   8rem se sumaba al padding de la seccion anterior y abria 384px de nada. */
 .footer {
     border-top: 1px solid var(--border);
     padding-block: var(--space-6);
@@ -33,5 +31,3 @@
     letter-spacing: var(--tracking-mono);
     color: var(--text-muted);
 }
-
-

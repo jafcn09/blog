@@ -1,7 +1,3 @@
-/* Barra superior en lugar de la pildora flotante: no tapa contenido, da sitio
-   permanente al nombre y los enlaces dicen a donde van en lugar de obligar a
-   interpretar un icono. */
-
 .topbar {
     position: sticky;
     top: 0;
@@ -37,17 +33,18 @@
     min-width: 0;
 }
 
-
 .topbar__link {
     position: relative;
     padding-block: var(--space-1);
     font-size: var(--text-sm);
     color: var(--text-muted);
     white-space: nowrap;
+    cursor: pointer;
     transition: color 200ms ease;
 }
 
-.topbar__link:hover { color: var(--text); }
+.topbar__link:hover,
+.topbar__link:focus-visible { color: var(--accent); }
 
 .topbar__link.is-active { color: var(--accent); }
 
@@ -88,12 +85,8 @@
     border-color: var(--accent);
 }
 
-/* En movil el nombre cede el sitio: los enlaces y los controles importan mas
-   que repetir una identidad que ya esta en el hero, justo debajo. */
 .topbar__name { display: none; }
 
-/* En 355px cinco enlaces no caben. En lugar de apretarlos o esconderlos, en
-   movil hay un menu a pantalla completa donde cada seccion cabe entera. */
 .topbar__nav,
 .topbar__controls { display: none; }
 
@@ -126,8 +119,6 @@
     .topbar__controls { display: flex; }
     .topbar__nav { gap: var(--space-5); }
 }
-
-/* ---------- menu a pantalla completa ---------- */
 
 .menu {
     position: fixed;

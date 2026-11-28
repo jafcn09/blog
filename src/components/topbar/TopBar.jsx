@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { FiMenu } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import ThemeLangControls from '../common/ThemeLangControls'
@@ -12,8 +12,6 @@ const TopBar = () => {
   const [activa, setActiva] = useState('')
   const [abierto, setAbierto] = useState(false)
 
-  // La seccion activa sigue al scroll, no solo al clic: el nav anterior se
-  // quedaba marcando la ultima pulsada aunque el visitante ya estuviera lejos.
   useEffect(() => {
     if (typeof IntersectionObserver !== 'function') return
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MdClose } from 'react-icons/md'
 import { FiLock, FiBarChart2 } from 'react-icons/fi'
@@ -12,7 +12,6 @@ const CookieNotice = () => {
   const [prefs, setPrefs] = useState(() => readConsent() ?? DEFAULTS)
   const panel = useRef(null)
 
-  // El pie reabre las preferencias sin que los dos componentes se conozcan.
   useEffect(() => {
     const abrir = () => setAbierto(true)
     window.addEventListener(OPEN_PREFERENCES, abrir)

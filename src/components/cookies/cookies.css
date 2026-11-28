@@ -1,7 +1,3 @@
-/* Aviso, no muro: el sitio no rastrea, solo recuerda tema e idioma. Por eso el
-   banner no bloquea la pagina y el panel de preferencias dice la verdad sobre
-   la analitica en lugar de ofrecer un interruptor decorativo. */
-
 .cookies {
     position: fixed;
     left: var(--gutter);
@@ -75,8 +71,6 @@
         flex-wrap: nowrap;
     }
 }
-
-/* ---------- preferencias ---------- */
 
 .prefs__overlay {
     position: fixed;
@@ -186,8 +180,6 @@
     white-space: nowrap;
 }
 
-/* Interruptor construido sobre un checkbox real: conserva teclado, foco y
-   lectura de estado sin tener que reimplementarlos. */
 .prefs__switch {
     appearance: none;
     position: relative;

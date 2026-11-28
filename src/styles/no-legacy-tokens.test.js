@@ -20,8 +20,6 @@ describe('tokens heredados', () => {
   })
 
   test('cada token usado esta definido en src/styles', () => {
-    // Los tokens viven repartidos entre tokens.css, typography.css y layout.css:
-    // el sistema es los tres juntos, no solo el primero.
     const defined = new Set(
       cssFiles('src/styles').flatMap((f) =>
         [...readFileSync(f, 'utf8').matchAll(/^\s*(--[\w-]+)\s*:/gm)].map((m) => m[1])

@@ -1,6 +1,3 @@
-/* La seccion hereda el lenguaje del hero: reglas que separan campos, metadatos
-   en monoespaciada y el dato que mas convence destacado sobre fondo de acento. */
-
 .work {
     border-top: 1px solid var(--border);
 }
@@ -97,8 +94,6 @@
     color: var(--text-secondary);
 }
 
-
-
 .work__open {
     align-self: flex-start;
     margin-top: var(--space-2);
@@ -111,8 +106,6 @@
     border: 0;
     cursor: pointer;
 }
-
-/* ---------- panel de detalle ---------- */
 
 .project-panel__overlay {
     position: fixed;
@@ -182,8 +175,6 @@
     border-color: var(--accent);
 }
 
-/* Una sola captura ocupa el ancho; varias se reparten en dos columnas y se
-   desplazan en horizontal en movil, donde apilarlas enterraria el texto. */
 .project-panel__shots {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -243,8 +234,6 @@
     padding: var(--space-6);
 }
 
-/* A 48rem de panel el texto corria a ~96 caracteres por linea. La lectura comoda
-   esta en 65-75, y pasarse es la causa real del cansancio, no el espacio. */
 .project-panel__body p {
     max-width: var(--prose-max);
 }
@@ -303,8 +292,6 @@
     font-style: italic;
 }
 
-
-
 @media (prefers-reduced-motion: reduce) {
     .project-panel__overlay,
     .project-panel {
@@ -317,8 +304,6 @@
     }
 }
 
-/* Un sistema interno no tiene URL publica. Decirlo es mejor que dejar un boton
-   que no lleva a ninguna parte. */
 .project-panel__no-link {
     margin: 0;
     font-family: var(--font-mono);
@@ -327,8 +312,6 @@
     text-transform: uppercase;
     color: var(--text-muted);
 }
-
-/* ---------- archivo ---------- */
 
 .archive {
     border-top: 1px solid var(--border);
@@ -422,15 +405,11 @@
     color: var(--text-muted);
 }
 
-
-
 .archive__icon {
     grid-area: icon;
     color: var(--text-muted);
     flex: none;
 }
-
-/* ---------- carrusel de fotos ---------- */
 
 .project-panel__shot {
     position: relative;
@@ -454,7 +433,6 @@
     transform: scale(1.03);
 }
 
-
 .lightbox__overlay {
     position: fixed;
     inset: 0;
@@ -470,9 +448,6 @@
     animation: panelIn 0.2s ease-out both;
 }
 
-/* Nada se superpone a la foto: barra arriba, foto, controles debajo. Una flecha
-   encima de una captura de escritorio en un movil de 355px tapa justo lo que se
-   intenta mirar. */
 .lightbox {
     display: flex;
     flex-direction: column;
@@ -557,8 +532,6 @@
     padding-bottom: var(--space-1);
 }
 
-/* Las miniaturas solo cuando hay sitio: a 355px son nueve cajas de 84px que
-   obligan a desplazar para llegar a un atajo que las flechas ya dan. */
 @media (min-width: 720px) {
     .lightbox__thumbs { display: flex; }
 }

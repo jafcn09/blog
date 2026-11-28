@@ -3,9 +3,6 @@ import { readFileSync } from 'node:fs'
 
 const index = readFileSync('src/index.css', 'utf8')
 
-// Lo que index.css declara DESPUES de sus @import compite con el sistema y gana
-// por orden. Ya mordio tres veces: body, .container y h1. Esta guarda cierra la
-// clase entera en lugar de perseguir casos.
 const afterImports = index.slice(index.lastIndexOf('@import'))
 
 const OWNED_SELECTORS = [

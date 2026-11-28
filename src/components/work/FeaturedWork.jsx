@@ -1,4 +1,5 @@
-import React, { useRef, useCallback } from 'react'
+import Section from '../common/Section'
+import { useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FEATURED, getProject } from '../../content/projects'
 import { display, isPlaceholder } from '../../content/placeholder'
@@ -11,8 +12,6 @@ const FeaturedWork = () => {
   const { slug, open, close } = useProjectRoute()
   const cards = useRef({})
 
-  // Al cerrar, el foco vuelve a la tarjeta de origen: sin esto el panel es una
-  // trampa para quien navega con teclado.
   const handleClose = useCallback(() => {
     const origin = cards.current[slug]
     close()
@@ -20,7 +19,7 @@ const FeaturedWork = () => {
   }, [slug, close])
 
   return (
-    <section id="work" className="work">
+    <Section id="work" className="work" forma="tarjetas" bloques={2}>
       <div className="container">
         <div className="work__head">
           <span className="work__label">{t('work.label')}</span>
@@ -66,7 +65,7 @@ const FeaturedWork = () => {
       </div>
 
       <ProjectPanel project={slug ? getProject(slug) : null} onClose={handleClose} />
-    </section>
+    </Section>
   )
 }
 

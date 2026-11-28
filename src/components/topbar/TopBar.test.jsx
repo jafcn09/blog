@@ -1,20 +1,9 @@
-import { describe, test, expect, beforeEach, vi } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { render, fireEvent } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
 import { ThemeProvider } from '../../context/ThemeContext'
 import '../../i18n/i18n'
 import TopBar, { SECTIONS } from './TopBar'
-
-beforeEach(() => {
-  vi.stubGlobal('matchMedia', (media) => ({
-    matches: true, media,
-    addEventListener: () => {}, removeEventListener: () => {},
-    addListener: () => {}, removeListener: () => {},
-  }))
-  vi.stubGlobal('IntersectionObserver', class {
-    constructor(cb) { this.cb = cb }
-    observe() {} unobserve() {} disconnect() {}
-  })
-})
 
 const renderBar = () => render(<ThemeProvider><TopBar /></ThemeProvider>)
 
@@ -113,8 +102,25 @@ describe('TopBar: el menu no puede quedar atrapado', () => {
     renderBar()
     fireEvent.click(document.querySelector('.topbar__burger'))
     const menu = document.querySelector('.menu')
-    // backdrop-filter convierte a la barra en bloque contenedor: un fixed
-    // dentro de ella se ancla a la barra, no al viewport.
+
     expect(menu.closest('.topbar')).toBeNull()
+  })
+})
+
+describe('las etiquetas del header responden al raton', () => {
+  const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
+  const reglaDe = (selector) =>
+    css.match(new RegExp(`${selector.replace(/[.:]/g, '\\$&')}\\s*[,{][^}]*\\}`))?.[0] ?? ''
+
+  test('el puntero avisa de que se puede pulsar', () => {
+    expect(reglaDe('.topbar__link')).toMatch(/cursor:\s*pointer/)
+  })
+
+  test('al pasar por encima cambian al color de acento', () => {
+    expect(reglaDe('.topbar__link:hover')).toMatch(/color:\s*var\(--accent\)/)
+  })
+
+  test('quien navega con el teclado ve lo mismo', () => {
+    expect(css).toMatch(/\.topbar__link:focus-visible/)
   })
 })

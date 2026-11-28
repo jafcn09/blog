@@ -12,9 +12,6 @@ const cssFiles = (dir) =>
 const seconds = (value) =>
   value.endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000
 
-// El presupuesto de 400ms del spec aplica a lo que hace esperar a alguien:
-// entradas y cambios de estado. Un bucle ambiental infinito no hace esperar a
-// nadie, asi que se mide aparte.
 const declarations = (css) =>
   [...css.matchAll(/^\s*(animation|transition)(-duration)?:\s*([^;]+);/gm)].map((m) => ({
     prop: m[1],

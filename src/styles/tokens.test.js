@@ -35,7 +35,6 @@ const hue = (hex) => {
   return ((h * 60) + 360) % 360
 }
 
-// [token de primer plano, token de fondo, minimo]
 const CHECKS = [
   ['text', 'bg', 4.5],
   ['text', 'surface', 4.5],

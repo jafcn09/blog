@@ -1,4 +1,4 @@
-import React from 'react'
+import Section from '../common/Section'
 import { useTranslation } from 'react-i18next'
 import { STACK } from '../../content/stack'
 import './stack.css'
@@ -7,7 +7,7 @@ const Stack = () => {
   const { t } = useTranslation()
 
   return (
-    <section id="stack" className="stack">
+    <Section id="stack" className="stack" forma="rejilla" bloques={12}>
       <div className="container">
         <div className="stack__head">
           <span className="stack__label">{t('stack.label')}</span>
@@ -27,7 +27,7 @@ const Stack = () => {
           ))}
         </dl>
       </div>
-    </section>
+    </Section>
   )
 }
 

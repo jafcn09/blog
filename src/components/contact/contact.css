@@ -1,6 +1,3 @@
-/* Solo el formulario: el correo, LinkedIn y GitHub ya estan en el hero, y
-   escribir la direccion en texto plano la deja a los recolectores de spam. */
-
 .contact {
     border-top: 1px solid var(--border);
 }
@@ -35,9 +32,6 @@
     gap: var(--space-4);
     max-width: var(--prose-max);
 }
-
-
-
 
 .contact__form {
     display: flex;

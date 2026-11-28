@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jhafet Cánepa — Desarrollador Full Stack</title>
+  <title>Jhafet Cánepa — Portfolio</title>
 
   <link rel="icon" href="%BASE_URL%logo192.png" />
   <link rel="apple-touch-icon" href="%BASE_URL%logo192.png" />
@@ -23,6 +23,17 @@
   href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap"
   rel="stylesheet"
 />
+
+  <script>
+
+    (function () {
+      var elegido = null
+      try { elegido = sessionStorage.getItem('theme') } catch (e) { elegido = null }
+      var hora = new Date().getHours()
+      var reloj = hora >= 22 || hora < 7 ? 'dark' : 'light'
+      document.documentElement.setAttribute('data-theme', elegido || reloj)
+    })()
+  </script>
 
   <script type="module" src="/src/main.jsx"></script>
 </head>

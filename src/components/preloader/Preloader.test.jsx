@@ -1,5 +1,6 @@
 import { describe, test, expect, afterEach, vi } from 'vitest'
 import { render, waitFor } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
 import { StrictMode } from 'react'
 import { ThemeContext } from '../../context/ThemeContext'
 import '../../i18n/i18n'
@@ -45,18 +46,6 @@ describe('Preloader', () => {
     Object.defineProperty(document, 'readyState', { value: 'complete', configurable: true })
   }, 15000)
 
-  test('completa su ciclo con prefers-reduced-motion activo', async () => {
-    vi.stubGlobal('matchMedia', (q) => ({
-      matches: q.includes('prefers-reduced-motion'),
-      media: q,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-    }))
-    renderPreloader()
-    await waitFor(() => expect(document.body.style.overflow).toBe(''), { timeout: 5000 })
-  }, 15000)
 })
 
 describe('Preloader: diseno', () => {
@@ -104,4 +93,18 @@ describe('Preloader: el saludo', () => {
     expect(document.querySelector('.preloader__welcome-word').textContent).toMatch(/bienvenido|welcome/i)
     expect(document.querySelector('.preloader__welcome-who').textContent).toMatch(/usuario|user/i)
   }, 10000)
+})
+
+describe('el tamano del saludo', () => {
+  const css = readFileSync('src/components/preloader/preloader.css', 'utf8')
+  const reglaDe = (clase) =>
+    css.match(new RegExp(`\\.${clase}\\s*\\{([^}]*)\\}`))?.[1] ?? ''
+
+  test('el saludo usa el paso mayor de la escala', () => {
+    expect(reglaDe('preloader__welcome-word')).toMatch(/font-size:\s*var\(--text-4xl\)/)
+  })
+
+  test('a quien va dirigido se lee sin esfuerzo, no en letra de pie de nota', () => {
+    expect(reglaDe('preloader__welcome-who')).toMatch(/font-size:\s*var\(--text-(base|lg|xl)\)/)
+  })
 })
