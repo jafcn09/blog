@@ -78,13 +78,8 @@ html{
 
 
 
-h1, h2, h3, h4, h5{
+h4, h5{
     font-weight: 600;
-    cursor: default;
-}
-
-h1{
-    font-size: 2.5rem;
 }
 
 p{
@@ -93,10 +88,6 @@ p{
 
 a{
     user-select: none;
-}
-
-section{
-    margin-top: 10rem;
 }
 
 section > h2, section > h5{
@@ -134,79 +125,14 @@ a:hover {
     color: var(--bg);
 }
 
-.btn {
-    width: max-content;
-    display: inline-block;
-    color: var(--accent);
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    border: 1px solid var(--border);
-    transition: var(--transition);
-    background: transparent;
-    backdrop-filter: blur(10px);
-    position: relative;
-    overflow: hidden;
-    font-weight: 500;
-    font-size: 0.875rem;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
-}
 
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg,
-        transparent 40%,
-        rgba(255, 255, 255, 0.1) 50%,
-        transparent 60%);
-    transform: translateX(-100%);
-    transition: transform 0.6s;
-}
 
-.btn:hover::before {
-    transform: translateX(100%);
-}
 
-.btn:hover {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
 
-.btn:active {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
-}
 
-.btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-}
 
-.btn-primary:hover {
-    background: var(--accent-fill);
-    border-color: var(--accent-fill);
-}
 
-.btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--border);
-}
 
-.btn-secondary:hover {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--accent);
-}
 
 img {
     display: block;
@@ -280,24 +206,10 @@ img:hover {
     border-color: var(--accent);
 }
 
-@media screen and (max-width: 1024px) {
-    section {
-        margin-top: 6rem;
-    }
-}
-
 @media screen and (max-width: 768px) {
-    section {
-        margin-top: 4rem;
-    }
 
     section > h2 {
         margin-bottom: 2rem;
-    }
-
-    .btn {
-        padding: 0.625rem 1.25rem;
-        font-size: 0.8125rem;
     }
 }
 
@@ -317,11 +229,6 @@ img:hover {
 }
 
 @media (hover: none) and (pointer: coarse) {
-    .btn:hover {
-        transform: none;
-        box-shadow: none;
-    }
-
     img:hover {
         transform: none;
     }
