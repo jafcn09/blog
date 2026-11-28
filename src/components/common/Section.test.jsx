@@ -3,22 +3,6 @@ import { render, act } from '@testing-library/react'
 import Section from './Section'
 import { DURACION } from './useSkeleton'
 
-let observadores = []
-
-class IntersectionObserverFalso {
-  constructor(callback) {
-    this.callback = callback
-    observadores.push(this)
-  }
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-  entrar() {
-    this.callback([{ isIntersecting: true }])
-  }
-}
-
-const bajarHasta = () => act(() => observadores.forEach((o) => o.entrar()))
 const esperar = (ms) => act(() => vi.advanceTimersByTime(ms))
 
 const renderSection = () =>
@@ -29,9 +13,8 @@ const renderSection = () =>
   )
 
 beforeEach(() => {
-  observadores = []
   vi.useFakeTimers()
-  vi.stubGlobal('IntersectionObserver', IntersectionObserverFalso)
+  vi.stubGlobal('IntersectionObserver', class {})
 })
 
 afterEach(() => {
@@ -47,7 +30,7 @@ describe('Section', () => {
     expect(seccion.className).toBe('stack')
   })
 
-  test('antes de llegar a ella se ve el esqueleto, no el contenido', () => {
+  test('al montarse se ve el esqueleto', () => {
     renderSection()
     expect(document.querySelector('.skeleton')).not.toBeNull()
     expect(document.querySelector('h2')).toBeNull()
@@ -58,9 +41,8 @@ describe('Section', () => {
     expect(document.querySelector('.container > .skeleton')).not.toBeNull()
   })
 
-  test('al bajar hasta ella el contenido tarda cinco segundos en aparecer', () => {
+  test('muestra el contenido dentro del plazo aunque no se haya navegado a la sección', () => {
     renderSection()
-    bajarHasta()
 
     esperar(DURACION - 1)
     expect(document.querySelector('h2')).toBeNull()
@@ -70,11 +52,16 @@ describe('Section', () => {
     expect(document.querySelector('.skeleton')).toBeNull()
   })
 
+  test('sin IntersectionObserver el contenido se ve desde el principio', () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    renderSection()
+    expect(document.querySelector('h2')).not.toBeNull()
+  })
+
   test('avisa a los lectores de pantalla mientras carga', () => {
     renderSection()
     expect(document.getElementById('stack').getAttribute('aria-busy')).toBe('true')
 
-    bajarHasta()
     esperar(DURACION)
     expect(document.getElementById('stack').getAttribute('aria-busy')).toBe('false')
   })

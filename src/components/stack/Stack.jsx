@@ -11,7 +11,7 @@ const Stack = () => {
       <div className="container">
         <div className="stack__head">
           <span className="stack__label">{t('stack.label')}</span>
-          <h2 className="stack__title">{t('stack.title')}</h2>
+          <h2 className="stack__title" data-reveal="text">{t('stack.title')}</h2>
         </div>
 
         <dl className="stack__list">

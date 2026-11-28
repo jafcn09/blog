@@ -77,8 +77,12 @@
     border-color: var(--accent);
 }
 
-.contact__field input[aria-invalid='true'] {
+.contact__field [aria-invalid='true'] {
     border-color: var(--error);
+}
+
+.contact__required {
+    color: var(--error);
 }
 
 .contact__error {
@@ -87,8 +91,73 @@
     color: var(--error);
 }
 
-.contact__form .btn {
-    align-self: flex-start;
+.contact__captcha {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.contact__captcha .btn {
+    margin-block-start: var(--space-2);
+}
+
+.contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.contact__status:empty {
+    position: absolute;
+}
+
+.contact__status {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+@media (max-width: 480px) {
+    .contact__status {
+        flex-basis: 100%;
+    }
+}
+
+.contact__feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, currentColor 10%, var(--surface));
+    color: var(--success);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+}
+
+.contact__feedback svg {
+    flex: none;
+    font-size: 1.125rem;
+}
+
+.contact__failure {
+    align-items: flex-start;
+    color: var(--error);
+}
+
+.contact__failure a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact__success svg {
+        animation: contactCheck 240ms ease-out;
+    }
+}
+
+@keyframes contactCheck {
+    from { opacity: 0; transform: scale(0.65); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .contact__promise {

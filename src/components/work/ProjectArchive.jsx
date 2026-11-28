@@ -7,11 +7,10 @@ import { useProjectRoute } from './useProjectRoute'
 import ProjectPanel from './ProjectPanel'
 import './work.css'
 
-const porAno = (a, b) => parseInt(b.year, 10) - parseInt(a.year, 10)
-
 const ProjectArchive = () => {
   const { t } = useTranslation()
   const { slug, open, close } = useProjectRoute()
+  const project = slug ? getProject(slug) : null
   const rows = useRef({})
 
   const handleClose = useCallback(() => {
@@ -25,14 +24,13 @@ const ProjectArchive = () => {
       <div className="container">
         <div className="archive__head">
           <span className="archive__label">{t('work.archiveLabel')}</span>
-          <h2 className="archive__title">{t('work.archive')}</h2>
+          <h2 className="archive__title" data-reveal="text">{t('work.archive')}</h2>
         </div>
 
         <ul className="archive__list">
-          {[...ARCHIVE].sort(porAno).map((project) => {
+          {ARCHIVE.map((project) => {
             const meta = (
               <>
-                <span className="archive__year">{project.year}</span>
                 <span className="archive__name">{t(project.titleKey)}</span>
                 <span className="archive__client">{project.client}</span>
               </>
@@ -62,7 +60,7 @@ const ProjectArchive = () => {
         </ul>
       </div>
 
-      <ProjectPanel project={slug ? getProject(slug) : null} onClose={handleClose} />
+      <ProjectPanel project={project && !project.featured ? project : null} onClose={handleClose} />
     </Section>
   )
 }

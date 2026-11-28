@@ -1,6 +1,6 @@
 import { describe, test, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { FEATURED } from '../../content/projects'
+import { ARCHIVE, FEATURED } from '../../content/projects'
 import '../../i18n/i18n'
 import ProjectPanel from './ProjectPanel'
 
@@ -61,12 +61,18 @@ describe('ProjectPanel', () => {
 })
 
 describe('ProjectPanel: galeria', () => {
-  const conGaleria = FEATURED.find((p) => p.gallery)
+  const galerias = [...FEATURED, ...ARCHIVE].filter((p) => p.gallery?.length > 1)
+
+  test.each(galerias)('activa la galería deslizante para $slug', (project) => {
+    render(<ProjectPanel project={project} onClose={() => {}} />)
+    expect(screen.getByRole('dialog')).toHaveClass('project-panel--gallery')
+  })
 
   test('un proyecto sin galeria muestra solo su imagen', () => {
     const sinGaleria = FEATURED.find((p) => !p.gallery)
     render(<ProjectPanel project={sinGaleria} onClose={() => {}} />)
     expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(1)
+    expect(screen.getByRole('dialog')).not.toHaveClass('project-panel--gallery')
   })
 })
 

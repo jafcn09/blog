@@ -6,6 +6,8 @@
   },
   "nav": {
     "label": "Secciones",
+    "scrollProgress": "Progreso de lectura",
+    "backToTop": "Volver arriba",
     "work": "Trabajo",
     "stack": "Stack",
     "archive": "Más proyectos",
@@ -34,19 +36,26 @@
       "submit": "Enviar"
     },
     "errors": {
-      "emailRequired": "Necesito tu correo para poder responderte.",
-      "emailInvalid": "Ese correo no parece válido. Revísalo y lo intento de nuevo.",
-      "messageRequired": "Cuéntame en qué consiste. Sin contexto no puedo responderte bien."
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "emailInvalid": "Introduzca una dirección de correo válida.",
+      "messageRequired": "El mensaje es obligatorio.",
+      "messageTooShort": "El mensaje debe tener al menos 5 caracteres."
     },
     "sending": "Enviando…",
     "sent": "Mensaje enviado. Te respondo pronto.",
-    "failed": "No pude enviarlo. Tu mensaje sigue aquí: inténtalo otra vez o escríbeme al correo.",
+    "failed": "No se pudo enviar el mensaje. El borrador se conservó.",
+    "rateLimited": "Demasiados intentos. Inténtelo de nuevo en unos momentos.",
+    "emailFallback": "Contactar por correo electrónico",
+    "captchaRequired": "Complete la verificación de seguridad.",
+    "captchaTest": "Verificación de prueba. Envío disponible en el sitio publicado.",
+    "captchaLoading": "Cargando la verificación de seguridad…",
+    "captchaFailed": "No se pudo cargar la verificación de seguridad.",
+    "captchaRetry": "Reintentar verificación",
     "promise": "Respondo en menos de 24 h.",
     "subjectDefault": "Mensaje desde el portafolio"
   },
   "footer": {
-    "copyright": "© {{year}} Jhafet Cánepa",
-    "backToTop": "Volver arriba"
+    "copyright": "© {{year}} Jhafet Cánepa"
   },
   "hero": {
     "status": {

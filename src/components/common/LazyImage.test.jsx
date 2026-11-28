@@ -1,5 +1,5 @@
-import { describe, test, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, test, expect, vi } from 'vitest'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import LazyImage from './LazyImage'
 
 describe('LazyImage', () => {
@@ -39,5 +39,20 @@ describe('el esqueleto de carga', () => {
     expect(document.querySelector('.lazy-image-skeleton')).not.toBeNull()
     fireEvent.load(screen.getByAltText('retrato'))
     expect(document.querySelector('.lazy-image-skeleton')).toBeNull()
+  })
+
+  test('el esqueleto desaparece dentro de cinco segundos y la imagen aún puede cargar', () => {
+    vi.useFakeTimers()
+    try {
+      render(<LazyImage src="/lenta.jpg" alt="retrato" />)
+      act(() => vi.advanceTimersByTime(5000))
+      expect(document.querySelector('.lazy-image-skeleton')).toBeNull()
+
+      const img = screen.getByAltText('retrato')
+      fireEvent.load(img)
+      expect(img).toHaveClass('loaded')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

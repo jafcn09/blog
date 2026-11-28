@@ -6,6 +6,8 @@
   },
   "nav": {
     "label": "Sections",
+    "scrollProgress": "Reading progress",
+    "backToTop": "Back to top",
     "work": "Work",
     "stack": "Stack",
     "archive": "More projects",
@@ -34,19 +36,26 @@
       "submit": "Send"
     },
     "errors": {
-      "emailRequired": "I need your email to be able to reply.",
-      "emailInvalid": "That email doesn't look right. Check it and I'll try again.",
-      "messageRequired": "Tell me what it is about. Without context I cannot reply properly."
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "messageRequired": "A message is required.",
+      "messageTooShort": "The message must contain at least 5 characters."
     },
     "sending": "Sending…",
     "sent": "Message sent. I’ll get back to you soon.",
-    "failed": "I couldn't send it. Your message is still here: try again or email me.",
+    "failed": "The message could not be sent. Your draft was retained.",
+    "rateLimited": "Too many attempts. Please try again shortly.",
+    "emailFallback": "Contact by email",
+    "captchaRequired": "Complete the security check.",
+    "captchaTest": "Test verification. Sending is available on the published site.",
+    "captchaLoading": "Loading the security check…",
+    "captchaFailed": "The security check could not be loaded.",
+    "captchaRetry": "Retry verification",
     "promise": "I reply within 24 h.",
     "subjectDefault": "Message from the portfolio"
   },
   "footer": {
-    "copyright": "© {{year}} Jhafet Cánepa",
-    "backToTop": "Back to top"
+    "copyright": "© {{year}} Jhafet Cánepa"
   },
   "hero": {
     "status": {

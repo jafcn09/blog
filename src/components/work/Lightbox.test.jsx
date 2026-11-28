@@ -22,6 +22,22 @@ describe('Lightbox', () => {
     expect(document.querySelector('.lightbox__current img').getAttribute('src')).toBe('/a.webp')
   })
 
+  test('mantiene la última captura visible si se navega antes de que cargue la siguiente', () => {
+    abrir()
+    const siguiente = screen.getByRole('button', { name: /siguiente|next/i })
+    fireEvent.click(siguiente)
+    fireEvent.click(siguiente)
+
+    const captura = screen.getByRole('img', { name: 'demo 3' })
+    expect(captura).toHaveClass('is-loading')
+    expect(document.querySelector('.lightbox__previous')).toHaveAttribute('src', '/a.webp')
+
+    fireEvent.load(captura)
+    expect(captura).toHaveClass('is-fading-in')
+    fireEvent.click(siguiente)
+    expect(document.querySelector('.lightbox__previous')).toHaveAttribute('src', '/c.webp')
+  })
+
   test('da la vuelta en los extremos', () => {
     abrir({ index: 0 })
     fireEvent.click(screen.getByRole('button', { name: /anterior|previous/i }))

@@ -5,14 +5,32 @@ import './work.css'
 
 const Lightbox = ({ shots, index = 0, alt, onClose }) => {
   const { t } = useTranslation()
-  const [actual, setActual] = useState(index)
+  const [slide, setSlide] = useState({ actual: index, visible: index, anterior: null, lista: true })
+  const { actual, anterior, lista } = slide
   const caja = useRef(null)
   const varias = shots.length > 1
 
-  const ir = useCallback(
-    (paso) => setActual((n) => (n + paso + shots.length) % shots.length),
-    [shots.length]
-  )
+  const seleccionar = useCallback((destino) => {
+    setSlide((slide) => {
+      const actual = destino(slide.actual)
+      if (actual === slide.actual) return slide
+
+      return {
+        actual,
+        visible: slide.visible,
+        anterior: actual === slide.visible ? null : slide.visible,
+        lista: actual === slide.visible,
+      }
+    })
+  }, [])
+
+  const ir = useCallback((paso) => {
+    seleccionar((n) => (n + paso + shots.length) % shots.length)
+  }, [seleccionar, shots.length])
+
+  const mostrarCaptura = () => {
+    setSlide((slide) => slide.actual === actual ? { ...slide, visible: actual, lista: true } : slide)
+  }
 
   useEffect(() => {
     caja.current?.focus()
@@ -46,7 +64,17 @@ const Lightbox = ({ shots, index = 0, alt, onClose }) => {
         </div>
 
         <figure className="lightbox__current">
-          <img key={shots[actual]} src={shots[actual]} alt={`${alt} ${actual + 1}`} />
+          <img
+            key={actual}
+            className={anterior === null ? 'lightbox__image' : `lightbox__image ${lista ? 'is-fading-in' : 'is-loading'}`}
+            src={shots[actual]}
+            alt={`${alt} ${actual + 1}`}
+            onLoad={mostrarCaptura}
+            onError={mostrarCaptura}
+          />
+          {anterior !== null && (
+            <img className="lightbox__previous" src={shots[anterior]} alt="" aria-hidden="true" />
+          )}
         </figure>
 
         {varias && (
@@ -78,7 +106,7 @@ const Lightbox = ({ shots, index = 0, alt, onClose }) => {
                 <button
                   key={shot}
                   className={`lightbox__thumb ${n === actual ? 'is-current' : ''}`}
-                  onClick={() => setActual(n)}
+                  onClick={() => seleccionar(() => n)}
                   aria-label={`${alt} ${n + 1}`}
                   aria-current={n === actual}
                 >

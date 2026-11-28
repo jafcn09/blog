@@ -17,7 +17,7 @@ const Credentials = () => {
       <div className="container">
         <div className="credentials__head">
           <span className="credentials__label">{t('credentials.label')}</span>
-          <h2 className="credentials__title">{t('credentials.title')}</h2>
+          <h2 className="credentials__title" data-reveal="text">{t('credentials.title')}</h2>
         </div>
 
         <ul className="credentials__list">

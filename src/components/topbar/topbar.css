@@ -1,3 +1,21 @@
+.scroll-progress {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    right: env(safe-area-inset-right, 0px);
+    left: env(safe-area-inset-left, 0px);
+    z-index: 101;
+    height: 3px;
+    background: var(--border);
+    pointer-events: none;
+}
+
+.scroll-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+}
+
 .topbar {
     position: sticky;
     top: 0;

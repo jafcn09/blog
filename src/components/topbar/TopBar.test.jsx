@@ -1,5 +1,5 @@
 import { describe, test, expect, vi } from 'vitest'
-import { render, fireEvent } from '@testing-library/react'
+import { act, render, fireEvent, screen } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { ThemeProvider } from '../../context/ThemeContext'
 import '../../i18n/i18n'
@@ -8,6 +8,48 @@ import TopBar, { SECTIONS } from './TopBar'
 const renderBar = () => render(<ThemeProvider><TopBar /></ThemeProvider>)
 
 describe('TopBar', () => {
+  test('la barra sigue el desplazamiento y los cambios de altura de la página', () => {
+    const scroller = document.scrollingElement ?? document.documentElement
+    const height = vi.spyOn(scroller, 'scrollHeight', 'get').mockReturnValue(1500)
+    const viewport = vi.spyOn(scroller, 'clientHeight', 'get').mockReturnValue(500)
+    let onResize
+
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback) { onResize = callback }
+      observe() {}
+      disconnect() {}
+    })
+    vi.useFakeTimers()
+
+    try {
+      renderBar()
+      const bar = screen.getByRole('progressbar')
+      expect(bar).toHaveAttribute('aria-valuenow', '0')
+
+      scroller.scrollTop = 500
+      fireEvent.scroll(window)
+      act(() => vi.advanceTimersToNextFrame())
+      expect(bar).toHaveAttribute('aria-valuenow', '50')
+      expect(bar.firstElementChild.style.transform).toBe('scaleX(0.5)')
+
+      height.mockReturnValue(1000)
+      onResize()
+      act(() => vi.advanceTimersToNextFrame())
+      expect(bar).toHaveAttribute('aria-valuenow', '100')
+
+      scroller.scrollTop = 0
+      fireEvent.scroll(window)
+      act(() => vi.advanceTimersToNextFrame())
+      expect(bar).toHaveAttribute('aria-valuenow', '0')
+    } finally {
+      scroller.scrollTop = 0
+      height.mockRestore()
+      viewport.mockRestore()
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+    }
+  })
+
   test('el nombre tiene por fin un sitio permanente', () => {
     renderBar()
     expect(document.querySelector('.topbar__name').textContent).toMatch(/Jhafet/i)

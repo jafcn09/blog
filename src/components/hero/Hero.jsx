@@ -3,9 +3,8 @@ import { useTranslation, Trans } from 'react-i18next'
 import { HERO } from '../../content/hero'
 import { display } from '../../content/placeholder'
 import AvailabilityBadge from './AvailabilityBadge'
-import LazyImage from '../common/LazyImage'
+import HeroPortrait from './HeroPortrait'
 import { FaRegEnvelope, FaLinkedinIn, FaGithub } from 'react-icons/fa6'
-import RETRATO from '../../assets/retrato.jpeg'
 
 const EMAIL = 'jafetcanepa@outlook.es'
 import './hero.css'
@@ -26,15 +25,13 @@ const Hero = () => {
 
         <div className="hero__main">
           <div className="hero__content">
-            <h1 className="hero__claim">
+            <h1 className="hero__claim" data-reveal="text">
               <Trans defaults={display(t(HERO.claimKey))} components={{ em: <em /> }} />
             </h1>
             <p className="hero__context">{display(t(HERO.contextKey))}</p>
           </div>
 
-          <div className="hero__portrait">
-            <LazyImage src={RETRATO} alt={t('hero.portrait.alt')} />
-          </div>
+          <HeroPortrait alt={t('hero.portrait.alt')} />
         </div>
 
         <Rule />

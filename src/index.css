@@ -12,8 +12,9 @@
     text-decoration: none;
 }
 
-html{
+html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--accent) var(--surface);
 }
 
 @keyframes fadeInUp {
@@ -36,32 +37,16 @@ html{
     }
 }
 
-:root[data-theme="dark"] ::-webkit-scrollbar,
-:root ::-webkit-scrollbar {
-    background: rgba(139, 115, 85, 0.08);
-    width: 0.8rem;
-}
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+        width: 0.8rem;
+        background: var(--surface);
+    }
 
-:root[data-theme="dark"] ::-webkit-scrollbar-thumb,
-:root ::-webkit-scrollbar-thumb {
-    background: rgba(139, 115, 85, 0.4);
-    border-radius: 4px;
-    width: 0.8rem;
-}
-
-:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-    background: rgba(139, 115, 85, 0.6);
-}
-
-:root[data-theme="light"] ::-webkit-scrollbar {
-    background: #F8FAFB;
-    width: 0.8rem;
-}
-
-:root[data-theme="light"] ::-webkit-scrollbar-thumb {
-    background: #5FA3F0;
-    border-radius: 4px;
-    width: 0.8rem;
+    ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: var(--radius-sm);
+    }
 }
 
 h4, h5{

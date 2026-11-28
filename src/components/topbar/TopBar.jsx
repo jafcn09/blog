@@ -3,6 +3,7 @@ import { FiMenu } from 'react-icons/fi'
 import { useTranslation } from 'react-i18next'
 import ThemeLangControls from '../common/ThemeLangControls'
 import MobileMenu from './MobileMenu'
+import ScrollProgress from './ScrollProgress'
 import './topbar.css'
 
 export const SECTIONS = ['work', 'stack', 'credentials', 'archive', 'contact']
@@ -33,6 +34,7 @@ const TopBar = () => {
 
   return (
     <>
+      <ScrollProgress />
       <div className="topbar">
       <div className="container topbar__inner">
           <a className="topbar__name" href="#hero">Jhafet Cánepa</a>

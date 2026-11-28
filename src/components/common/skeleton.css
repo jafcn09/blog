@@ -11,9 +11,9 @@
     border-radius: var(--radius-md);
     background: linear-gradient(
         90deg,
-        var(--surface) 25%,
-        var(--surface-raised) 50%,
-        var(--surface) 75%
+        var(--skeleton-base) 25%,
+        var(--skeleton-shine) 50%,
+        var(--skeleton-base) 75%
     );
     background-size: 200% 100%;
     animation: skeletonBrillo 1.4s ease-in-out infinite;
@@ -102,6 +102,6 @@
     .skeleton__linea,
     .skeleton__bloque {
         animation: none;
-        background: var(--surface);
+        background: var(--skeleton-base);
     }
 }

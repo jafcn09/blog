@@ -10,6 +10,7 @@ import './work.css'
 const FeaturedWork = () => {
   const { t } = useTranslation()
   const { slug, open, close } = useProjectRoute()
+  const project = slug ? getProject(slug) : null
   const cards = useRef({})
 
   const handleClose = useCallback(() => {
@@ -23,7 +24,7 @@ const FeaturedWork = () => {
       <div className="container">
         <div className="work__head">
           <span className="work__label">{t('work.label')}</span>
-          <h2 className="work__title">{t('work.title')}</h2>
+          <h2 className="work__title" data-reveal="text">{t('work.title')}</h2>
         </div>
 
         <div className="work__grid">
@@ -38,6 +39,7 @@ const FeaturedWork = () => {
                 key={project.slug}
                 type="button"
                 className="work__card"
+                data-reveal="card"
                 ref={(node) => { cards.current[project.slug] = node }}
                 onClick={() => open(project.slug)}
                 aria-haspopup="dialog"
@@ -64,7 +66,7 @@ const FeaturedWork = () => {
         </div>
       </div>
 
-      <ProjectPanel project={slug ? getProject(slug) : null} onClose={handleClose} />
+      <ProjectPanel project={project?.featured ? project : null} onClose={handleClose} />
     </Section>
   )
 }

@@ -219,7 +219,6 @@
 }
 
 .hero__meta,
-.hero__content,
 .hero__portrait,
 .hero__stats,
 .hero__actions {
@@ -232,7 +231,6 @@
 
 .hero__meta                  { animation-delay: 0ms; }
 .hero__rule:nth-of-type(1)   { animation-delay: 80ms; }
-.hero__content               { animation-delay: 140ms; }
 .hero__portrait              { animation-delay: 200ms; }
 .hero__rule:nth-of-type(2)   { animation-delay: 240ms; }
 .hero__stats                 { animation-delay: 280ms; }
@@ -243,7 +241,6 @@
     .hero__availability.is-available .hero__availability-dot { animation: none; }
 
     .hero__meta,
-    .hero__content,
     .hero__portrait,
     .hero__stats,
     .hero__actions,
