@@ -1,5 +1,5 @@
 @import './styles/tokens.css';
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap');
+@import './styles/typography.css';
 
 * {
     margin: 0;
@@ -135,12 +135,6 @@ html{
     width: 0.8rem;
 }
 
-body{
-    font-family: 'Poppins', sans-serif;
-    background: var(--color-bg);
-    color: var(--color-white);
-    line-height: 1.7;
-}
 
 
 .container{

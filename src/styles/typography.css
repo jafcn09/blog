@@ -1,0 +1,59 @@
+:root {
+    --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.5rem;
+    --text-2xl: clamp(1.75rem, 3vw, 2.25rem);
+    --text-3xl: clamp(2.25rem, 5vw, 3.5rem);
+    --text-4xl: clamp(2.75rem, 8vw, 5.5rem);
+
+    --weight-body: 400;
+    --weight-ui: 500;
+    --weight-display: 600;
+
+    --leading-hero: 1;
+    --leading-display: 1.15;
+    --leading-body: 1.6;
+
+    --tracking-hero: -0.035em;
+    --tracking-display: -0.02em;
+    --tracking-mono: 0.08em;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--weight-body);
+    line-height: var(--leading-body);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-weight: var(--weight-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+}
+
+h1 {
+    font-size: var(--text-4xl);
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-hero);
+}
+
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-xl); }
+
+.mono-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-ui);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
