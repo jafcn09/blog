@@ -353,8 +353,6 @@ const Portfolio = React.memo(() => {
                       src={project.image}
                       alt={project.title}
                       className="portfolio__image"
-                      effect="blur"
-                      threshold={50}
                       wrapperClassName="portfolio__lazy-wrapper"
                     />
                     <div className='portfolio__year-badge'>

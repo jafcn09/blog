@@ -20,8 +20,6 @@ const PortfolioModal = React.memo(({ project, onClose }) => {
             src={project.image}
             alt={project.title}
             className="portfolio-modal__lazy-image"
-            effect="blur"
-            threshold={0}
             wrapperClassName="portfolio-modal__image-wrapper"
           />
         </div>

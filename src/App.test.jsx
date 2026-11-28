@@ -4,13 +4,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import './i18n/i18n'
 import App from './App'
 
-// jsdom no implementa canvas y LazyImage pinta un degradado en cada render para
-// su placeholder. La Task 3 elimina ese codigo; este stub se va con el.
 beforeEach(() => {
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
-    createLinearGradient: () => ({ addColorStop: () => {} }),
-    fillRect: () => {},
-  })
   vi.stubGlobal('matchMedia', (media) => ({
     matches: true,
     media,

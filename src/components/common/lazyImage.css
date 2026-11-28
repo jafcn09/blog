@@ -87,21 +87,6 @@
   gap: 0.5rem;
 }
 
-.lazy-image-error-icon {
-  font-size: 2rem;
-  opacity: 0.5;
-}
-
-/* Blur Effect Enhancement */
-.lazy-load-image-background.blur {
-  filter: blur(5px);
-}
-
-.lazy-load-image-loaded {
-  filter: none !important;
-  transition: filter 0.3s ease;
-}
-
 /* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
   .lazy-image-wrapper {
@@ -152,10 +137,6 @@
 @media screen and (max-width: 768px) {
   .lazy-image-error {
     font-size: 0.75rem;
-  }
-
-  .lazy-image-error-icon {
-    font-size: 1.5rem;
   }
 }
 
