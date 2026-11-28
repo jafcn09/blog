@@ -17,6 +17,7 @@
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-md);
     animation: visitsIn 0.4s cubic-bezier(0.2, 0, 0.2, 1) both;
+    transition: opacity 200ms ease;
 }
 
 @keyframes visitsIn {
@@ -56,6 +57,13 @@
     letter-spacing: var(--tracking-mono);
     text-transform: uppercase;
     color: var(--text-muted);
+}
+
+/* El aviso de cookies ocupa todo el ancho inferior y taparia la pildora. En
+   lugar de superponerlas, el contador espera a que el aviso se resuelva. */
+body:has(.cookies) .visits {
+    opacity: 0;
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

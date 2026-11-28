@@ -73,3 +73,20 @@ describe('VisitCounter', () => {
     await i18n.changeLanguage('es')
   })
 })
+
+describe('VisitCounter: no choca con el aviso de cookies', () => {
+  test('se aparta mientras el aviso esta en pantalla', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/visits/visits.css', 'utf8')
+    // El aviso ocupa todo el ancho inferior y lo taparia por completo.
+    expect(css).toMatch(/:has\(\.cookies\)[\s\S]*?\.visits/)
+  })
+
+  test('queda por encima del contenido pero por debajo de los dialogos', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/visits/visits.css', 'utf8')
+    const z = css.match(/\.visits \{[^}]*z-index:\s*(\d+)/)?.[1]
+    expect(Number(z)).toBeGreaterThan(0)
+    expect(Number(z)).toBeLessThan(200)
+  })
+})
