@@ -1,5 +1,5 @@
 .conferences {
-    animation: fadeInUp 0.8s ease-out;
+    animation: fadeInUp 0.35s ease-out;
 }
 
 .conferences__wrapper {
@@ -21,7 +21,7 @@
 
 .conferences__slides {
     display: flex;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .conferences__slide {
@@ -241,7 +241,7 @@
     height: 100%;
     background: linear-gradient(90deg, var(--accent) 0%, var(--info) 100%);
     border-radius: 2px;
-    transition: width 0.4s ease;
+    transition: width 0.35s ease;
 }
 
 /* Animations */
@@ -387,5 +387,13 @@
         width: 34px;
         height: 34px;
         font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

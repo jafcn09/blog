@@ -58,7 +58,7 @@
     width: 40px;
     background: linear-gradient(180deg, var(--accent) 0%, var(--info) 100%);
     border-radius: 8px 8px 0 0;
-    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
     animation: barPulse 2s ease-in-out infinite;
@@ -217,7 +217,7 @@
 
 /* Welcome Message */
 .preloader__welcome {
-    animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: fadeInScale 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes fadeInScale {
@@ -410,5 +410,12 @@
 
     .preloader__welcome-subtitle {
         font-size: 1.2rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

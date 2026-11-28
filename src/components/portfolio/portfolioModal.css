@@ -20,7 +20,7 @@
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     position: relative;
-    animation: slideUp 0.4s ease-out;
+    animation: slideUp 0.35s ease-out;
 }
 
 .portfolio-modal__close {
@@ -248,5 +248,13 @@
         min-width: 120px;
         padding: 0.7rem 1rem;
         font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

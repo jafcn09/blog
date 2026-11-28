@@ -331,11 +331,11 @@
       "available": "Available",
       "unavailable": "Not available"
     },
-    "claim": "I build <em>AI</em> platforms for universities and government",
-    "context": "Six years turning institutional processes into software thousands of people use every day, in Peru and beyond.",
+    "claim": "I build the software <em>universities and government</em> run on",
+    "context": "Processes that used to be paper. Now thousands use them every day.",
     "stats": {
       "years": {
-        "value": "6",
+        "value": "4",
         "label": "years"
       },
       "projects": {

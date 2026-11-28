@@ -331,11 +331,11 @@
       "available": "Disponible",
       "unavailable": "Sin disponibilidad"
     },
-    "claim": "Construyo plataformas con <em>IA</em> para universidades y gobierno",
-    "context": "Seis años convirtiendo procesos institucionales en software que miles de personas usan a diario, en Perú y fuera de él.",
+    "claim": "Construyo el software que usan <em>universidades y gobierno</em>",
+    "context": "Procesos que antes eran papel, hoy los usan miles de personas al día.",
     "stats": {
       "years": {
-        "value": "6",
+        "value": "4",
         "label": "años"
       },
       "projects": {

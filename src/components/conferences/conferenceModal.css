@@ -21,7 +21,7 @@
     overflow-y: auto;
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
     position: relative;
-    animation: slideUp 0.4s ease-out;
+    animation: slideUp 0.35s ease-out;
     border: 1px solid var(--accent);
 }
 
@@ -249,5 +249,13 @@
     .conference-modal__btn {
         padding: 0.85rem;
         font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
