@@ -1,0 +1,162 @@
+export const PLACEHOLDER = '[[RELLENAR'
+
+import VIDEOTRANSCRIBE from '../assets/videotranscribe.jpg'
+import PRISMPR from '../assets/prismpr.jpg'
+import APPOINTMENTS from '../assets/appointments.jpg'
+import CODERESOLUTIONS from '../assets/coderesolutions.png'
+import ROVER from '../assets/portafolio2.jpeg'
+import SMILEDU from '../assets/portafolio3.jpg'
+import ROSAR from '../assets/portafolio4.jpg'
+import CLINICA from '../assets/portafolio5.jpg'
+import MUNI from '../assets/portafolio6.png'
+import SERVIZI from '../assets/portafolio7.jpg'
+import SERVIZI2 from '../assets/portafolio9.jpeg'
+import REPOSITORIO from '../assets/portafolio10.jpg'
+import UNTUMBES from '../assets/portafolio11.jpg'
+import TRAMITE from '../assets/portafolio16.jpg'
+import CYBERTESIS from '../assets/portafolio12.jpg'
+import APPUSIL from '../assets/portafolio13.jpg'
+import SERIOUSGAME from '../assets/seriousgame.jpg'
+
+export const FEATURED = [
+  {
+    slug: 'videotranscribe',
+    featured: true,
+    titleKey: 'projects.videotranscribe.title',
+    roleKey: 'projects.videotranscribe.role',
+    problemKey: 'projects.videotranscribe.problem',
+    solutionKey: 'projects.videotranscribe.solution',
+    resultKey: 'projects.videotranscribe.result',
+    client: 'Universidad Nacional de Tumbes',
+    year: '2025',
+    stack: ['Angular', 'Python', 'OpenAI API', 'FastAPI', 'PostgreSQL', 'WebRTC', 'FFmpeg'],
+    link: 'https://videotranscribe.untumbes.edu.pe/',
+    image: VIDEOTRANSCRIBE,
+  },
+  {
+    slug: 'prism-pr',
+    featured: true,
+    titleKey: 'projects.prism-pr.title',
+    roleKey: 'projects.prism-pr.role',
+    problemKey: 'projects.prism-pr.problem',
+    solutionKey: 'projects.prism-pr.solution',
+    resultKey: 'projects.prism-pr.result',
+    client: 'Producto propio',
+    year: '2025',
+    stack: ['TypeScript', 'Node.js', 'Express', 'GitHub API', 'PostgreSQL', 'Docker', 'AWS'],
+    link: 'https://prisms-app.onrender.com/',
+    image: PRISMPR,
+  },
+  {
+    slug: 'sistema-de-citas',
+    featured: true,
+    titleKey: 'projects.sistema-de-citas.title',
+    roleKey: 'projects.sistema-de-citas.role',
+    problemKey: 'projects.sistema-de-citas.problem',
+    solutionKey: 'projects.sistema-de-citas.solution',
+    resultKey: 'projects.sistema-de-citas.result',
+    client: 'Producto propio',
+    year: '2024',
+    stack: ['React', 'Node.js', 'Golang', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets'],
+    link: 'https://sistema-citas.com/',
+    image: APPOINTMENTS,
+  },
+  {
+    slug: 'code-resolutions',
+    featured: true,
+    titleKey: 'projects.code-resolutions.title',
+    roleKey: 'projects.code-resolutions.role',
+    problemKey: 'projects.code-resolutions.problem',
+    solutionKey: 'projects.code-resolutions.solution',
+    resultKey: 'projects.code-resolutions.result',
+    client: 'CodeResolutions (cofundador)',
+    year: '2023—',
+    stack: ['React', 'Angular', 'Node.js', 'Golang', 'NestJS', 'Spring Boot', 'AWS', 'Docker', 'Kubernetes', 'Cloudflare'],
+    link: 'https://coderesolutions.com/',
+    image: CODERESOLUTIONS,
+  },
+]
+
+export const ARCHIVE = [
+  {
+    slug: 'albergue-canina', titleKey: 'projects.albergue-canina.title',
+    client: 'Albergue Canina', year: '2023', featured: false,
+    stack: ['React', 'Node.js', 'MongoDB', 'Express', 'Material-UI'],
+    link: 'https://www.rover.com/', image: ROVER,
+  },
+  {
+    slug: 'startup-educacion', titleKey: 'projects.startup-educacion.title',
+    client: 'Startup Educación', year: '2023', featured: false,
+    stack: ['React', 'Golang', 'PostgreSQL', 'Redux', 'Stripe API'],
+    link: 'https://smiledu.com/', image: SMILEDU,
+  },
+  {
+    slug: 'gimnasio', titleKey: 'projects.gimnasio.title',
+    client: 'Gimnasio', year: '2023', featured: false,
+    stack: ['Angular', 'NestJs', 'MySQL', 'Tailwind CSS', 'Chart.js'],
+    link: 'https://rosar.netlify.app/', image: ROSAR,
+  },
+  {
+    slug: 'centro-de-salud', titleKey: 'projects.centro-de-salud.title',
+    client: 'Clínica Luz de Esperanza', year: '2023', featured: false,
+    stack: ['React', 'Node.js', 'PostgreSQL', 'JWT Auth', 'Email API'],
+    link: 'https://www.clinicaluzdeesperanza.pe/', image: CLINICA,
+  },
+  {
+    slug: 'muni-tumbes', titleKey: 'projects.muni-tumbes.title',
+    client: 'Municipalidad Provincial de Tumbes', year: '2022', featured: false,
+    stack: ['Php', 'Java Spring', 'PostgreSQL', 'Bootstrap', 'PDF generation'],
+    link: 'https://www.munitumbes.gob.pe/web-mpt/', image: MUNI,
+  },
+  {
+    slug: 'empresa-eolica', titleKey: 'projects.empresa-eolica.title',
+    client: 'Servizi Solari', year: '2022', featured: false,
+    stack: ['React', 'WebSocket', 'NestJs', 'Golang', 'PostgreSQL'],
+    link: 'https://servizisolarisrls.com/', image: SERVIZI,
+  },
+  {
+    slug: 'empresa-tecnologica', titleKey: 'projects.empresa-tecnologica.title',
+    client: 'Servizi Solari', year: '2022', featured: false,
+    stack: ['React', 'GraphQL', 'Node.js', 'PostgreSQL'],
+    link: 'https://servizisolarisrls.com/', image: SERVIZI2,
+  },
+  {
+    slug: 'repositorio-untumbes', titleKey: 'projects.repositorio-untumbes.title',
+    client: 'Universidad Nacional de Tumbes', year: '2024', featured: false,
+    stack: ['Angular', 'GraphQL', 'Node.js', 'PostgreSQL'],
+    link: 'https://repositorio.untumbes.edu.pe/', image: REPOSITORIO,
+  },
+  {
+    slug: 'portal-untumbes', titleKey: 'projects.portal-untumbes.title',
+    client: 'Universidad Nacional de Tumbes', year: '2024', featured: false,
+    stack: ['Angular', 'SpringBoot', 'MySQL', 'Golang', 'NestJs', 'Redis'],
+    link: 'https://untumbes.edu.pe/', image: UNTUMBES,
+  },
+  {
+    slug: 'tramite-documentario', titleKey: 'projects.tramite-documentario.title',
+    client: 'Entidad pública', year: '2024', featured: false,
+    stack: ['Angular', 'MongoDB', 'Express', 'Spring Boot', 'PostgreSQL'],
+    link: 'https://tramite-documentario.pages.dev/', image: TRAMITE,
+  },
+  {
+    slug: 'cybertesis-unmsm', titleKey: 'projects.cybertesis-unmsm.title',
+    client: 'Universidad Nacional Mayor de San Marcos', year: '2023', featured: false,
+    stack: ['Angular', 'PostgreSQL', 'Spring Boot', 'React'],
+    link: 'https://cybertesis.unmsm.edu.pe/', image: CYBERTESIS,
+  },
+  {
+    slug: 'app-usil', titleKey: 'projects.app-usil.title',
+    client: 'Universidad San Ignacio de Loyola', year: '2023', featured: false,
+    stack: ['Flutter', 'Firebase', 'Node.js', 'MongoDB', 'PostgreSQL'],
+    link: 'https://play.google.com/store/search?q=app%20usil&c=apps&hl=es_PE', image: APPUSIL,
+  },
+  {
+    slug: 'serious-game-usil', titleKey: 'projects.serious-game-usil.title',
+    client: 'Universidad San Ignacio de Loyola', year: '2023', featured: false,
+    stack: ['PHP', 'Golang', 'Python', 'Kotlin', 'MySQL', 'WebSocket', 'Redis', 'TensorFlow'],
+    link: 'https://serious-game.42web.io/main/views/index.php', image: SERIOUSGAME,
+  },
+]
+
+export const getProject = (slug) =>
+  [...FEATURED, ...ARCHIVE].find((p) => p.slug === slug)
