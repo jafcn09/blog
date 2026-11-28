@@ -24,21 +24,30 @@
     "tools": "Herramientas"
   },
   "contact": {
-    "title": "Contacto",
-    "description": "¿Tienes algún proyecto en mente? ¡Hablemos!",
-    "form": {
-      "name": "Nombre",
-      "email": "Correo Electrónico",
-      "subject": "Asunto",
-      "message": "Mensaje",
-      "submit": "Enviar Mensaje",
-      "required": "Este campo es requerido",
-      "invalid_email": "Correo inválido"
+    "label": "Contacto",
+    "title": "Hablemos",
+    "tiers": {
+      "instant": "Un clic",
+      "channel": "Donde ya estás",
+      "form": "Si prefieres escribir"
     },
-    "direct_contact": "O contáctame directamente",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "whatsapp": "WhatsApp"
+    "form": {
+      "email": "Tu correo",
+      "message": "Mensaje (opcional)",
+      "submit": "Enviar"
+    },
+    "errors": {
+      "emailRequired": "Necesito tu correo para poder responderte.",
+      "emailInvalid": "Ese correo no parece válido. Revísalo y lo intento de nuevo."
+    },
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar; selecciónalo a mano",
+    "sending": "Enviando…",
+    "sent": "Mensaje enviado. Te respondo pronto.",
+    "failed": "No pude enviarlo. Tu mensaje sigue aquí: inténtalo otra vez o escríbeme al correo.",
+    "promise": "Respondo en menos de 24 h.",
+    "subjectDefault": "Mensaje desde el portafolio"
   },
   "footer": {
     "copyright": "© {{year}} Jhafet Cánepa. Todos los derechos reservados."
