@@ -19,9 +19,6 @@ const LazyImage = ({
   const [imageLoaded, setImageLoaded] = useState(false)
   const [imageError, setImageError] = useState(false)
 
-  // Create a lightweight placeholder image (1x1 pixel transparent PNG)
-  const defaultPlaceholder = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
-
   const handleLoad = () => {
     setImageLoaded(true)
     onLoad()

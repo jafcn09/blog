@@ -9,7 +9,13 @@
     align-items: center;
     justify-content: center;
     z-index: 10000;
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.preloader.exiting {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .preloader.dark {
@@ -52,7 +58,7 @@
     width: 40px;
     background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
     border-radius: 8px 8px 0 0;
-    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
     animation: barPulse 2s ease-in-out infinite;
@@ -211,7 +217,7 @@
 
 /* Welcome Message */
 .preloader__welcome {
-    animation: fadeInScale 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes fadeInScale {
@@ -269,7 +275,7 @@
     color: var(--color-text-secondary);
     letter-spacing: 0.2em;
     opacity: 0;
-    animation: fadeInUp 0.6s ease-out 0.4s forwards;
+    animation: fadeInUp 0.35s ease-out 0.12s forwards;
 }
 
 .preloader.dark .preloader__welcome-subtitle {

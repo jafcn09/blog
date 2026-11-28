@@ -3,81 +3,108 @@ import { useTranslation } from 'react-i18next'
 import { ThemeContext } from '../../context/ThemeContext'
 import './preloader.css'
 
+const MIN_DISPLAY = 400
+const MAX_DISPLAY = 1500
+const WELCOME_DURATION = 600
+const FADE_OUT = 350
+
+const BAR_DELAYS = [0, 50, 100, 150, 200]
+
 const Preloader = ({ onLoadComplete }) => {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isMounted, setIsMounted] = useState(true)
+  const [isExiting, setIsExiting] = useState(false)
   const [progress, setProgress] = useState(0)
   const [showWelcome, setShowWelcome] = useState(false)
-  const [chartData, setChartData] = useState([
-    { value: 0, delay: 0 },
-    { value: 0, delay: 100 },
-    { value: 0, delay: 200 },
-    { value: 0, delay: 300 },
-    { value: 0, delay: 400 },
-  ])
+  const [barValues, setBarValues] = useState(() => BAR_DELAYS.map(() => 0))
 
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { isDark } = useContext(ThemeContext)
 
+  // Devolver null no desmonta: el cleanup tiene que colgar de isExiting/isMounted.
   useEffect(() => {
-    // Animate chart bars
-    const chartTimers = chartData.map((bar, index) => {
-      return setTimeout(() => {
-        setChartData(prev => {
-          const newData = [...prev]
-          newData[index] = { ...newData[index], value: 60 + Math.random() * 40 }
-          return newData
-        })
-      }, bar.delay)
-    })
+    if (isExiting || !isMounted) return
 
-    // Progress animation
-    const progressInterval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(progressInterval)
-          setShowWelcome(true)
-          return 100
-        }
-        return prev + Math.random() * 20
-      })
-    }, 150)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previous }
+  }, [isExiting, isMounted])
 
-    // Complete loading
-    const timer = setTimeout(() => {
+  useEffect(() => {
+    const barTimers = BAR_DELAYS.map((delay, index) =>
       setTimeout(() => {
-        setIsLoading(false)
-        if (onLoadComplete) {
-          onLoadComplete()
-        }
-      }, showWelcome ? 800 : 0)
-    }, 3000)
+        setBarValues(prev => {
+          const next = [...prev]
+          next[index] = 60 + Math.random() * 40
+          return next
+        })
+      }, delay)
+    )
+
+    return () => barTimers.forEach(clearTimeout)
+  }, [])
+
+  useEffect(() => {
+    const start = performance.now()
+    let frame
+    let welcomeTimer
+    let exitTimer
+    let finished = false
+
+    let isReady = document.readyState === 'complete'
+    const handleLoad = () => { isReady = true }
+    if (!isReady) window.addEventListener('load', handleLoad)
+
+    const finish = () => {
+      if (finished) return
+      finished = true
+
+      setProgress(100)
+      setShowWelcome(true)
+
+      welcomeTimer = setTimeout(() => {
+        setIsExiting(true)
+        if (onLoadComplete) onLoadComplete()
+        exitTimer = setTimeout(() => setIsMounted(false), FADE_OUT)
+      }, WELCOME_DURATION)
+    }
+
+    const tick = () => {
+      const elapsed = performance.now() - start
+
+      setProgress(isReady ? 100 : Math.min(95, (elapsed / MAX_DISPLAY) * 100))
+
+      if ((isReady && elapsed >= MIN_DISPLAY) || elapsed >= MAX_DISPLAY) {
+        finish()
+        return
+      }
+
+      frame = requestAnimationFrame(tick)
+    }
+
+    frame = requestAnimationFrame(tick)
 
     return () => {
-      chartTimers.forEach(timer => clearTimeout(timer))
-      clearTimeout(timer)
-      clearInterval(progressInterval)
+      cancelAnimationFrame(frame)
+      clearTimeout(welcomeTimer)
+      clearTimeout(exitTimer)
+      window.removeEventListener('load', handleLoad)
     }
   }, [onLoadComplete])
 
-  if (!isLoading) return null
-
-  const welcomeText = i18n.language === 'es' ? 'Bienvenido' : 'Welcome'
+  if (!isMounted) return null
 
   return (
-    <div className={`preloader ${isDark ? 'dark' : 'light'}`}>
+    <div className={`preloader ${isDark ? 'dark' : 'light'} ${isExiting ? 'exiting' : ''}`}>
       <div className='preloader__container'>
         {!showWelcome ? (
           <>
             <div className='preloader__chart'>
               <div className='preloader__bars'>
-                {chartData.map((bar, index) => (
+                {barValues.map((value, index) => (
                   <div
                     key={index}
                     className='preloader__bar'
-                    style={{
-                      height: `${bar.value}%`,
-                      animationDelay: `${bar.delay}ms`
-                    }}
+                    style={{ height: `${value}%` }}
                   />
                 ))}
               </div>
@@ -90,7 +117,7 @@ const Preloader = ({ onLoadComplete }) => {
                 <span className='preloader__percent-symbol'>%</span>
               </div>
               <div className='preloader__loading-text'>
-                {i18n.language === 'es' ? 'Cargando' : 'Loading'}
+                {t('preloader.loading')}
                 <span className='preloader__dots-animate'>
                   <span>.</span>
                   <span>.</span>
@@ -101,8 +128,8 @@ const Preloader = ({ onLoadComplete }) => {
           </>
         ) : (
           <div className='preloader__welcome'>
-            <h1 className='preloader__welcome-text'>{welcomeText}</h1>
-            <div className='preloader__welcome-subtitle'>{i18n.language === 'es' ? 'Usuario' : 'User'}</div>
+            <h1 className='preloader__welcome-text'>{t('preloader.welcome')}</h1>
+            <div className='preloader__welcome-subtitle'>{t('preloader.user')}</div>
           </div>
         )}
       </div>

@@ -1,4 +1,9 @@
 {
+  "preloader": {
+    "loading": "Cargando",
+    "welcome": "Bienvenido",
+    "user": "Usuario"
+  },
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
@@ -206,6 +211,6 @@
     ]
   },
   "footer": {
-    "copyright": "© 2025 Jhafet Cánepa. Todos los derechos reservados."
+    "copyright": "© {{year}} Jhafet Cánepa. Todos los derechos reservados."
   }
 }

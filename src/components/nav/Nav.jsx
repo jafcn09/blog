@@ -5,15 +5,11 @@ import { AiOutlineUser } from 'react-icons/ai'
 import { RiServiceLine } from 'react-icons/ri'
 import { BiMessageSquareDetail } from 'react-icons/bi'
 import { FaToolbox } from 'react-icons/fa'
-import { BsSun, BsMoon } from 'react-icons/bs'
-import { useTranslation } from 'react-i18next'
-import { useTheme } from '../../context/ThemeContext'
+import ThemeLangControls from '../common/ThemeLangControls'
 
 const Nav = () => {
   const [activeNav, setActiveNav] = useState('#header')
   const [hideNav, setHideNav] = useState(false)
-  const { i18n } = useTranslation()
-  const { isDark, toggleTheme } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,11 +24,6 @@ const Nav = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  const changeLanguage = () => {
-    const newLang = i18n.language === 'es' ? 'en' : 'es'
-    i18n.changeLanguage(newLang)
-  }
 
   return (
     <nav className={`nav ${hideNav ? 'nav--hidden' : ''}`}>
@@ -80,20 +71,7 @@ const Nav = () => {
       </div>
 
       <div className="nav__controls">
-        <button
-          className="nav__control-btn nav__theme-btn"
-          onClick={toggleTheme}
-          title={isDark ? 'Light mode' : 'Dark mode'}
-        >
-          {isDark ? <BsSun /> : <BsMoon />}
-        </button>
-        <button
-          className="nav__control-btn nav__lang-btn"
-          onClick={changeLanguage}
-          title={i18n.language === 'es' ? 'English' : 'Español'}
-        >
-          {i18n.language.toUpperCase()}
-        </button>
+        <ThemeLangControls prefix='nav' />
       </div>
     </nav>
   )

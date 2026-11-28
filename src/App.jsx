@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Preloader from './components/preloader/Preloader'
@@ -12,11 +12,10 @@ import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
 
-    if (process.env.NODE_ENV === 'production') {
+    if (import.meta.env.PROD) {
       
       console.log = () => {}
       console.warn = () => {}
@@ -38,25 +37,17 @@ const App = () => {
     }
   }, [])
 
-  const handleLoadComplete = () => {
-    setIsLoading(false)
-  }
-
   return (
     <>
-        <Preloader onLoadComplete={handleLoadComplete} />
-        {!isLoading && (
-          <>
-            <Header/>
-            <Nav/>
-            <About/>
-            <Experience/>
-            <Portfolio/>
-            <Conferences/>
-            <Contact/>
-            <Footer/>
-          </>
-        )}
+        <Preloader />
+        <Header/>
+        <Nav/>
+        <About/>
+        <Experience/>
+        <Portfolio/>
+        <Conferences/>
+        <Contact/>
+        <Footer/>
         <ToastContainer
           position="bottom-right"
           autoClose={3000}

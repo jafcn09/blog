@@ -5,7 +5,6 @@ import { MdChevronLeft, MdChevronRight } from 'react-icons/md'
 import { FaCode, FaExternalLinkAlt } from 'react-icons/fa'
 import PortfolioModal from './PortfolioModal'
 import LazyImage from '../common/LazyImage'
-import SkeletonLoader from '../common/SkeletonLoader'
 
 import VIDEOTRANSCRIBE from '../../assets/videotranscribe.jpg'
 import PRISMPR from '../../assets/prismpr.jpg'
@@ -22,7 +21,6 @@ import IMG10 from '../../assets/portafolio10.jpg'
 import IMG11 from '../../assets/portafolio11.jpg'
 import IMG12 from '../../assets/portafolio12.jpg'
 import IMG13 from '../../assets/portafolio13.jpg'
-import IMG15 from '../../assets/portafolio15.jpg'
 import IMG16 from '../../assets/portafolio16.jpg'
 import SERIOUSGAME from '../../assets/seriousgame.jpg'
 
@@ -34,8 +32,6 @@ const Portfolio = React.memo(() => {
   const [touchStart, setTouchStart] = useState(null)
   const [touchEnd, setTouchEnd] = useState(null)
   const [selectedTech, setSelectedTech] = useState('All')
-  const [isLoading, setIsLoading] = useState(true)
-  const [techIndex, setTechIndex] = useState(0)
   const [previousTech, setPreviousTech] = useState(null)
   const [isFilterTransitioning, setIsFilterTransitioning] = useState(false)
 
@@ -286,13 +282,10 @@ const Portfolio = React.memo(() => {
   const handleTechSelect = useCallback((tech) => {
     setPreviousTech(selectedTech)
     setSelectedTech(tech)
-    setTechIndex(allTechnologies.indexOf(tech))
 
-    // Limpiar la clase fading-out después de 800ms
-    setTimeout(() => {
-      setPreviousTech(null)
-    }, 800)
-  }, [allTechnologies, selectedTech])
+    const timer = setTimeout(() => setPreviousTech(null), 800)
+    return () => clearTimeout(timer)
+  }, [selectedTech])
 
   // Autoplay for projects
   useEffect(() => {
@@ -300,33 +293,6 @@ const Portfolio = React.memo(() => {
     const interval = setInterval(handleNext, 4000)
     return () => clearInterval(interval)
   }, [isAutoPlaying, handleNext])
-
-  // Autoplay for technology filters
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTechIndex(prev => {
-        const nextIndex = (prev + 1) % allTechnologies.length
-        setPreviousTech(selectedTech)
-        setSelectedTech(allTechnologies[nextIndex])
-
-        // Limpiar la clase fading-out después de 800ms
-        setTimeout(() => {
-          setPreviousTech(null)
-        }, 800)
-
-        return nextIndex
-      })
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [allTechnologies, selectedTech])
-
-  // Simulate loading delay
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 1500)
-    return () => clearTimeout(timer)
-  }, [])
 
   return (
     <section id='portfolio' className='portfolio'>
@@ -366,81 +332,58 @@ const Portfolio = React.memo(() => {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          {isLoading ? (
-            <div className='portfolio__slides'>
-              <div className='portfolio__slide'>
-                <div className='portfolio__card'>
+          <div
+            className={`portfolio__slides ${isFilterTransitioning ? 'filtering' : ''}`}
+            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          >
+            {filteredProjects.map((project, index) => (
+              <div
+                key={project.id}
+                className={`portfolio__slide ${isFilterTransitioning ? 'slide-entering' : ''}`}
+                style={{
+                  animationDelay: isFilterTransitioning ? `${index * 100}ms` : '0ms'
+                }}
+              >
+                <div
+                  className='portfolio__card'
+                  onClick={() => handleProjectSelect(project)}
+                >
                   <div className='portfolio__image-container'>
-                    <SkeletonLoader variant="image" height="400px" />
+                    <LazyImage
+                      src={project.image}
+                      alt={project.title}
+                      className="portfolio__image"
+                      effect="blur"
+                      threshold={50}
+                      wrapperClassName="portfolio__lazy-wrapper"
+                    />
+                    <div className='portfolio__year-badge'>
+                      <FaCode />
+                      <span>Proyecto</span>
+                    </div>
                   </div>
-                  <div className='portfolio__content' style={{padding: '1.5rem'}}>
-                    <SkeletonLoader variant="title" width="80%" />
-                    <div style={{marginTop: '1rem'}}>
-                      <SkeletonLoader variant="text" count={2} />
+                  <div className='portfolio__content'>
+                    <h3 className='portfolio__title'>{project.title}</h3>
+                    <p className='portfolio__subtitle'>{project.description}</p>
+                    <div className='portfolio__details'>
+                      <div className='portfolio__detail'>
+                        <FaCode />
+                        <span>{project.technologies.slice(0, 2).join(', ')}</span>
+                      </div>
+                      <div className='portfolio__detail'>
+                        <FaExternalLinkAlt />
+                        <span>{t('portfolio.website')}</span>
+                      </div>
                     </div>
-                    <div className='portfolio__technologies' style={{marginTop: '1rem'}}>
-                      <SkeletonLoader variant="button" width="80px" />
-                      <SkeletonLoader variant="button" width="60px" />
-                      <SkeletonLoader variant="button" width="70px" />
-                    </div>
+                    <button className='portfolio__view-btn'>
+                      <FaCode />
+                      <span>Ver Detalles</span>
+                    </button>
                   </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div
-              className={`portfolio__slides ${isFilterTransitioning ? 'filtering' : ''}`}
-              style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-            >
-              {filteredProjects.map((project, index) => (
-                <div
-                  key={project.id}
-                  className={`portfolio__slide ${isFilterTransitioning ? 'slide-entering' : ''}`}
-                  style={{
-                    animationDelay: isFilterTransitioning ? `${index * 100}ms` : '0ms'
-                  }}
-                >
-                  <div
-                    className='portfolio__card'
-                    onClick={() => handleProjectSelect(project)}
-                  >
-                    <div className='portfolio__image-container'>
-                      <LazyImage
-                        src={project.image}
-                        alt={project.title}
-                        className="portfolio__image"
-                        effect="blur"
-                        threshold={50}
-                        wrapperClassName="portfolio__lazy-wrapper"
-                      />
-                      <div className='portfolio__year-badge'>
-                        <FaCode />
-                        <span>Proyecto</span>
-                      </div>
-                    </div>
-                    <div className='portfolio__content'>
-                      <h3 className='portfolio__title'>{project.title}</h3>
-                      <p className='portfolio__subtitle'>{project.description}</p>
-                      <div className='portfolio__details'>
-                        <div className='portfolio__detail'>
-                          <FaCode />
-                          <span>{project.technologies.slice(0, 2).join(', ')}</span>
-                        </div>
-                        <div className='portfolio__detail'>
-                          <FaExternalLinkAlt />
-                          <span>{t('portfolio.website')}</span>
-                        </div>
-                      </div>
-                      <button className='portfolio__view-btn'>
-                        <FaCode />
-                        <span>Ver Detalles</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+            ))}
+          </div>
         </div>
 
         <button
