@@ -7,6 +7,7 @@ import Hero from './components/hero/Hero'
 import Nav from './components/nav/Nav'
 import Stack from './components/stack/Stack'
 import FeaturedWork from './components/work/FeaturedWork'
+import ProjectArchive from './components/work/ProjectArchive'
 import Conferences from './components/conferences/Conferences'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
@@ -49,6 +50,7 @@ const App = () => {
         <Nav/>
         <Stack/>
         <FeaturedWork/>
+        <ProjectArchive/>
         <Conferences/>
         <Contact/>
         <Footer/>

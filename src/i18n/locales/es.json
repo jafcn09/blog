@@ -162,7 +162,11 @@
       "title": "Sistema de Gestión de Citas"
     },
     "code-resolutions": {
-      "title": "CodeResolutions - Consultoría Tech (Co-Fundador)"
+      "title": "CodeResolutions - Consultoría Tech (Co-Fundador)",
+      "role": "Cofundador. Dirijo la práctica técnica: arquitectura, selección de stack y entrega de los proyectos de clientes, entre ellos wasi.",
+      "problem": "Las instituciones y empresas medianas del país necesitan software a medida pero no pueden sostener un equipo de ingeniería propio.",
+      "solution": "Consultoría tecnológica especializada en desarrollo de software a medida, transformación digital y arquitectura de sistemas, con aplicaciones web, móviles y soluciones empresariales.",
+      "result": "Una consultora que entrega producto propio y de clientes sobre React, Angular, Go, Spring Boot, Kubernetes y Cloudflare."
     },
     "albergue-canina": {
       "title": "Albergue Canina"
@@ -202,7 +206,11 @@
       "result": "El fondo de tesis de posgrado se consulta en línea con búsqueda por contenido y descarga controlada, desde el dominio público de la universidad."
     },
     "app-usil": {
-      "title": "App USIL"
+      "title": "App USIL",
+      "role": "Desarrollé el backend: los servicios sobre Node.js y el modelo de datos en MongoDB y PostgreSQL, con Firebase para autenticación y notificaciones. El cliente móvil en Flutter lo llevó otro equipo.",
+      "problem": "La vida universitaria en la USIL se repartía entre portales distintos: matrícula, horarios, notas, pagos y comunicaciones, cada uno con su acceso. El estudiante perdía más tiempo encontrando la herramienta que usándola.",
+      "solution": "Conjunto de herramientas digitales para la vida universitaria, reunidas en una sola aplicación con acceso único.",
+      "result": "Los servicios académicos de la universidad se consultan desde una sola aplicación, disponible en la web y en Google Play."
     },
     "serious-game-usil": {
       "title": "Serious Game USIL - Multiplataforma"
@@ -218,8 +226,9 @@
     "solution": "La solución",
     "result": "El resultado",
     "pending": "Contenido pendiente de redactar.",
-    "archive": "Resto de proyectos",
-    "internal": "Sistema interno · sin acceso público"
+    "archive": "Los demás proyectos",
+    "internal": "Sistema interno · sin acceso público",
+    "archiveLabel": "Archivo"
   },
   "stack": {
     "label": "Stack",

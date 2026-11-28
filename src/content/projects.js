@@ -1,5 +1,8 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import USIL1 from '../assets/appusil-1.webp'
+import USIL2 from '../assets/appusil-2.webp'
+import USIL3 from '../assets/appusil-3.webp'
 import INC1 from '../assets/incluye-1.webp'
 import INC2 from '../assets/incluye-2.webp'
 import INC3 from '../assets/incluye-3.webp'
@@ -120,6 +123,20 @@ export const FEATURED = [
     link: 'https://prisms-app.onrender.com/',
     image: PRISMPR,
   },
+  {
+    slug: 'code-resolutions',
+    featured: true,
+    titleKey: 'projects.code-resolutions.title',
+    roleKey: 'projects.code-resolutions.role',
+    problemKey: 'projects.code-resolutions.problem',
+    solutionKey: 'projects.code-resolutions.solution',
+    resultKey: 'projects.code-resolutions.result',
+    client: 'Cofundador',
+    year: '2023—',
+    stack: ['React', 'Angular', 'Node.js', 'Golang', 'NestJS', 'Spring Boot', 'AWS', 'Docker', 'Kubernetes', 'Cloudflare'],
+    link: 'https://coderesolutions.com/',
+    image: CODERESOLUTIONS,
+  },
 ]
 
 export const ARCHIVE = [
@@ -128,12 +145,6 @@ export const ARCHIVE = [
     client: 'Producto propio', year: '2024', featured: false,
     stack: ['React', 'Node.js', 'Golang', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets'],
     link: 'https://sistema-citas.com/', image: APPOINTMENTS,
-  },
-  {
-    slug: 'code-resolutions', titleKey: 'projects.code-resolutions.title',
-    client: 'Cofundador', year: '2023—', featured: false,
-    stack: ['React', 'Angular', 'Node.js', 'Golang', 'NestJS', 'Spring Boot', 'AWS', 'Docker', 'Kubernetes', 'Cloudflare'],
-    link: 'https://coderesolutions.com/', image: CODERESOLUTIONS,
   },
   {
     slug: 'albergue-canina', titleKey: 'projects.albergue-canina.title',
@@ -196,10 +207,19 @@ export const ARCHIVE = [
     link: 'https://tramite-documentario.pages.dev/', image: TRAMITE,
   },
   {
-    slug: 'app-usil', titleKey: 'projects.app-usil.title',
-    client: 'Universidad San Ignacio de Loyola', year: '2023', featured: false,
-    stack: ['Flutter', 'Firebase', 'Node.js', 'MongoDB', 'PostgreSQL'],
-    link: 'https://play.google.com/store/search?q=app%20usil&c=apps&hl=es_PE', image: APPUSIL,
+    slug: 'app-usil',
+    titleKey: 'projects.app-usil.title',
+    roleKey: 'projects.app-usil.role',
+    problemKey: 'projects.app-usil.problem',
+    solutionKey: 'projects.app-usil.solution',
+    resultKey: 'projects.app-usil.result',
+    client: 'Universidad San Ignacio de Loyola',
+    year: '2023',
+    featured: false,
+    stack: ['Node.js', 'MongoDB', 'PostgreSQL', 'Firebase', 'Flutter'],
+    link: 'https://appusil.com/',
+    image: USIL1,
+    gallery: [USIL1, USIL2, USIL3],
   },
   {
     slug: 'serious-game-usil', titleKey: 'projects.serious-game-usil.title',

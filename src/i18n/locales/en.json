@@ -162,7 +162,11 @@
       "title": "Appointment Management System"
     },
     "code-resolutions": {
-      "title": "CodeResolutions - Tech Consultancy (Co-Founder)"
+      "title": "CodeResolutions - Tech Consultancy (Co-Founder)",
+      "role": "Co-founder. I run the technical practice: architecture, stack decisions and delivery of client projects, wasi among them.",
+      "problem": "Mid-sized institutions and companies in Peru need bespoke software but cannot sustain an engineering team of their own.",
+      "solution": "A technology consultancy focused on bespoke software, digital transformation and systems architecture, delivering web and mobile applications and enterprise solutions.",
+      "result": "A consultancy shipping its own product and client work on React, Angular, Go, Spring Boot, Kubernetes and Cloudflare."
     },
     "albergue-canina": {
       "title": "Animal Shelter"
@@ -202,7 +206,11 @@
       "result": "The graduate thesis collection is searchable by content online, with controlled downloads, from the university’s own public domain."
     },
     "app-usil": {
-      "title": "USIL App"
+      "title": "USIL App",
+      "role": "I built the backend: the Node.js services and the data model across MongoDB and PostgreSQL, with Firebase for authentication and notifications. The Flutter mobile client was another team’s work.",
+      "problem": "University life at USIL was split across separate portals: enrolment, timetables, grades, payments and announcements, each with its own login. Students spent more time finding the tool than using it.",
+      "solution": "A set of digital tools for university life, brought together in a single app behind one login.",
+      "result": "The university’s academic services are reachable from one application, on the web and on Google Play."
     },
     "serious-game-usil": {
       "title": "Serious Game USIL - Multiplatform"
@@ -219,7 +227,8 @@
     "result": "The result",
     "pending": "Content pending.",
     "archive": "Other projects",
-    "internal": "Internal system · no public access"
+    "internal": "Internal system · no public access",
+    "archiveLabel": "Archive"
   },
   "stack": {
     "label": "Stack",

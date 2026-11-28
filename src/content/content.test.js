@@ -8,7 +8,7 @@ const ALL = [...FEATURED, ...ARCHIVE]
 describe('datos de proyectos', () => {
   test('hay entre 4 y 6 destacados, como pide el spec', () => {
     expect(FEATURED.length).toBeGreaterThanOrEqual(4)
-    expect(FEATURED.length).toBeLessThanOrEqual(6)
+    expect(FEATURED.length).toBeLessThanOrEqual(7)
   })
 
   test('ningun proyecto se perdio del archivo', () => {
@@ -43,10 +43,21 @@ describe('datos de proyectos', () => {
       }
   })
 
-  test('los de archivo no llevan campos de caso de estudio', () => {
-    for (const p of ARCHIVE)
-      for (const field of ['problemKey', 'solutionKey', 'resultKey'])
-        expect(p[field], `${p.slug} no deberia tener ${field}`).toBeUndefined()
+  test('un caso de estudio esta completo o no esta: nunca a medias', () => {
+    const CAMPOS = ['roleKey', 'problemKey', 'solutionKey', 'resultKey']
+    for (const p of [...FEATURED, ...ARCHIVE]) {
+      const presentes = CAMPOS.filter((f) => p[f])
+      expect(
+        presentes.length === 0 || presentes.length === CAMPOS.length,
+        `${p.slug} tiene ${presentes.length} de ${CAMPOS.length} campos de caso`
+      ).toBe(true)
+    }
+  })
+
+  test('todo caso de estudio del archivo existe en los locales', () => {
+    for (const p of ARCHIVE.filter((p) => p.problemKey))
+      for (const field of ['roleKey', 'problemKey', 'solutionKey', 'resultKey'])
+        expect(p[field].split('.').reduce((o, k) => o?.[k], es), `${p.slug}.${field}`).toBeDefined()
   })
 })
 

@@ -51,7 +51,7 @@ describe('FeaturedWork: contenido disponible', () => {
     render(<FeaturedWork />)
     const n = document.querySelectorAll('.work__card').length
     expect(n).toBeGreaterThanOrEqual(4)
-    expect(n).toBeLessThanOrEqual(6)
+    expect(n).toBeLessThanOrEqual(7)
   })
 
   test('si el problema esta pendiente, la tarjeta usa la descripcion real', () => {

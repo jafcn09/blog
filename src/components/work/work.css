@@ -325,3 +325,115 @@
     text-transform: uppercase;
     color: var(--text-muted);
 }
+
+/* ---------- archivo ---------- */
+
+.archive {
+    border-top: 1px solid var(--border);
+}
+
+.archive__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-7);
+}
+
+.archive__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-ui);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.archive__title {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+}
+
+.archive__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+.archive__row {
+    border-bottom: 1px solid var(--border);
+}
+
+.archive__row > button,
+.archive__row > a {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    grid-template-areas:
+        'year name  icon'
+        'year client client'
+        'year stack  stack';
+    gap: var(--space-1) var(--space-4);
+    width: 100%;
+    padding-block: var(--space-4);
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    transition: color 200ms ease;
+}
+
+@media (min-width: 820px) {
+    .archive__row > button,
+    .archive__row > a {
+        grid-template-columns: 4rem minmax(0, 14rem) minmax(0, 1fr) auto;
+        grid-template-areas: 'year name client icon';
+        align-items: baseline;
+    }
+}
+
+.archive__row > button:hover,
+.archive__row > a:hover,
+.archive__row > button:focus-visible,
+.archive__row > a:focus-visible {
+    color: var(--accent);
+}
+
+.archive__year {
+    grid-area: year;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.archive__name {
+    grid-area: name;
+    font-weight: var(--weight-ui);
+}
+
+.archive__client {
+    grid-area: client;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.archive__stack {
+    grid-area: stack;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+@media (min-width: 820px) {
+    .archive__stack { display: none; }
+}
+
+.archive__icon {
+    grid-area: icon;
+    color: var(--text-muted);
+    flex: none;
+}
