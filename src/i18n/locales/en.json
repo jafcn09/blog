@@ -125,45 +125,45 @@
   "projects": {
     "geoportal-tumbes": {
       "title": "GeoPortal Tumbes",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
+      "role": "I led the platform end to end, from architecture to deployment: the Angular viewer built on OpenLayers, the Java 24 and Spring Boot services, the spatial model in PostgreSQL with PostGIS, and layer publishing over WMS and WFS on Azure.",
+      "problem": "The region’s territorial data lived scattered across files and systems that did not talk to each other. Cross-referencing administrative boundaries, roads, seismic risk zones and protected areas meant requesting each layer separately and assembling it by hand, which left decisions about the territory to whoever could operate GIS software.",
       "solution": "A geospatial platform for the Tumbes region, built in coordination with Peru's Ministry of the Environment and modelled on the national georeferenced data platform. An interactive map viewer explores the territory through thematic layers: departmental and provincial boundaries, the national road network, seismic risk zones, historical events and protected natural areas. It offers three base maps (vector, satellite and topographic) with per-layer opacity, drawing tools, live location and dynamic coordinates.",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "result": "The Tumbes territory is now one public address away, in a browser: stacked thematic layers, three base maps, measuring, drawing and live coordinates, with nothing to install."
     },
     "wasi": {
       "title": "wasi",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
+      "role": "I led the product end to end: the Angular web app, the Flutter mobile app with Riverpod, the Go backend with WebSockets for live conversation, and the data model on PostgreSQL and Supabase.",
+      "problem": "House hunting in Peru means jumping between unverified listings with inconsistent prices and no way to know the real commute. The most expensive decision a family makes is taken on scattered information.",
       "solution": "A multiplatform real estate app for buying and renting property in Peru. People browse listings on an interactive map, open detail sheets with photos, prices in soles, reviews and verification status, and get routing from their location with estimated times by public transport, bike and on foot.",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "result": "The search happens on the map: every listing shows its price in soles, reviews, verification status and the real travel time from wherever the user is, on foot, by bike or by public transport."
     },
     "videotranscribe": {
       "title": "VideoTranscribe - UNTUMBES",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
-      "solution": "[[RELLENAR: 3-5 sentences, what you built and the hard technical call]]",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "role": "I led the platform: the Angular interface, the Python and FastAPI transcription services, media processing with FFmpeg and in-browser capture with WebRTC.",
+      "problem": "The university’s recordings went untranscribed because doing it by hand does not scale. Without text, a recorded lecture cannot be searched, quoted or reused as study material.",
+      "solution": "Video transcription platform with artificial intelligence developed for the National University of Tumbes. Automatically converts video to text regardless of language, allows uploading local files, pasting video URLs, recording audio directly from the browser and generates accurate transcriptions with automatic summaries.",
+      "result": "The university turns audio and video into text in any language from a file, a URL or a recording made on the spot, and gets an automatic summary with it."
     },
     "prism-pr": {
       "title": "PRISM-PR Review",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
-      "solution": "[[RELLENAR: 3-5 sentences, what you built and the hard technical call]]",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "role": "I led the design and the build: the GitHub API integration, the analysis engine in TypeScript on Node.js, and containerised deployment on AWS.",
+      "problem": "Code review burns itself out arguing about style and lets through what actually matters. Security and performance problems surface once the change is already in production, which is when they cost ten times more to fix.",
+      "solution": "GitHub integrated application that semantically analyzes Pull Requests before merging. Supports over 12 programming languages and delivers security, performance, code quality reports and metrics directly in GitHub.",
+      "result": "Every pull request gets a security, performance and code quality report across more than twelve languages, before the merge and inside GitHub."
     },
     "sistema-de-citas": {
       "title": "Appointment Management System",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
-      "solution": "[[RELLENAR: 3-5 sentences, what you built and the hard technical call]]",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "role": "I led the whole system: the React interface, services in Node.js, NestJS and Go, real-time notifications over WebSockets and the Redis cache layer.",
+      "problem": "Booking by phone ties up staff, leaves gaps in the schedule and produces no-shows nobody warned about. The clinic loses consulting hours and the patient loses a morning.",
+      "solution": "Complete system for managing medical appointments with interactive calendar, automatic notifications, patient management, doctors and specialties. Includes administrative panel and real-time statistical reports.",
+      "result": "Patients, doctors and specialities run off a single calendar with automatic reminders, and management sees occupancy in real time."
     },
     "code-resolutions": {
       "title": "CodeResolutions - Tech Consultancy (Co-Founder)",
-      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
-      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
-      "solution": "[[RELLENAR: 3-5 sentences, what you built and the hard technical call]]",
-      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+      "role": "Co-founder. I run the technical practice: architecture, stack decisions and delivery of client projects, wasi among them.",
+      "problem": "Mid-sized institutions and companies in Peru need bespoke software but cannot sustain an engineering team of their own.",
+      "solution": "Co-founder of technology consulting company specializing in custom software development, digital transformation and system architecture. Development of web, mobile applications and enterprise solutions with the latest technologies.",
+      "result": "A consultancy shipping its own product and client work on React, Angular, Go, Spring Boot, Kubernetes and Cloudflare."
     },
     "albergue-canina": {
       "title": "Animal Shelter"

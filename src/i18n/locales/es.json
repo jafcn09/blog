@@ -125,45 +125,45 @@
   "projects": {
     "geoportal-tumbes": {
       "title": "GeoPortal Tumbes",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
+      "role": "Lideré el desarrollo de la plataforma, de la arquitectura al despliegue: el visor en Angular con OpenLayers, los servicios en Java 24 y Spring Boot, el modelo espacial en PostgreSQL con PostGIS y la publicación de capas por WMS y WFS sobre Azure.",
+      "problem": "La información territorial de la región vivía repartida entre archivos y sistemas que no se hablaban entre sí. Cruzar límites administrativos, red vial, zonas de riesgo sísmico y áreas protegidas exigía pedir cada capa por separado y montarla a mano, de modo que decidir sobre el territorio quedaba reservado a quien supiera manejar software SIG.",
       "solution": "Plataforma geoespacial para la región de Tumbes, desarrollada en coordinación con el Ministerio del Ambiente e inspirada en la Plataforma Nacional de Datos Georreferenciados. Un visor de mapas interactivo permite explorar el territorio con capas temáticas de límites departamentales y provinciales, red vial nacional, zonas de riesgo sísmico, eventos históricos y áreas naturales protegidas. Ofrece tres mapas base (vector, satélite y topográfico) con control de opacidad por capa, herramientas de dibujo, ubicación en tiempo real y coordenadas dinámicas.",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "result": "Hoy el territorio de Tumbes se consulta desde una sola dirección pública y con un navegador: capas temáticas superpuestas, tres mapas base, medición, dibujo y coordenadas en vivo, sin instalar nada."
     },
     "wasi": {
       "title": "wasi",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
+      "role": "Lideré el producto de extremo a extremo: la web en Angular, la aplicación móvil en Flutter con Riverpod, el backend en Go con WebSockets para la conversación en vivo y el modelo de datos sobre PostgreSQL y Supabase.",
+      "problem": "Buscar vivienda en Perú obliga a saltar entre avisos sueltos, sin verificar, con precios inconsistentes y sin forma de saber cuánto se tarda de verdad hasta el trabajo. La decisión más cara de una familia se toma con información dispersa.",
       "solution": "Plataforma inmobiliaria multiplataforma para buscar propiedades en venta y alquiler en Perú. Los usuarios exploran inmuebles sobre un mapa interactivo, ven fichas con fotos, precios en soles, reseñas, estado de verificación, y calculan la ruta desde su ubicación con tiempos estimados en transporte público, bicicleta y a pie.",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "result": "La búsqueda ocurre sobre el mapa: cada inmueble muestra precio en soles, reseñas, estado de verificación y el tiempo real desde donde esté el usuario, a pie, en bicicleta o en transporte público."
     },
     "videotranscribe": {
       "title": "VideoTranscribe - UNTUMBES",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
-      "solution": "[[RELLENAR: 3-5 frases, que construiste y la decision tecnica dificil]]",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "role": "Lideré el desarrollo de la plataforma: la interfaz en Angular, los servicios de transcripción en Python con FastAPI, el procesamiento de medios con FFmpeg y la captura directa en el navegador con WebRTC.",
+      "problem": "El material audiovisual de la universidad se quedaba sin transcribir porque hacerlo a mano no escala. Sin texto, una clase o una ponencia grabada no se puede buscar, citar ni reutilizar como material de estudio.",
+      "solution": "Plataforma de transcripción de video con inteligencia artificial desarrollada para la Universidad Nacional de Tumbes. Convierte automáticamente video a texto sin importar el idioma, permite subir archivos locales, pegar URLs de videos, grabar audio directamente desde el navegador y genera transcripciones precisas con resúmenes automáticos.",
+      "result": "La universidad convierte audio y vídeo a texto en cualquier idioma desde un archivo, una URL o una grabación hecha en el momento, y recibe además un resumen automático."
     },
     "prism-pr": {
       "title": "PRISM-PR Review",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
-      "solution": "[[RELLENAR: 3-5 frases, que construiste y la decision tecnica dificil]]",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "role": "Lideré el diseño y el desarrollo: la integración con la API de GitHub, el motor de análisis en TypeScript sobre Node.js y el despliegue en contenedores sobre AWS.",
+      "problem": "Las revisiones de código se agotan discutiendo estilo y dejan pasar lo que de verdad importa. Los problemas de seguridad y de rendimiento aparecen cuando el cambio ya está en producción, que es cuando cuesta diez veces más arreglarlos.",
+      "solution": "Aplicación integrada con GitHub que analiza semánticamente los Pull Requests antes del merge. Soporta más de 12 lenguajes de programación y entrega reportes de seguridad, rendimiento, calidad de código y métricas directamente en GitHub.",
+      "result": "Cada pull request recibe, antes del merge y dentro de GitHub, un informe de seguridad, rendimiento y calidad de código sobre más de doce lenguajes."
     },
     "sistema-de-citas": {
       "title": "Sistema de Gestión de Citas",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
-      "solution": "[[RELLENAR: 3-5 frases, que construiste y la decision tecnica dificil]]",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "role": "Lideré el desarrollo del sistema completo: la interfaz en React, los servicios en Node.js, NestJS y Go, las notificaciones en tiempo real con WebSockets y la capa de caché en Redis.",
+      "problem": "Agendar por teléfono consume personal, deja huecos en la agenda y produce ausencias que nadie avisa. El centro pierde horas de consulta y el paciente pierde la mañana.",
+      "solution": "Sistema completo para gestión de citas médicas con calendario interactivo, notificaciones automáticas, gestión de pacientes, doctores y especialidades. Incluye panel administrativo y reportes estadísticos en tiempo real.",
+      "result": "Pacientes, médicos y especialidades se gestionan desde un calendario único con avisos automáticos, y la dirección ve la ocupación en tiempo real."
     },
     "code-resolutions": {
       "title": "CodeResolutions - Consultoría Tech (Co-Fundador)",
-      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
-      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
-      "solution": "[[RELLENAR: 3-5 frases, que construiste y la decision tecnica dificil]]",
-      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+      "role": "Cofundador. Dirijo la práctica técnica: arquitectura, selección de stack y entrega de los proyectos de clientes, entre ellos wasi.",
+      "problem": "Las instituciones y empresas medianas del país necesitan software a medida pero no pueden sostener un equipo de ingeniería propio.",
+      "solution": "Co-fundador de empresa de consultoría tecnológica especializada en desarrollo de software a medida, transformación digital y arquitectura de sistemas. Desarrollo de aplicaciones web, móviles y soluciones empresariales con las últimas tecnologías.",
+      "result": "Una consultora que entrega producto propio y de clientes sobre React, Angular, Go, Spring Boot, Kubernetes y Cloudflare."
     },
     "albergue-canina": {
       "title": "Albergue Canina"
