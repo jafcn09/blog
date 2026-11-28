@@ -8,7 +8,7 @@
     "label": "Sections",
     "work": "Work",
     "stack": "Stack",
-    "archive": "Archive",
+    "archive": "More projects",
     "contact": "Contact",
     "credentials": "Accreditations"
   },
@@ -186,7 +186,7 @@
   },
   "work": {
     "title": "Selected work",
-    "label": "Work",
+    "label": "Selected",
     "close": "Close",
     "visit": "Visit the project",
     "view": "View case",
@@ -194,9 +194,9 @@
     "solution": "The solution",
     "result": "The result",
     "pending": "Content pending.",
-    "archive": "Other projects",
+    "archive": "Everything else",
     "internal": "Internal system · no public access",
-    "archiveLabel": "Archive",
+    "archiveLabel": "More projects",
     "previous": "Previous",
     "next": "Next",
     "seeAll": "See all {{count}} screens"

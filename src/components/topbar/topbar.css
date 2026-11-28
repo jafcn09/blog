@@ -30,19 +30,13 @@
     flex: none;
 }
 
-/* Cuando los enlaces no caben, la tira se desplaza y se difumina por la
-   derecha: cortada a seco parece rota, difuminada se lee como "hay mas". */
 .topbar__nav {
     display: flex;
+    align-items: center;
     gap: var(--space-4);
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
-.topbar__nav::-webkit-scrollbar { display: none; }
 
 .topbar__link {
     position: relative;
@@ -98,14 +92,45 @@
    que repetir una identidad que ya esta en el hero, justo debajo. */
 .topbar__name { display: none; }
 
+/* En 355px cinco enlaces no caben y se cortan a media palabra. En lugar de
+   apretarlos, en movil se queda solo el que convierte: a las demas secciones se
+   llega bajando, que es lo que uno hace en un movil de todas formas. */
+.topbar__link:not([href='#contact']) {
+    display: none;
+}
+
+.topbar__link[href='#contact'] {
+    padding-inline: var(--space-4);
+    border: 1px solid var(--border-interactive);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+}
+
+.topbar__link[href='#contact']:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.topbar__link[href='#contact'].is-active::after {
+    display: none;
+}
+
 @media (min-width: 640px) {
     .topbar__name { display: inline; }
 }
 
-/* Con sitio de sobra no hay nada que difuminar. */
-@media (min-width: 1024px) {
-    .topbar__nav {
-        gap: var(--space-5);
-        mask-image: none;
+@media (min-width: 768px) {
+    .topbar__link:not([href='#contact']) { display: inline; }
+
+    .topbar__link[href='#contact'] {
+        padding-inline: 0;
+        border: 0;
+        color: var(--text-muted);
     }
+
+    .topbar__link[href='#contact'].is-active::after { display: block; }
+}
+
+@media (min-width: 1024px) {
+    .topbar__nav { gap: var(--space-5); }
 }

@@ -77,17 +77,27 @@ describe('TopBar', () => {
 })
 
 describe('TopBar en movil', () => {
-  test('la tira de enlaces avisa de que hay mas, no se corta a seco', async () => {
-    const { readFileSync } = await import('node:fs')
-    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
-    const nav = css.match(/\.topbar__nav \{[^}]*\}/)?.[0] ?? ''
-    expect(nav).toMatch(/mask-image|mask:/)
-  })
-
   test('los controles no se encogen cuando los enlaces no caben', async () => {
     const { readFileSync } = await import('node:fs')
     const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
     const controls = css.match(/\.topbar__controls \{[^}]*\}/)?.[0] ?? ''
     expect(controls).toMatch(/flex:\s*none/)
+  })
+})
+
+describe('TopBar: prioridad en movil', () => {
+  test('en movil solo sobrevive el enlace que convierte', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
+    // Los demas enlaces se ocultan hasta que hay sitio: meterlos a la fuerza en
+    // 355px los corta a media palabra.
+    expect(css).toMatch(/\.topbar__link:not\(\[href='#contact'\]\)[^{]*\{[^}]*display:\s*none/)
+    expect(css).toMatch(/@media \(min-width: 768px\)/)
+  })
+
+  test('el enlace de contacto se distingue de los demas', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
+    expect(css).toMatch(/\.topbar__link\[href='#contact'\]/)
   })
 })

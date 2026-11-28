@@ -8,7 +8,7 @@
     "label": "Secciones",
     "work": "Trabajo",
     "stack": "Stack",
-    "archive": "Archivo",
+    "archive": "Más proyectos",
     "contact": "Contacto",
     "credentials": "Acreditaciones"
   },
@@ -186,7 +186,7 @@
   },
   "work": {
     "title": "Trabajo destacado",
-    "label": "Trabajo",
+    "label": "Destacados",
     "close": "Cerrar",
     "visit": "Visitar el proyecto",
     "view": "Ver caso",
@@ -194,9 +194,9 @@
     "solution": "La solución",
     "result": "El resultado",
     "pending": "Contenido pendiente de redactar.",
-    "archive": "Los demás proyectos",
+    "archive": "Todos los demás",
     "internal": "Sistema interno · sin acceso público",
-    "archiveLabel": "Archivo",
+    "archiveLabel": "Más proyectos",
     "previous": "Anterior",
     "next": "Siguiente",
     "seeAll": "Ver las {{count}} capturas"
