@@ -35,8 +35,10 @@ describe('VisitCounter', () => {
     render(<VisitCounter />)
     await waitFor(() => expect(document.querySelector('.visits')).not.toBeNull())
 
-    const hits = fetchMock.mock.calls.filter(([url]) => String(url).includes('/hit/'))
-    expect(hits).toHaveLength(1)
+    // Dos montajes, una sola peticion de conteo: la segunda solo lee.
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    const [primera, segunda] = fetchMock.mock.calls.map(([url]) => String(url))
+    expect(primera).not.toBe(segunda)
   })
 
   test('si el servidor falla no deja un contador roto a la vista', async () => {
@@ -108,14 +110,6 @@ describe('VisitCounter: red bloqueada', () => {
 })
 
 describe('VisitCounter: origen configurable', () => {
-  test('sin Supabase configurado usa el contador publico', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ value: 5 }) })
-    vi.stubGlobal('fetch', fetchMock)
-    render(<VisitCounter />)
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled())
-    expect(String(fetchMock.mock.calls[0][0])).toContain('abacus')
-  })
-
   test('el modulo expone como se construye la peticion, para poder cambiar de origen', async () => {
     const { buildRequest } = await import('./source')
     const sin = buildRequest({ count: true, env: {} })

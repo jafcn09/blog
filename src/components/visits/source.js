@@ -12,7 +12,8 @@ const PUBLIC_KEY = 'visitas'
 
 export const buildRequest = ({ count, env = {} }) => {
   const url = env.VITE_SUPABASE_URL
-  const key = env.VITE_SUPABASE_ANON_KEY
+  // Supabase renombro la clave anonima a 'publicable'; se aceptan las dos.
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY
 
   if (url && key) {
     return {
