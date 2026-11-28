@@ -7,7 +7,7 @@ const ThemeLangControls = ({ prefix }) => {
   const { i18n } = useTranslation()
   const { isDark, toggleTheme } = useTheme()
 
-  const language = i18n.resolvedLanguage || i18n.language
+  const language = i18n.resolvedLanguage
   const changeLanguage = () => i18n.changeLanguage(language === 'es' ? 'en' : 'es')
 
   return (

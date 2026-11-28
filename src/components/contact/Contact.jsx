@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import './contact.css'
-import emailjs from 'emailjs-com'
+import emailjs from '@emailjs/browser'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
 
