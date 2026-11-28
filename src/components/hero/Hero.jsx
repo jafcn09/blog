@@ -5,8 +5,10 @@ import { display } from '../../content/placeholder'
 import AvailabilityBadge from './AvailabilityBadge'
 import ThemeLangControls from '../common/ThemeLangControls'
 import LazyImage from '../common/LazyImage'
-import CV from '../../assets/CURRICULUMVITAE-JHAFETCANEPAMACEDA.pdf'
+import { FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import RETRATO from '../../assets/retrato.jpeg'
+
+const WHATSAPP = 'https://wa.me/51967342317'
 import './hero.css'
 
 const Rule = () => <hr className="hero__rule" />
@@ -23,7 +25,6 @@ const Hero = () => {
       <div className="container hero__container">
         <div className="hero__meta">
           <AvailabilityBadge available={HERO.available} />
-          <span className="hero__place">{t('hero.portrait.place')}</span>
         </div>
 
         <Rule />
@@ -38,10 +39,7 @@ const Hero = () => {
 
           <figure className="hero__portrait">
             <LazyImage src={RETRATO} alt={t('hero.portrait.alt')} />
-            <figcaption>
-              <span className="hero__portrait-name">Jhafet Cánepa</span>
-              <span className="hero__portrait-place">{t('hero.portrait.place')}</span>
-            </figcaption>
+            <figcaption className="hero__portrait-name">Jhafet Cánepa</figcaption>
           </figure>
         </div>
 
@@ -65,9 +63,33 @@ const Hero = () => {
           </div>
 
           <nav className="hero__links" aria-label={t('hero.links.label')}>
-            <a href={CV} download>{t('hero.links.cv')}</a>
-            <a href="https://www.linkedin.com/in/jafetcanepa/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/jafcn09" target="_blank" rel="noreferrer">GitHub</a>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t('hero.links.cv')}
+              title={t('hero.links.cv')}
+            >
+              <FaWhatsapp />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/jafetcanepa/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
+            <a
+              href="https://github.com/jafcn09"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <FaGithub />
+            </a>
           </nav>
         </div>
       </div>

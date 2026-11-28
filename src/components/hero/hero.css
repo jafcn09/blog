@@ -33,13 +33,6 @@
     gap: var(--space-3);
 }
 
-.hero__place {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
 
 .hero__availability {
     display: inline-flex;
@@ -149,15 +142,7 @@
 }
 
 .hero__portrait-name,
-.hero__portrait-place {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
-}
 
-.hero__portrait-name { font-weight: var(--weight-ui); color: var(--text-secondary); }
-.hero__portrait-place { color: var(--text-muted); }
 
 /* Las cifras como tabla de registro: etiqueta arriba, dato abajo, separadas
    por filetes verticales. */
@@ -221,13 +206,19 @@
 .hero__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5);
-    font-size: var(--text-sm);
+    gap: var(--space-3);
 }
 
 .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     color: var(--text-secondary);
-    border-bottom: 1px solid var(--border);
+    font-size: 1.125rem;
     transition: color 200ms ease, border-color 200ms ease;
 }
 

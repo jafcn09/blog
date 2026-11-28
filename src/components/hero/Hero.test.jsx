@@ -111,3 +111,28 @@ describe('Hero: estructura de registro', () => {
     for (const cifra of cifras) expect(contexto).not.toContain(cifra)
   })
 })
+
+describe('Hero: enlaces y lugar', () => {
+  test('no repite ni muestra la ciudad', () => {
+    renderHero()
+    expect(document.body.textContent).not.toMatch(/Tumbes/i)
+  })
+
+  test('los enlaces son iconos pero conservan nombre accesible', () => {
+    renderHero()
+    const links = [...document.querySelectorAll('.hero__links a')]
+    expect(links).toHaveLength(3)
+    for (const link of links) {
+      expect(link.textContent.trim(), 'el icono no debe llevar texto visible').toBe('')
+      expect(link.getAttribute('aria-label')?.length, 'falta nombre accesible').toBeGreaterThan(3)
+      expect(link.querySelector('svg')).not.toBeNull()
+    }
+  })
+
+  test('el enlace del CV lleva a WhatsApp, y su icono lo anuncia', () => {
+    renderHero()
+    const cv = document.querySelector('.hero__links a')
+    expect(cv.getAttribute('href')).toContain('wa.me/51967342317')
+    expect(cv.getAttribute('aria-label')).toMatch(/whatsapp/i)
+  })
+})

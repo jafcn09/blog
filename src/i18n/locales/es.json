@@ -339,7 +339,7 @@
         "label": "años"
       },
       "projects": {
-        "value": "17",
+        "value": "20",
         "label": "en producción"
       },
       "talks": {
@@ -353,11 +353,10 @@
     },
     "links": {
       "label": "Enlaces",
-      "cv": "CV"
+      "cv": "Pídeme el CV por WhatsApp"
     },
     "portrait": {
-      "alt": "Retrato de Jhafet Cánepa",
-      "place": "Tumbes, Perú"
+      "alt": "Retrato de Jhafet Cánepa"
     }
   },
   "projects": {
