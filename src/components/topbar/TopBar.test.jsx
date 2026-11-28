@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, fireEvent } from '@testing-library/react'
 import { ThemeProvider } from '../../context/ThemeContext'
 import '../../i18n/i18n'
 import TopBar, { SECTIONS } from './TopBar'
@@ -85,19 +85,36 @@ describe('TopBar en movil', () => {
   })
 })
 
-describe('TopBar: prioridad en movil', () => {
-  test('en movil solo sobrevive el enlace que convierte', async () => {
+describe('TopBar: navegacion en movil', () => {
+  test('en movil hay un boton de menu en lugar de enlaces apretados', async () => {
     const { readFileSync } = await import('node:fs')
     const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
-    // Los demas enlaces se ocultan hasta que hay sitio: meterlos a la fuerza en
-    // 355px los corta a media palabra.
-    expect(css).toMatch(/\.topbar__link:not\(\[href='#contact'\]\)[^{]*\{[^}]*display:\s*none/)
-    expect(css).toMatch(/@media \(min-width: 768px\)/)
+    expect(css).toMatch(/\.topbar__nav,\s*\.topbar__controls \{ display: none; \}/)
+    expect(css).toMatch(/@media \(min-width: 880px\)[^}]*\{[\s\S]*?\.topbar__burger \{ display: none; \}/)
   })
 
-  test('el enlace de contacto se distingue de los demas', async () => {
-    const { readFileSync } = await import('node:fs')
-    const css = readFileSync('src/components/topbar/topbar.css', 'utf8')
-    expect(css).toMatch(/\.topbar__link\[href='#contact'\]/)
+  test('el boton de menu declara si esta abierto', () => {
+    renderBar()
+    const boton = document.querySelector('.topbar__burger')
+    expect(boton).not.toBeNull()
+    expect(boton.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  test('pulsarlo abre el menu a pantalla completa', () => {
+    renderBar()
+    expect(document.querySelector('.menu')).toBeNull()
+    fireEvent.click(document.querySelector('.topbar__burger'))
+    expect(document.querySelector('.menu')).not.toBeNull()
+  })
+})
+
+describe('TopBar: el menu no puede quedar atrapado', () => {
+  test('el menu se monta fuera de la barra, que tiene backdrop-filter', () => {
+    renderBar()
+    fireEvent.click(document.querySelector('.topbar__burger'))
+    const menu = document.querySelector('.menu')
+    // backdrop-filter convierte a la barra en bloque contenedor: un fixed
+    // dentro de ella se ancla a la barra, no al viewport.
+    expect(menu.closest('.topbar')).toBeNull()
   })
 })

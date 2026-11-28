@@ -10,7 +10,8 @@
     "stack": "Stack",
     "archive": "Más proyectos",
     "contact": "Contacto",
-    "credentials": "Acreditaciones"
+    "credentials": "Acreditaciones",
+    "menu": "Menú"
   },
   "header": {
     "greeting": "Hola, soy",
@@ -238,5 +239,10 @@
         "role": "Asistente internacional"
       }
     }
+  },
+  "cookies": {
+    "label": "Aviso de almacenamiento",
+    "text": "Este sitio guarda en tu navegador el tema y el idioma que elijas. Nada más: no te rastrea ni comparte datos con terceros.",
+    "accept": "Entendido"
   }
 }

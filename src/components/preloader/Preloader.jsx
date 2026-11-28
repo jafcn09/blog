@@ -1,24 +1,22 @@
-import React, { useState, useEffect, useContext } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ThemeContext } from '../../context/ThemeContext'
 import './preloader.css'
+
+const BARS = [0, 60, 120, 180, 240]
 
 const MIN_DISPLAY = 400
 const MAX_DISPLAY = 1500
 const WELCOME_DURATION = 600
 const FADE_OUT = 350
 
-const BAR_DELAYS = [0, 50, 100, 150, 200]
-
 const Preloader = ({ onLoadComplete }) => {
   const [isMounted, setIsMounted] = useState(true)
   const [isExiting, setIsExiting] = useState(false)
   const [progress, setProgress] = useState(0)
   const [showWelcome, setShowWelcome] = useState(false)
-  const [barValues, setBarValues] = useState(() => BAR_DELAYS.map(() => 0))
+  const [bars, setBars] = useState(() => BARS.map(() => 0))
 
   const { t } = useTranslation()
-  const { isDark } = useContext(ThemeContext)
 
   // Devolver null no desmonta: el cleanup tiene que colgar de isExiting/isMounted.
   useEffect(() => {
@@ -30,17 +28,16 @@ const Preloader = ({ onLoadComplete }) => {
   }, [isExiting, isMounted])
 
   useEffect(() => {
-    const barTimers = BAR_DELAYS.map((delay, index) =>
+    const timers = BARS.map((delay, index) =>
       setTimeout(() => {
-        setBarValues(prev => {
+        setBars((prev) => {
           const next = [...prev]
-          next[index] = 60 + Math.random() * 40
+          next[index] = 34 + Math.random() * 66
           return next
         })
       }, delay)
     )
-
-    return () => barTimers.forEach(clearTimeout)
+    return () => timers.forEach(clearTimeout)
   }, [])
 
   useEffect(() => {
@@ -94,42 +91,38 @@ const Preloader = ({ onLoadComplete }) => {
   if (!isMounted) return null
 
   return (
-    <div className={`preloader ${isDark ? 'dark' : 'light'} ${isExiting ? 'exiting' : ''}`}>
-      <div className='preloader__container'>
+    <div className={`preloader ${isExiting ? 'exiting' : ''}`}>
+      <div className="preloader__inner">
         {!showWelcome ? (
           <>
-            <div className='preloader__chart'>
-              <div className='preloader__bars'>
-                {barValues.map((value, index) => (
-                  <div
-                    key={index}
-                    className='preloader__bar'
-                    style={{ height: `${value}%` }}
-                  />
-                ))}
-              </div>
-              <div className='preloader__chart-line'></div>
+            <div className="preloader__chart" aria-hidden="true">
+              {bars.map((value, index) => (
+                <span key={index} style={{ height: `${value}%` }} />
+              ))}
             </div>
 
-            <div className='preloader__info'>
-              <div className='preloader__percentage'>
-                {Math.round(Math.min(progress, 100))}
-                <span className='preloader__percent-symbol'>%</span>
-              </div>
-              <div className='preloader__loading-text'>
-                {t('preloader.loading')}
-                <span className='preloader__dots-animate'>
-                  <span>.</span>
-                  <span>.</span>
-                  <span>.</span>
-                </span>
-              </div>
+            <div
+              className="preloader__rule"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow={Math.round(Math.min(progress, 100))}
+              aria-label={t('preloader.loading')}
+            >
+              <span style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }} />
             </div>
+
+            <p className="preloader__status">
+              <span>{t('preloader.loading')}</span>
+              <span className="preloader__pct">
+                {String(Math.round(Math.min(progress, 100))).padStart(3, '0')}
+              </span>
+            </p>
           </>
         ) : (
-          <div className='preloader__welcome'>
-            <h1 className='preloader__welcome-text'>{t('preloader.welcome')}</h1>
-            <div className='preloader__welcome-subtitle'>{t('preloader.user')}</div>
+          <div className="preloader__welcome">
+            <p className="preloader__welcome-word">{t('preloader.welcome')}</p>
+            <p className="preloader__welcome-who">{t('preloader.user')}</p>
           </div>
         )}
       </div>

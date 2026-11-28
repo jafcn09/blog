@@ -10,7 +10,8 @@
     "stack": "Stack",
     "archive": "More projects",
     "contact": "Contact",
-    "credentials": "Accreditations"
+    "credentials": "Accreditations",
+    "menu": "Menu"
   },
   "header": {
     "greeting": "Hi, I'm",
@@ -238,5 +239,10 @@
         "role": "International Attendee"
       }
     }
+  },
+  "cookies": {
+    "label": "Storage notice",
+    "text": "This site stores the theme and language you pick in your browser. Nothing else: it does not track you or share data with anyone.",
+    "accept": "Got it"
   }
 }
