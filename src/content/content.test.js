@@ -26,10 +26,10 @@ describe('datos de proyectos', () => {
     expect(getProject('no-existe')).toBeUndefined()
   })
 
-  test('todo proyecto tiene imagen, enlace y stack no vacio', () => {
+  test('todo proyecto tiene imagen y stack, y un enlace valido si lo tiene', () => {
     for (const p of ALL) {
       expect(p.image, p.slug).toBeTruthy()
-      expect(p.link, p.slug).toMatch(/^https?:\/\//)
+      if (p.link) expect(p.link, p.slug).toMatch(/^https?:\/\//)
       expect(p.stack.length, p.slug).toBeGreaterThan(0)
     }
   })

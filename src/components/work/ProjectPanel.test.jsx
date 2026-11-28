@@ -74,3 +74,19 @@ describe('ProjectPanel: galeria', () => {
     expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(1)
   })
 })
+
+describe('ProjectPanel: proyecto sin enlace publico', () => {
+  test('un proyecto sin link no muestra un boton de visita roto', () => {
+    const sinLink = FEATURED.find((p) => !p.link)
+    expect(sinLink, 'deberia haber al menos un proyecto sin enlace').toBeDefined()
+    render(<ProjectPanel project={sinLink} onClose={() => {}} />)
+    const visita = [...document.querySelectorAll('a')].filter((a) => a.getAttribute('href'))
+    expect(visita).toHaveLength(0)
+  })
+
+  test('explica por que no hay enlace, en lugar de callar', () => {
+    const sinLink = FEATURED.find((p) => !p.link)
+    render(<ProjectPanel project={sinLink} onClose={() => {}} />)
+    expect(document.querySelector('.project-panel__no-link')).not.toBeNull()
+  })
+})

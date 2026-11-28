@@ -314,3 +314,14 @@
         transform: none;
     }
 }
+
+/* Un sistema interno no tiene URL publica. Decirlo es mejor que dejar un boton
+   que no lleva a ninguna parte. */
+.project-panel__no-link {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}

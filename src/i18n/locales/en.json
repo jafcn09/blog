@@ -130,6 +130,13 @@
       "solution": "A geospatial platform for the Tumbes region, built in coordination with Peru's Ministry of the Environment and modelled on the national georeferenced data platform. An interactive map viewer explores the territory through thematic layers: departmental and provincial boundaries, the national road network, seismic risk zones, historical events and protected natural areas. It offers three base maps (vector, satellite and topographic) with per-layer opacity, drawing tools, live location and dynamic coordinates.",
       "result": "The Tumbes territory is now one public address away, in a browser: stacked thematic layers, three base maps, measuring, drawing and live coordinates, with nothing to install."
     },
+    "incluye-mas": {
+      "title": "Incluye+",
+      "role": "I led the whole build: the Angular and TypeScript frontend with Sass styling, responsive layout, dark mode and built-in accessibility features, and the Node.js backend on PostgreSQL, containerised with Docker.",
+      "problem": "People with disabilities in the Tumbes region had to show up in person to apply for or check their disability card, and information about benefits, programmes and service centres was scattered, which made it harder to reach the rights they were entitled to.",
+      "solution": "One place to apply for the card, renew it and follow the status of the application, alongside the catalogue of services, the service centres and programme news. Accessibility is not bolted on: it is in the design, with dark mode, adapted navigation and controls built for the people who need them most.",
+      "result": "Applying for and checking the card no longer requires a trip, and benefits, programmes and service centres are all reachable from one address."
+    },
     "wasi": {
       "title": "wasi",
       "role": "I led the product end to end: the Angular web app, the Flutter mobile app with Riverpod, the Go backend with WebSockets for live conversation, and the data model on PostgreSQL and Supabase.",
@@ -152,18 +159,10 @@
       "result": "Every pull request gets a security, performance and code quality report across more than twelve languages, before the merge and inside GitHub."
     },
     "sistema-de-citas": {
-      "title": "Appointment Management System",
-      "role": "I led the whole system: the React interface, services in Node.js, NestJS and Go, real-time notifications over WebSockets and the Redis cache layer.",
-      "problem": "Booking by phone ties up staff, leaves gaps in the schedule and produces no-shows nobody warned about. The clinic loses consulting hours and the patient loses a morning.",
-      "solution": "Complete system for managing medical appointments with interactive calendar, automatic notifications, patient management, doctors and specialties. Includes administrative panel and real-time statistical reports.",
-      "result": "Patients, doctors and specialities run off a single calendar with automatic reminders, and management sees occupancy in real time."
+      "title": "Appointment Management System"
     },
     "code-resolutions": {
-      "title": "CodeResolutions - Tech Consultancy (Co-Founder)",
-      "role": "Co-founder. I run the technical practice: architecture, stack decisions and delivery of client projects, wasi among them.",
-      "problem": "Mid-sized institutions and companies in Peru need bespoke software but cannot sustain an engineering team of their own.",
-      "solution": "Co-founder of technology consulting company specializing in custom software development, digital transformation and system architecture. Development of web, mobile applications and enterprise solutions with the latest technologies.",
-      "result": "A consultancy shipping its own product and client work on React, Angular, Go, Spring Boot, Kubernetes and Cloudflare."
+      "title": "CodeResolutions - Tech Consultancy (Co-Founder)"
     },
     "albergue-canina": {
       "title": "Animal Shelter"
@@ -196,7 +195,11 @@
       "title": "Digital Documentary Procedures"
     },
     "cybertesis-unmsm": {
-      "title": "CyberTesis UNMSM"
+      "title": "CyberTesis UNMSM",
+      "role": "I led the repository build: the Angular and React interface, the Spring Boot services and the PostgreSQL data model, with indexing and semantic search over the document collection.",
+      "problem": "San Marcos held its graduate theses digitally but they could not be found. With no indexing and no content search, a deposited thesis was effectively buried, and the output of the oldest university in the Americas did not circulate.",
+      "solution": "Storage and consultation system for digital graduate theses with indexing, semantic search and controlled document downloads.",
+      "result": "The graduate thesis collection is searchable by content online, with controlled downloads, from the university’s own public domain."
     },
     "app-usil": {
       "title": "USIL App"
@@ -215,7 +218,8 @@
     "solution": "The solution",
     "result": "The result",
     "pending": "Content pending.",
-    "archive": "Other projects"
+    "archive": "Other projects",
+    "internal": "Internal system · no public access"
   },
   "stack": {
     "label": "Stack",

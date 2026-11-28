@@ -87,9 +87,13 @@ const ProjectPanel = ({ project, onClose }) => {
             {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
           </ul>
 
-          <a className="btn btn--primary" href={project.link} target="_blank" rel="noreferrer">
-            <FiExternalLink /> {t('work.visit')}
-          </a>
+          {project.link ? (
+            <a className="btn btn--primary" href={project.link} target="_blank" rel="noreferrer">
+              <FiExternalLink /> {t('work.visit')}
+            </a>
+          ) : (
+            <p className="project-panel__no-link">{t('work.internal')}</p>
+          )}
         </div>
       </article>
     </div>

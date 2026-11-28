@@ -130,6 +130,13 @@
       "solution": "Plataforma geoespacial para la región de Tumbes, desarrollada en coordinación con el Ministerio del Ambiente e inspirada en la Plataforma Nacional de Datos Georreferenciados. Un visor de mapas interactivo permite explorar el territorio con capas temáticas de límites departamentales y provinciales, red vial nacional, zonas de riesgo sísmico, eventos históricos y áreas naturales protegidas. Ofrece tres mapas base (vector, satélite y topográfico) con control de opacidad por capa, herramientas de dibujo, ubicación en tiempo real y coordenadas dinámicas.",
       "result": "Hoy el territorio de Tumbes se consulta desde una sola dirección pública y con un navegador: capas temáticas superpuestas, tres mapas base, medición, dibujo y coordenadas en vivo, sin instalar nada."
     },
+    "incluye-mas": {
+      "title": "Incluye+",
+      "role": "Lideré el desarrollo completo: el frontend en Angular y TypeScript con estilos en Sass, diseño responsive, modo oscuro y funciones de accesibilidad integradas, y el backend en Node.js sobre PostgreSQL, contenerizado con Docker.",
+      "problem": "Las personas con discapacidad de la región de Tumbes debían acudir presencialmente para tramitar o consultar su carné, y la información sobre beneficios, programas y centros de atención estaba dispersa, lo que dificultaba el acceso a sus derechos.",
+      "solution": "Un solo lugar para solicitar el carné, renovarlo y seguir el estado del trámite, con el catálogo de servicios, los centros de atención y las noticias del programa. La accesibilidad no es un añadido: va en el diseño, con modo oscuro, navegación adaptada y controles pensados para quien más los necesita.",
+      "result": "El trámite y la consulta del carné dejan de exigir un desplazamiento, y los beneficios, programas y centros de atención se consultan desde una sola dirección."
+    },
     "wasi": {
       "title": "wasi",
       "role": "Lideré el producto de extremo a extremo: la web en Angular, la aplicación móvil en Flutter con Riverpod, el backend en Go con WebSockets para la conversación en vivo y el modelo de datos sobre PostgreSQL y Supabase.",
@@ -152,18 +159,10 @@
       "result": "Cada pull request recibe, antes del merge y dentro de GitHub, un informe de seguridad, rendimiento y calidad de código sobre más de doce lenguajes."
     },
     "sistema-de-citas": {
-      "title": "Sistema de Gestión de Citas",
-      "role": "Lideré el desarrollo del sistema completo: la interfaz en React, los servicios en Node.js, NestJS y Go, las notificaciones en tiempo real con WebSockets y la capa de caché en Redis.",
-      "problem": "Agendar por teléfono consume personal, deja huecos en la agenda y produce ausencias que nadie avisa. El centro pierde horas de consulta y el paciente pierde la mañana.",
-      "solution": "Sistema completo para gestión de citas médicas con calendario interactivo, notificaciones automáticas, gestión de pacientes, doctores y especialidades. Incluye panel administrativo y reportes estadísticos en tiempo real.",
-      "result": "Pacientes, médicos y especialidades se gestionan desde un calendario único con avisos automáticos, y la dirección ve la ocupación en tiempo real."
+      "title": "Sistema de Gestión de Citas"
     },
     "code-resolutions": {
-      "title": "CodeResolutions - Consultoría Tech (Co-Fundador)",
-      "role": "Cofundador. Dirijo la práctica técnica: arquitectura, selección de stack y entrega de los proyectos de clientes, entre ellos wasi.",
-      "problem": "Las instituciones y empresas medianas del país necesitan software a medida pero no pueden sostener un equipo de ingeniería propio.",
-      "solution": "Co-fundador de empresa de consultoría tecnológica especializada en desarrollo de software a medida, transformación digital y arquitectura de sistemas. Desarrollo de aplicaciones web, móviles y soluciones empresariales con las últimas tecnologías.",
-      "result": "Una consultora que entrega producto propio y de clientes sobre React, Angular, Go, Spring Boot, Kubernetes y Cloudflare."
+      "title": "CodeResolutions - Consultoría Tech (Co-Fundador)"
     },
     "albergue-canina": {
       "title": "Albergue Canina"
@@ -196,7 +195,11 @@
       "title": "Trámite Documentario Digital"
     },
     "cybertesis-unmsm": {
-      "title": "CyberTesis UNMSM"
+      "title": "CyberTesis UNMSM",
+      "role": "Lideré el desarrollo del repositorio: la interfaz en Angular y React, los servicios en Spring Boot y el modelo de datos en PostgreSQL, con la indexación y la búsqueda semántica sobre el fondo documental.",
+      "problem": "Las tesis de posgrado de San Marcos existían en digital pero no se podían encontrar. Sin indexación ni búsqueda por contenido, un trabajo depositado quedaba enterrado, y la producción académica de la universidad más antigua de América no circulaba.",
+      "solution": "Sistema de almacenamiento y consulta de tesis digitales de posgrado con indexación, búsqueda semántica y descarga controlada de documentos.",
+      "result": "El fondo de tesis de posgrado se consulta en línea con búsqueda por contenido y descarga controlada, desde el dominio público de la universidad."
     },
     "app-usil": {
       "title": "App USIL"
@@ -215,7 +218,8 @@
     "solution": "La solución",
     "result": "El resultado",
     "pending": "Contenido pendiente de redactar.",
-    "archive": "Resto de proyectos"
+    "archive": "Resto de proyectos",
+    "internal": "Sistema interno · sin acceso público"
   },
   "stack": {
     "label": "Stack",

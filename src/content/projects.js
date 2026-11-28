@@ -1,5 +1,10 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import INC1 from '../assets/incluye-1.webp'
+import INC2 from '../assets/incluye-2.webp'
+import INC3 from '../assets/incluye-3.webp'
+import INC4 from '../assets/incluye-4.webp'
+import INC5 from '../assets/incluye-5.webp'
 import GEO1 from '../assets/geoportal-1.webp'
 import GEO2 from '../assets/geoportal-2.webp'
 import GEO3 from '../assets/geoportal-3.webp'
@@ -37,12 +42,26 @@ export const FEATURED = [
     problemKey: 'projects.geoportal-tumbes.problem',
     solutionKey: 'projects.geoportal-tumbes.solution',
     resultKey: 'projects.geoportal-tumbes.result',
-    client: 'Gobierno Regional de Tumbes · MINAM',
+    client: 'Gobierno Regional de Tumbes',
     year: '2026',
     stack: ['Angular', 'Java 24', 'Spring Boot', 'PostGIS', 'PostgreSQL', 'OpenLayers', 'WMS/WFS', 'Azure', 'Python', 'TypeScript'],
     link: 'https://ider.regiontumbes.gob.pe/geoportal/',
     image: GEO4,
     gallery: [GEO4, GEO2, GEO3, GEO1, GEO5, GEO6],
+  },
+  {
+    slug: 'incluye-mas',
+    featured: true,
+    titleKey: 'projects.incluye-mas.title',
+    roleKey: 'projects.incluye-mas.role',
+    problemKey: 'projects.incluye-mas.problem',
+    solutionKey: 'projects.incluye-mas.solution',
+    resultKey: 'projects.incluye-mas.result',
+    client: 'Gobierno Regional de Tumbes',
+    year: '2026',
+    stack: ['Angular', 'Node.js', 'PostgreSQL', 'Docker', 'TypeScript', 'Sass'],
+    image: INC1,
+    gallery: [INC1, INC2, INC3, INC4, INC5],
   },
   {
     slug: 'wasi',
@@ -74,6 +93,20 @@ export const FEATURED = [
     image: VIDEOTRANSCRIBE,
   },
   {
+    slug: 'cybertesis-unmsm',
+    featured: true,
+    titleKey: 'projects.cybertesis-unmsm.title',
+    roleKey: 'projects.cybertesis-unmsm.role',
+    problemKey: 'projects.cybertesis-unmsm.problem',
+    solutionKey: 'projects.cybertesis-unmsm.solution',
+    resultKey: 'projects.cybertesis-unmsm.result',
+    client: 'Universidad Nacional Mayor de San Marcos',
+    year: '2023',
+    stack: ['Angular', 'Spring Boot', 'PostgreSQL', 'React'],
+    link: 'https://cybertesis.unmsm.edu.pe/',
+    image: CYBERTESIS,
+  },
+  {
     slug: 'prism-pr',
     featured: true,
     titleKey: 'projects.prism-pr.title',
@@ -87,37 +120,21 @@ export const FEATURED = [
     link: 'https://prisms-app.onrender.com/',
     image: PRISMPR,
   },
-  {
-    slug: 'sistema-de-citas',
-    featured: true,
-    titleKey: 'projects.sistema-de-citas.title',
-    roleKey: 'projects.sistema-de-citas.role',
-    problemKey: 'projects.sistema-de-citas.problem',
-    solutionKey: 'projects.sistema-de-citas.solution',
-    resultKey: 'projects.sistema-de-citas.result',
-    client: 'Producto propio',
-    year: '2024',
-    stack: ['React', 'Node.js', 'Golang', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets'],
-    link: 'https://sistema-citas.com/',
-    image: APPOINTMENTS,
-  },
-  {
-    slug: 'code-resolutions',
-    featured: true,
-    titleKey: 'projects.code-resolutions.title',
-    roleKey: 'projects.code-resolutions.role',
-    problemKey: 'projects.code-resolutions.problem',
-    solutionKey: 'projects.code-resolutions.solution',
-    resultKey: 'projects.code-resolutions.result',
-    client: 'CodeResolutions (cofundador)',
-    year: '2023—',
-    stack: ['React', 'Angular', 'Node.js', 'Golang', 'NestJS', 'Spring Boot', 'AWS', 'Docker', 'Kubernetes', 'Cloudflare'],
-    link: 'https://coderesolutions.com/',
-    image: CODERESOLUTIONS,
-  },
 ]
 
 export const ARCHIVE = [
+  {
+    slug: 'sistema-de-citas', titleKey: 'projects.sistema-de-citas.title',
+    client: 'Producto propio', year: '2024', featured: false,
+    stack: ['React', 'Node.js', 'Golang', 'NestJS', 'PostgreSQL', 'Redis', 'WebSockets'],
+    link: 'https://sistema-citas.com/', image: APPOINTMENTS,
+  },
+  {
+    slug: 'code-resolutions', titleKey: 'projects.code-resolutions.title',
+    client: 'Cofundador', year: '2023—', featured: false,
+    stack: ['React', 'Angular', 'Node.js', 'Golang', 'NestJS', 'Spring Boot', 'AWS', 'Docker', 'Kubernetes', 'Cloudflare'],
+    link: 'https://coderesolutions.com/', image: CODERESOLUTIONS,
+  },
   {
     slug: 'albergue-canina', titleKey: 'projects.albergue-canina.title',
     client: 'Albergue Canina', year: '2023', featured: false,
@@ -177,12 +194,6 @@ export const ARCHIVE = [
     client: 'Entidad pública', year: '2024', featured: false,
     stack: ['Angular', 'MongoDB', 'Express', 'Spring Boot', 'PostgreSQL'],
     link: 'https://tramite-documentario.pages.dev/', image: TRAMITE,
-  },
-  {
-    slug: 'cybertesis-unmsm', titleKey: 'projects.cybertesis-unmsm.title',
-    client: 'Universidad Nacional Mayor de San Marcos', year: '2023', featured: false,
-    stack: ['Angular', 'PostgreSQL', 'Spring Boot', 'React'],
-    link: 'https://cybertesis.unmsm.edu.pe/', image: CYBERTESIS,
   },
   {
     slug: 'app-usil', titleKey: 'projects.app-usil.title',
