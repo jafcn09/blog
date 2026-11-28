@@ -1,0 +1,73 @@
+import { describe, test, expect, beforeEach, vi } from 'vitest'
+import { render } from '@testing-library/react'
+import { ThemeProvider } from '../../context/ThemeContext'
+import i18n from '../../i18n/i18n'
+import Hero from './Hero'
+
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', (media) => ({
+    matches: true, media,
+    addEventListener: () => {}, removeEventListener: () => {},
+    addListener: () => {}, removeListener: () => {},
+  }))
+})
+
+const renderHero = () => render(<ThemeProvider><Hero /></ThemeProvider>)
+
+describe('Hero', () => {
+  test('el titular es la afirmacion, no el nombre', () => {
+    renderHero()
+    const h1 = document.querySelector('h1')
+    expect(h1).not.toBeNull()
+    expect(h1.textContent).not.toMatch(/JHAFET\s+C[ÁA]NEPA/i)
+  })
+
+  test('muestra exactamente tres cifras', () => {
+    renderHero()
+    expect(document.querySelectorAll('.hero__stat')).toHaveLength(3)
+  })
+
+  test('ofrece exactamente dos llamadas a la accion', () => {
+    renderHero()
+    expect(document.querySelectorAll('.hero__cta a, .hero__cta button')).toHaveLength(2)
+  })
+
+  test('la primera CTA lleva al trabajo, no al contacto', () => {
+    renderHero()
+    expect(document.querySelector('.hero__cta a').getAttribute('href')).toBe('#work')
+  })
+
+  test('el indicador de disponibilidad comunica con texto, no solo con color', () => {
+    renderHero()
+    const badge = document.querySelector('.hero__availability')
+    expect(badge).not.toBeNull()
+    expect(badge.textContent.trim().length).toBeGreaterThan(0)
+  })
+
+  test('el punto de estado es decorativo para un lector de pantalla', () => {
+    renderHero()
+    expect(document.querySelector('.hero__availability-dot').getAttribute('aria-hidden')).toBe('true')
+  })
+
+  test('un placeholder sin rellenar no se muestra crudo al visitante', async () => {
+    await i18n.changeLanguage('es')
+    renderHero()
+    expect(document.body.textContent).not.toContain('[[RELLENAR')
+  })
+
+  test('los controles de tema e idioma no cuelgan del contenedor limitado', () => {
+    renderHero()
+    const controls = document.querySelector('.hero__controls')
+    expect(controls).not.toBeNull()
+    expect(controls.closest('.container')).toBeNull()
+  })
+})
+
+describe('Hero: la palabra acentuada', () => {
+  test('el <em> de la afirmacion se renderiza como elemento, no como texto', async () => {
+    await i18n.changeLanguage('es')
+    renderHero()
+    expect(document.querySelector('.hero__claim em')).not.toBeNull()
+    expect(document.querySelector('.hero__claim').textContent).not.toContain('<em>')
+  })
+})

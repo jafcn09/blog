@@ -22,7 +22,7 @@ describe('App', () => {
     expect(() => renderApp()).not.toThrow()
   })
 
-  test.each(['header', 'about', 'experience', 'portfolio', 'contact'])(
+  test.each(['hero', 'about', 'experience', 'portfolio', 'contact'])(
     'renderiza la seccion #%s',
     (id) => {
       renderApp()
@@ -39,7 +39,7 @@ describe('App', () => {
   test('el contenido se monta detras del preloader, no despues', () => {
     renderApp()
     expect(document.querySelector('.preloader')).not.toBeNull()
-    expect(document.getElementById('header')).not.toBeNull()
+    expect(document.getElementById('hero')).not.toBeNull()
   })
 
   test('sincroniza <html lang> con el idioma activo', async () => {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Preloader from './components/preloader/Preloader'
-import Header from './components/header/Header'
+import Hero from './components/hero/Hero'
 import Nav from './components/nav/Nav'
 import About from './components/about/About'
 import Experience from './components/experience/Experience'
@@ -46,7 +46,7 @@ const App = () => {
   return (
     <>
         <Preloader />
-        <Header/>
+        <Hero/>
         <Nav/>
         <About/>
         <Experience/>

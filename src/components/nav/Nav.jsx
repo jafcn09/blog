@@ -8,7 +8,7 @@ import { FaToolbox } from 'react-icons/fa'
 import ThemeLangControls from '../common/ThemeLangControls'
 
 const Nav = () => {
-  const [activeNav, setActiveNav] = useState('#header')
+  const [activeNav, setActiveNav] = useState('#hero')
   const [hideNav, setHideNav] = useState(false)
 
   useEffect(() => {
@@ -29,9 +29,9 @@ const Nav = () => {
     <nav className={`nav ${hideNav ? 'nav--hidden' : ''}`}>
       <div className="nav__links">
         <a
-          href="#header"
-          onClick={() => setActiveNav('#header')}
-          className={activeNav === '#header' ? 'nav__link active' : 'nav__link'}
+          href="#hero"
+          onClick={() => setActiveNav('#hero')}
+          className={activeNav === '#hero' ? 'nav__link active' : 'nav__link'}
           title="Home"
         >
           <AiOutlineHome/>

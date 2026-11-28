@@ -331,21 +331,29 @@
       "available": "Available",
       "unavailable": "Not available"
     },
-    "claim": "[[RELLENAR: 6-10 word claim: what you build and for whom]]",
-    "context": "[[RELLENAR: one sentence, the problem you solve]]",
+    "claim": "I build <em>AI</em> platforms for universities and government",
+    "context": "Six years turning institutional processes into software thousands of people use every day, in Peru and beyond.",
     "stats": {
       "years": {
-        "value": "[[RELLENAR: number]]",
+        "value": "6",
         "label": "years"
       },
       "projects": {
-        "value": "[[RELLENAR: number]]",
+        "value": "17",
         "label": "in production"
       },
       "talks": {
-        "value": "[[RELLENAR: number]]",
+        "value": "7",
         "label": "talks"
       }
+    },
+    "cta": {
+      "work": "See the work",
+      "talk": "Let's talk"
+    },
+    "links": {
+      "label": "Links",
+      "cv": "Resume"
     }
   },
   "projects": {

@@ -331,21 +331,29 @@
       "available": "Disponible",
       "unavailable": "Sin disponibilidad"
     },
-    "claim": "[[RELLENAR: afirmacion de 6-10 palabras: que construyes y para quien]]",
-    "context": "[[RELLENAR: una frase, el problema que resuelves]]",
+    "claim": "Construyo plataformas con <em>IA</em> para universidades y gobierno",
+    "context": "Seis años convirtiendo procesos institucionales en software que miles de personas usan a diario, en Perú y fuera de él.",
     "stats": {
       "years": {
-        "value": "[[RELLENAR: cifra]]",
+        "value": "6",
         "label": "años"
       },
       "projects": {
-        "value": "[[RELLENAR: cifra]]",
+        "value": "17",
         "label": "en producción"
       },
       "talks": {
-        "value": "[[RELLENAR: cifra]]",
+        "value": "7",
         "label": "charlas"
       }
+    },
+    "cta": {
+      "work": "Ver trabajo",
+      "talk": "Hablemos"
+    },
+    "links": {
+      "label": "Enlaces",
+      "cv": "CV"
     }
   },
   "projects": {
