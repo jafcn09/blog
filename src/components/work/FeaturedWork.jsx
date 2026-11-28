@@ -29,7 +29,9 @@ const FeaturedWork = () => {
 
         <div className="work__grid">
           {FEATURED.map((project) => {
-            const summary = t(project.problemKey)
+            const problem = t(project.problemKey)
+            const solution = t(project.solutionKey)
+            const summary = isPlaceholder(problem) ? solution : problem
             const result = t(project.resultKey)
 
             return (

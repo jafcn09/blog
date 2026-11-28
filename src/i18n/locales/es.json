@@ -103,7 +103,6 @@
         "label": "años"
       },
       "projects": {
-        "value": "23",
         "label": "en producción"
       },
       "talks": {
@@ -124,6 +123,13 @@
     }
   },
   "projects": {
+    "wasi": {
+      "title": "wasi",
+      "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",
+      "problem": "[[RELLENAR: 2-3 frases, que estaba roto antes]]",
+      "solution": "Plataforma inmobiliaria multiplataforma para buscar propiedades en venta y alquiler en Perú. Los usuarios exploran inmuebles sobre un mapa interactivo, ven fichas con fotos, precios en soles, reseñas, estado de verificación, y calculan la ruta desde su ubicación con tiempos estimados en transporte público, bicicleta y a pie.",
+      "result": "[[RELLENAR: 1-2 frases con al menos un numero]]"
+    },
     "videotranscribe": {
       "title": "VideoTranscribe - UNTUMBES",
       "role": "[[RELLENAR: que hiciste tu concretamente, no el equipo]]",

@@ -140,3 +140,12 @@ describe('Hero: enlaces y lugar', () => {
     expect(document.querySelector('.hero__links').innerHTML).not.toMatch(/wa\.me|whatsapp/i)
   })
 })
+
+describe('Hero: las cifras no pueden mentir', () => {
+  test('la cifra de produccion se deriva del catalogo, no esta escrita a mano', async () => {
+    const { PROJECT_COUNT } = await import('../../content/hero')
+    renderHero()
+    const valores = [...document.querySelectorAll('.hero__stat-value')].map((n) => n.textContent.trim())
+    expect(valores).toContain(String(PROJECT_COUNT))
+  })
+})

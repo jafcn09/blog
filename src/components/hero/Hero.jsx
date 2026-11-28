@@ -49,7 +49,9 @@ const Hero = () => {
           {HERO.stats.map((stat) => (
             <div key={stat.labelKey} className="hero__stat">
               <dt className="hero__stat-label">{t(stat.labelKey)}</dt>
-              <dd className="hero__stat-value">{display(t(stat.valueKey), '—')}</dd>
+              <dd className="hero__stat-value">
+                {stat.value ?? display(t(stat.valueKey), '—')}
+              </dd>
             </div>
           ))}
         </dl>

@@ -103,7 +103,6 @@
         "label": "years"
       },
       "projects": {
-        "value": "23",
         "label": "in production"
       },
       "talks": {
@@ -124,6 +123,13 @@
     }
   },
   "projects": {
+    "wasi": {
+      "title": "wasi",
+      "role": "[[RELLENAR: what YOU did specifically, not the team]]",
+      "problem": "[[RELLENAR: 2-3 sentences, what was broken before]]",
+      "solution": "A multiplatform real estate app for buying and renting property in Peru. People browse listings on an interactive map, open detail sheets with photos, prices in soles, reviews and verification status, and get routing from their location with estimated times by public transport, bike and on foot.",
+      "result": "[[RELLENAR: 1-2 sentences with at least one number]]"
+    },
     "videotranscribe": {
       "title": "VideoTranscribe - UNTUMBES",
       "role": "[[RELLENAR: what YOU did specifically, not the team]]",

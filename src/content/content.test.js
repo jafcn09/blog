@@ -6,12 +6,13 @@ import es from '../i18n/locales/es.json'
 const ALL = [...FEATURED, ...ARCHIVE]
 
 describe('datos de proyectos', () => {
-  test('hay exactamente 4 destacados', () => {
-    expect(FEATURED).toHaveLength(4)
+  test('hay entre 4 y 6 destacados, como pide el spec', () => {
+    expect(FEATURED.length).toBeGreaterThanOrEqual(4)
+    expect(FEATURED.length).toBeLessThanOrEqual(6)
   })
 
-  test('los 17 proyectos siguen presentes', () => {
-    expect(ALL).toHaveLength(17)
+  test('ningun proyecto se perdio del archivo', () => {
+    expect(ARCHIVE.length).toBeGreaterThanOrEqual(13)
   })
 
   test('todos los slugs son unicos y aptos para una URL', () => {

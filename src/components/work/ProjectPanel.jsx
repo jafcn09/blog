@@ -50,11 +50,16 @@ const ProjectPanel = ({ project, onClose }) => {
           <MdClose />
         </button>
 
-        <LazyImage
-          src={project.image}
-          alt={t(project.titleKey)}
-          wrapperClassName="project-panel__image"
-        />
+        <div className={`project-panel__shots ${project.gallery ? 'is-gallery' : ''}`}>
+          {(project.gallery ?? [project.image]).map((shot, index) => (
+            <LazyImage
+              key={shot}
+              src={shot}
+              alt={`${t(project.titleKey)} ${index + 1}`}
+              wrapperClassName="project-panel__shot"
+            />
+          ))}
+        </div>
 
         <div className="project-panel__body">
           <p className="project-panel__meta">

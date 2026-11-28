@@ -1,5 +1,9 @@
 export const PLACEHOLDER = '[[RELLENAR'
 
+import WASI1 from '../assets/wasi-1.webp'
+import WASI2 from '../assets/wasi-2.webp'
+import WASI3 from '../assets/wasi-3.webp'
+import WASI4 from '../assets/wasi-4.webp'
 import VIDEOTRANSCRIBE from '../assets/videotranscribe.jpg'
 import PRISMPR from '../assets/prismpr.jpg'
 import APPOINTMENTS from '../assets/appointments.jpg'
@@ -19,6 +23,21 @@ import APPUSIL from '../assets/portafolio13.jpg'
 import SERIOUSGAME from '../assets/seriousgame.jpg'
 
 export const FEATURED = [
+  {
+    slug: 'wasi',
+    featured: true,
+    titleKey: 'projects.wasi.title',
+    roleKey: 'projects.wasi.role',
+    problemKey: 'projects.wasi.problem',
+    solutionKey: 'projects.wasi.solution',
+    resultKey: 'projects.wasi.result',
+    client: 'Producto propio',
+    year: '2026',
+    stack: ['Angular', 'Go', 'Flutter', 'PostgreSQL', 'MapLibre GL', 'Supabase', 'Python', 'WebSockets', 'TypeScript', 'Riverpod'],
+    link: 'https://wasi-peru.vercel.app/',
+    image: WASI2,
+    gallery: [WASI2, WASI3, WASI4, WASI1],
+  },
   {
     slug: 'videotranscribe',
     featured: true,

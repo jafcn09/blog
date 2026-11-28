@@ -59,3 +59,18 @@ describe('ProjectPanel', () => {
     if (import.meta.env.PROD) expect(visible).not.toContain('[[RELLENAR')
   })
 })
+
+describe('ProjectPanel: galeria', () => {
+  const conGaleria = FEATURED.find((p) => p.gallery)
+
+  test('un proyecto con varias capturas las muestra todas', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(conGaleria.gallery.length)
+  })
+
+  test('un proyecto sin galeria muestra solo su imagen', () => {
+    const sinGaleria = FEATURED.find((p) => !p.gallery)
+    render(<ProjectPanel project={sinGaleria} onClose={() => {}} />)
+    expect(document.querySelectorAll('.project-panel__shot')).toHaveLength(1)
+  })
+})

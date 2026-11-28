@@ -1,16 +1,12 @@
 import { describe, test, expect, beforeEach } from 'vitest'
 import { render, fireEvent } from '@testing-library/react'
 import '../../i18n/i18n'
+import { FEATURED } from '../../content/projects'
 import FeaturedWork from './FeaturedWork'
 
 beforeEach(() => { window.location.hash = '' })
 
 describe('FeaturedWork', () => {
-  test('muestra los cuatro casos destacados', () => {
-    render(<FeaturedWork />)
-    expect(document.querySelectorAll('.work__card')).toHaveLength(4)
-  })
-
   test('las tarjetas son botones, no divs con onClick', () => {
     render(<FeaturedWork />)
     for (const card of document.querySelectorAll('.work__card'))
@@ -20,7 +16,7 @@ describe('FeaturedWork', () => {
   test('pulsar una tarjeta escribe su slug en la URL', () => {
     render(<FeaturedWork />)
     fireEvent.click(document.querySelectorAll('.work__card')[0])
-    expect(window.location.hash).toBe('#/proyecto/videotranscribe')
+    expect(window.location.hash).toBe(`#/proyecto/${FEATURED[0].slug}`)
   })
 
   test('abre el panel del proyecto pulsado', () => {
@@ -47,5 +43,21 @@ describe('FeaturedWork', () => {
   test('la seccion tiene id para que el hero pueda apuntarle', () => {
     render(<FeaturedWork />)
     expect(document.getElementById('work')).not.toBeNull()
+  })
+})
+
+describe('FeaturedWork: contenido disponible', () => {
+  test('hay entre 4 y 6 destacados, como pide el spec', () => {
+    render(<FeaturedWork />)
+    const n = document.querySelectorAll('.work__card').length
+    expect(n).toBeGreaterThanOrEqual(4)
+    expect(n).toBeLessThanOrEqual(6)
+  })
+
+  test('si el problema esta pendiente, la tarjeta usa la descripcion real', () => {
+    render(<FeaturedWork />)
+    const wasi = document.querySelectorAll('.work__card')[0]
+    expect(wasi.textContent).toContain('wasi')
+    expect(wasi.querySelector('.work__summary').textContent).toMatch(/inmobiliaria|real estate/i)
   })
 })
