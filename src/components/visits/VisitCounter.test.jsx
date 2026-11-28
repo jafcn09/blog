@@ -106,3 +106,36 @@ describe('VisitCounter: red bloqueada', () => {
     await waitFor(() => expect(localStorage.getItem('visit-total')).toBe('91'))
   })
 })
+
+describe('VisitCounter: origen configurable', () => {
+  test('sin Supabase configurado usa el contador publico', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ value: 5 }) })
+    vi.stubGlobal('fetch', fetchMock)
+    render(<VisitCounter />)
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled())
+    expect(String(fetchMock.mock.calls[0][0])).toContain('abacus')
+  })
+
+  test('el modulo expone como se construye la peticion, para poder cambiar de origen', async () => {
+    const { buildRequest } = await import('./source')
+    const sin = buildRequest({ count: true, env: {} })
+    expect(sin.url).toContain('abacus')
+
+    const con = buildRequest({
+      count: true,
+      env: { VITE_SUPABASE_URL: 'https://x.supabase.co', VITE_SUPABASE_ANON_KEY: 'k' },
+    })
+    expect(con.url).toBe('https://x.supabase.co/rest/v1/rpc/increment_visits')
+    expect(con.init.method).toBe('POST')
+    expect(con.init.headers.apikey).toBe('k')
+  })
+
+  test('con Supabase la lectura no incrementa', async () => {
+    const { buildRequest } = await import('./source')
+    const r = buildRequest({
+      count: false,
+      env: { VITE_SUPABASE_URL: 'https://x.supabase.co', VITE_SUPABASE_ANON_KEY: 'k' },
+    })
+    expect(r.url).toContain('get_visits')
+  })
+})

@@ -3,3 +3,6 @@ dist
 build
 .superpowers
 .DS_Store
+
+.env.local
+.env
