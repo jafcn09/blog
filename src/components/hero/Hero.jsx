@@ -5,10 +5,10 @@ import { display } from '../../content/placeholder'
 import AvailabilityBadge from './AvailabilityBadge'
 import ThemeLangControls from '../common/ThemeLangControls'
 import LazyImage from '../common/LazyImage'
-import { FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa'
+import { FaRegEnvelope, FaLinkedinIn, FaGithub } from 'react-icons/fa6'
 import RETRATO from '../../assets/retrato.jpeg'
 
-const WHATSAPP = 'https://wa.me/51967342317'
+const EMAIL = 'jafetcanepa@outlook.es'
 import './hero.css'
 
 const Rule = () => <hr className="hero__rule" />
@@ -64,13 +64,11 @@ const Hero = () => {
 
           <nav className="hero__links" aria-label={t('hero.links.label')}>
             <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t('hero.links.cv')}
-              title={t('hero.links.cv')}
+              href={`mailto:${EMAIL}`}
+              aria-label={t('hero.links.email')}
+              title={EMAIL}
             >
-              <FaWhatsapp />
+              <FaRegEnvelope />
             </a>
             <a
               href="https://www.linkedin.com/in/jafetcanepa/"

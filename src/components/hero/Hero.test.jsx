@@ -129,10 +129,14 @@ describe('Hero: enlaces y lugar', () => {
     }
   })
 
-  test('el enlace del CV lleva a WhatsApp, y su icono lo anuncia', () => {
+  test('el primer enlace abre un correo a la direccion correcta', () => {
     renderHero()
-    const cv = document.querySelector('.hero__links a')
-    expect(cv.getAttribute('href')).toContain('wa.me/51967342317')
-    expect(cv.getAttribute('aria-label')).toMatch(/whatsapp/i)
+    const correo = document.querySelector('.hero__links a')
+    expect(correo.getAttribute('href')).toBe('mailto:jafetcanepa@outlook.es')
+  })
+
+  test('no queda rastro de WhatsApp en el hero', () => {
+    renderHero()
+    expect(document.querySelector('.hero__links').innerHTML).not.toMatch(/wa\.me|whatsapp/i)
   })
 })
