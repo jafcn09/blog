@@ -466,8 +466,7 @@
     padding-top: max(var(--gutter), env(safe-area-inset-top, 0px));
     padding-bottom: max(var(--gutter), env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
-    backdrop-filter: blur(10px);
+    background: var(--bg);
     animation: panelIn 0.2s ease-out both;
 }
 

@@ -21,7 +21,8 @@ const ProjectPanel = ({ project, onClose }) => {
     panel.current?.focus()
 
     const onKey = (event) => {
-      if (event.key === 'Escape') onClose()
+      // Con el visor abierto, Escape le corresponde a el.
+      if (event.key === 'Escape' && foto === null) onClose()
     }
     document.addEventListener('keydown', onKey)
 
@@ -32,7 +33,7 @@ const ProjectPanel = ({ project, onClose }) => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
     }
-  }, [project, onClose])
+  }, [project, onClose, foto])
 
   if (!project) return null
 
@@ -49,6 +50,7 @@ const ProjectPanel = ({ project, onClose }) => {
         aria-modal="true"
         aria-labelledby={titleId}
         className="project-panel"
+        hidden={foto !== null}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="project-panel__bar">

@@ -155,3 +155,38 @@ describe('ProjectPanel en movil', () => {
     expect(bloque).not.toMatch(/scroll-snap/)
   })
 })
+
+describe('ProjectPanel: el visor tapa todo lo demas', () => {
+  const conGaleria = FEATURED.find((p) => p.gallery && p.gallery.length > 3)
+
+  test('con el visor abierto, el panel queda oculto', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    const articulo = document.querySelector('.project-panel')
+    expect(articulo.hidden).toBe(false)
+    fireEvent.click(document.querySelectorAll('.project-panel__shot')[0])
+    expect(articulo.hidden).toBe(true)
+  })
+
+  test('al cerrar el visor el panel vuelve', () => {
+    render(<ProjectPanel project={conGaleria} onClose={() => {}} />)
+    fireEvent.click(document.querySelectorAll('.project-panel__shot')[0])
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(document.querySelector('.project-panel').hidden).toBe(false)
+  })
+
+  test('Escape con el visor abierto cierra el visor, no el panel', () => {
+    const onClose = vi.fn()
+    render(<ProjectPanel project={conGaleria} onClose={onClose} />)
+    fireEvent.click(document.querySelectorAll('.project-panel__shot')[0])
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onClose).not.toHaveBeenCalled()
+    expect(document.querySelector('.lightbox')).toBeNull()
+  })
+
+  test('el fondo del visor es opaco, no deja ver lo de atras', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/components/work/work.css', 'utf8')
+    const bloque = css.match(/\.lightbox__overlay \{[^}]*\}/)?.[0] ?? ''
+    expect(bloque).toMatch(/background:\s*var\(--bg\)/)
+  })
+})
