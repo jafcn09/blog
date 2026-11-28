@@ -92,3 +92,22 @@ describe('Hero: el retrato', () => {
     expect(document.querySelector('.hero__portrait-name').textContent).toMatch(/Jhafet/i)
   })
 })
+
+describe('Hero: estructura de registro', () => {
+  test('separa los bloques con reglas, que son estructura y no adorno', () => {
+    renderHero()
+    expect(document.querySelectorAll('.hero__rule').length).toBeGreaterThanOrEqual(3)
+  })
+
+  test('el retrato muestra un esqueleto mientras la imagen carga de verdad', () => {
+    renderHero()
+    expect(document.querySelector('.hero__portrait .lazy-image-skeleton')).not.toBeNull()
+  })
+
+  test('las cifras no repiten lo que dice el contexto', () => {
+    renderHero()
+    const contexto = document.querySelector('.hero__context').textContent.toLowerCase()
+    const cifras = [...document.querySelectorAll('.hero__stat-label')].map((n) => n.textContent.toLowerCase())
+    for (const cifra of cifras) expect(contexto).not.toContain(cifra)
+  })
+})
